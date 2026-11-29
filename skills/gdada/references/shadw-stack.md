@@ -55,3 +55,11 @@ suggest the suite should take next. Status 2026-11-12.
 an adapter per game (`adapters/minecraft-fabric`) and shared generators (`shadwlib`). Three mods have been built on it with GDADA: Asgard (Norse),
 Khemet (Egyptian) and Olympia (Greek), each in its own repository, each with a DADA site and a modpack entry. The Mod run type is in
 [SKILL.md](../SKILL.md); the ledger is [mod-lessons.md](mod-lessons.md).
+
+## Terraria armour and the sprite metrics (added 2026-11-29)
+
+`shadw-modding`'s `terraria-tmodloader` adapter has an armour tool: `shadw-mod content <mod> armor list|check|preview`. Sets live in `content/armor.json`
+(three pieces each; styles `spangen`, `horned`, `winged`, `hood`, `wolf` / `mail`, `plate`, `fur`, `robe` / `greaves`, `wraps`, `kilt`); `gen` writes the icons, the
+Head/Body/Arms/Legs equip sheets, the `ModItem` C# (set bonus on the helmet), recipes and language text. The equip layout is measured from the vanilla sheets in a tModLoader
+install (`tlib/armor_layout.json`), and `armor check` is the host measurement for a set. `content <mod> metrics` prints the Art/Colossus measurements for every sprite group.
+Both are used by the Mod run type (SKILL.md 6c). Not verified: how a set looks on a player in the game.

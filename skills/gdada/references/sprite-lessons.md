@@ -230,3 +230,43 @@ The first animal-headed map sprites (6-wide box heads on one shared coat) were g
 
 ## L49. Near a muzzle, anything pale and pointed is a tusk (2026-11-09)
 Drawing the enraged Minotaur colossus (B_MINOTAUR_RAGE, 64x64), steam was tried five ways: puffs beside the nostrils read as bolts, a jet into puffs as a barbell, white curls as a walrus moustache, puffs below the jaw as tusks, plumes over the head as a second pair of horns. Only a 2 px grey breath at each nostril survived. The same piece first shaded each muscle as its own lit dome, which gave a cow-hide of light patches; raising the highlight threshold so only the top-most planes light, dropping the dark rings between muscles, and adding one rim light along the fur's upper-left silhouette made it one body. Rule: keep pale effects (steam, sparks, breath) away from a face unless they can sit against the background; and on a big figure, light the silhouette, not every muscle.
+
+## L50. Terraria Asgard (2026-11-29)
+**Evidence:** `shadw-mod content <mod> metrics` (new) flagged 51 of 62 items as silhouette near-twins: ten potions shared one bottle, twenty materials shared three shapes. After each potion got its own vessel (horn-mouth flask, rune vial, drinking horn, clay jar, almond flask, leaf-wrapped bottle, skull-stopped jar, canteen, double gourd, conical phial) with the god's mark inside, and each material its own form, the count was 0 of 62.
+**Rule:** vary the container or the form first and put the myth mark inside it; liquid colour or tint alone never separates two items. Run the metric before drawing a set, not after.
+
+## L51. Terraria Asgard (2026-11-29)
+**Evidence:** four accessories drawn as round badges read as a beet, a pretzel, a tent and a donut at 1x; a tail that curls back into a body made a ring. A fan of five equal strands (a warg tuft) read as a hand in two drafts, and a loop on the side of a slab (bark) read as a mug handle.
+**Rule:** an accessory's identity is one part that breaks its own outline and that no other piece has; check the flat silhouette for accidental holes before colour. A fan of equal strands reads as a hand (vary length and curve, tilt the fan); a curl attached to a slab reads as a handle (open it into a trough or leave it off).
+
+## L52. Terraria Asgard (2026-11-29)
+**Evidence:** `outline_sel` darkens every transparent pixel next to an opaque one, so a 2 px hole meant to show through came out solid. Wings drawn as overlapping fan triangles merged into a white blob; a single vertical white helm wing read as a unicorn horn; horizontal bone stripes read as a striped shirt; a pair of checkered tooth pixels read as noise; a prop hung over a head hid the face.
+**Rule:** a hole that must show needs a radius of at least 4 px; wings are thin feathers at least 18 degrees apart with a darker far wing; ribs are arcs on a spine; teeth are two or three single fang pixels; keep wide props clear of the face.
+
+## L53. Terraria Asgard, bosses (2026-11-29)
+**Evidence:** four boss colossi (100 to 160 px, 4 frames each). 43 colours on Fenrir fell to 32 with 4-tone ramps and shared ramps across parts (chain = pale fur, grip = gold hilt) and no palette flicker between frames; making the outline the deepest tone of the ramp it touches added no colours and gave inner seams for free; 2-bone IK legs on a stance/swing foot path gave four distinct walk poses with no popping; a thigh radius over about 9 px on a bent knee made Surtr squat; a diagonal S coil collapsed into a ribbon while an S lying on its side left room for roots; an (x+y) pattern fill on mist read as drill stripes.
+**Rule:** at boss scale fix the colour budget with shared 4-tone ramps (never per-frame quantizing), colour the outline from the ramp, drive legs with IK, check leg-to-torso ratio before detail, lay a coil on its side, and draw soft effects (mist, flame tips) after the outline in flat fills.
+
+## L54. Terraria Asgard, tiles (2026-11-29)
+**Evidence:** two tiles built from a periodic unit left transparent holes where a stepped shape gapped (visible only in the silhouette view); a ribbon drawn at the top tone gave harsh white blocks because ramp highlights are nearly white; lateral wobble in a bark pattern read as noise while a ridge that steps one pixel sideways over a band read as a crack.
+**Rule:** fill a tile with its base colour first and draw the pattern over it; cap ribbons at tone 3 on a darker base with a dark edge at each crossing; texture is a clean step, never wobble (see L42).
+
+## L55. Terraria Asgard (2026-11-29)
+**Evidence:** the owner's "make all those way better like c sprites rn" came with a baseline: 51 of 62 items near-twins, three enemies reusing Egyptian and Greek art (a hoplite, a cyclops, a gold guardian), Fenrir reusing a Cerberus. Helpers' own grades (A- to B+) are not the person's grades.
+**Rule:** an Art run on a mod starts by printing the baseline per group over its denominator, replaces every reused sprite from another myth first (L37), and ends with a grading sheet and `art-grades.json` entries set to `redrawn_awaiting_grade`; helper self-grades are never recorded as grades.
+
+## L56. Terraria Asgard round 2: shade in three hard bands, one outline colour (2026-11-29)
+The owner's grade after round 1 was still C ("needs lots of work"); the cause was the finish, not the palette size (a quantize to 16 colours changed almost nothing). Five-tone gradients, per-pixel selective outlines, "+" sparkles and per-frame palettes read as clip-art. Redrawn with a helper that shades each part as a cell set in three hard bands (light on the upper-left open edge, shadow on the lower-right open edge, base between), one fixed outline colour, parts painted back to front and one palette per creature across all frames, every item came out at 4 to 15 colours with no sparkles.
+Rule: shade by neighbour-open bands, never a gradient; one outline colour drawn once at the end; one palette per sheet. Delete sparkles and floating dots unless the item is the effect.
+
+## L57. A shape must say the object by itself (2026-11-29)
+Round-2 repairs: a cloak as wide at the top as at the hem read as a curtain until it got a collar and sloped shoulders; a bark strip read as a log and a rounded scale as a pot until a second overlapping copy or an asymmetric end was added; separate scute balls read as berries until cut as inner arcs in one silhouette; two symmetric points on a round object (a coal, an eye) read as cat ears; a ring with a hole under 4 px closed up under the outline; thin 3 px feathers made a starburst while broad swept lenses read as a wing.
+Rule: test the flat silhouette for the object's top, ends and holes; show an ambiguous shape overlapped by a copy or give it one asymmetric end; scales are arcs inside one plate; offset or omit paired points; keep holes at 4 px or more; feathers are broad lenses.
+
+## L58. Draw heads and legs at final size, then check proportion first (2026-11-29)
+A boss head built by scaling a small drawing merged muzzle, skull and jaw, found only in an 8x crop, and a prop (a sword hilt) covered the mouth it propped. Surtr read squat until the hip sat at 60 percent of the canvas and the leg length was 1.1x hip-to-ground. A flame face needs its brow as a separate slab with crowns and horns above it. An eight-legged horse needs about 1.5x the body length and two legs sets with their own value and phase. Mist is one flat band drawn after the outline, never curls. Paint helpers that take a ramp crash far from the cause when given a colour: fill for flat colour.
+Rule: draw heads at final size and crop 8x each pass; set proportion ratios before detail; a prop must never cover the feature it is meant to show.
+
+## L59. Equip sheets: design inside the cell (2026-11-29)
+A head cell is 28 px wide, so wings must rise and horns curve inward; sideways fans left the vanilla envelope and `armor check` failed. A dome cut at the brow with the face area left empty reads as a helmet, a full ball as a sphere; mail reads as links when drawn as a dark seam row plus offset rows of light pairs, single dots as perforations; one outline colour with three bands keeps a piece at 7 to 16 colours.
+Rule: use the measured box as the design constraint, cut helmets at the brow, and draw chain as offset bands.
