@@ -7,7 +7,7 @@ description: "GDADA method for putting real skinned creature and character model
 
 The geometry comes from `3dada-creature-rig` (one continuous skinned mesh, measured). This skill is the **game side**: how the model is loaded, shaded in the cel style, animated, judged and budgeted. The owner's rule that started it: "we need to be real 3D models... make sure legs connect, make sense, all body parts". Style rules are `gdada/references/art-styles.md` guide 2 (cel-shaded): flat fills, two tones with a hard terminator, an ink line, flat shadow shapes.
 
-Read [references/lessons.md](references/lessons.md) (GR1 to GR13) and `gdada/references/lessons-index.md`. Cite as `gdada rig GR4`.
+Read [references/lessons.md](references/lessons.md) (GR1 to GR16) and `gdada/references/lessons-index.md`. Cite as `gdada rig GR4`.
 
 ## Pipeline
 
@@ -21,6 +21,10 @@ Read [references/lessons.md](references/lessons.md) (GR1 to GR13) and `gdada/ref
 8. **Bolt on what cannot be sculpted** (eyes, glints, bell, halter, tassels, a scarf with a wave shader) as small meshes added to bones.
 9. **Rider on mount.** The rider is its own model, added to the mount's **body bone** with a local offset, so it rolls and pitches with the animal. A lead rope is a stretched cylinder recomputed every frame from the hand bone to the halter.
 10. **Budget.** Count triangles per creature (a mount about 23k, a rider about 8k) times creatures on screen, and draw calls (each creature: body, ink, rider, ink, plus bolts). Measure on the target machine; headless software GL is for correctness only.
+
+## Two-entity riders and garments
+
+A cloaked figure is the body GLB plus the cloak GLB, loaded and cloned separately and posed together by bone name (GR14), with the hull's own smooth normals (GR15) and a stated triangle budget (GR16).
 
 ## Judge
 
