@@ -2221,6 +2221,78 @@
    "date": "2026-11-27",
    "status": "adopted",
    "note": "cel-shaded adopted for Last Frequency; see references/art-styles.md"
+  },
+  {
+   "id": "T_ASGARD_ITEMS_22",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "weapons and accessories (22)",
+   "previous_grade": "C",
+   "inferred": true
+  },
+  {
+   "id": "T_ASGARD_ITEMS_40",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "potions, materials, summons, bags (40)",
+   "previous_grade": "C",
+   "inferred": true
+  },
+  {
+   "id": "T_ASGARD_CREATURES_8",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "Draugr, Troll, Jotunn, Raven, Warg, Valkyrie, Ratatoskr, Sleipnir",
+   "previous_grade": "C",
+   "inferred": true
+  },
+  {
+   "id": "T_ASGARD_BOSSES_4",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "Fenrir, Nidhogg, Surtr, Hel",
+   "previous_grade": "C",
+   "inferred": true
+  },
+  {
+   "id": "T_ASGARD_TILES_9",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "nine tiles and seven projectiles",
+   "previous_grade": "C",
+   "inferred": true
+  },
+  {
+   "id": "T_ASGARD_ARMOR_5",
+   "kind": "terraria",
+   "batch": "terraria-asgard-1",
+   "grade": null,
+   "said": "make all those way better like c sprites rn (owner, 2026-11-29)",
+   "date": "2026-11-29",
+   "status": "redrawn_awaiting_grade",
+   "note": "five armour sets",
+   "previous_grade": "C",
+   "inferred": true
   }
  ],
  "wishlist": [

@@ -230,3 +230,27 @@ The first animal-headed map sprites (6-wide box heads on one shared coat) were g
 
 ## L49. Near a muzzle, anything pale and pointed is a tusk (2026-11-09)
 Drawing the enraged Minotaur colossus (B_MINOTAUR_RAGE, 64x64), steam was tried five ways: puffs beside the nostrils read as bolts, a jet into puffs as a barbell, white curls as a walrus moustache, puffs below the jaw as tusks, plumes over the head as a second pair of horns. Only a 2 px grey breath at each nostril survived. The same piece first shaded each muscle as its own lit dome, which gave a cow-hide of light patches; raising the highlight threshold so only the top-most planes light, dropping the dark rings between muscles, and adding one rim light along the fur's upper-left silhouette made it one body. Rule: keep pale effects (steam, sparks, breath) away from a face unless they can sit against the background; and on a big figure, light the silhouette, not every muscle.
+
+## L50. Terraria Asgard (2026-11-29)
+**Evidence:** `shadw-mod content <mod> metrics` (new) flagged 51 of 62 items as silhouette near-twins: ten potions shared one bottle, twenty materials shared three shapes. After each potion got its own vessel (horn-mouth flask, rune vial, drinking horn, clay jar, almond flask, leaf-wrapped bottle, skull-stopped jar, canteen, double gourd, conical phial) with the god's mark inside, and each material its own form, the count was 0 of 62.
+**Rule:** vary the container or the form first and put the myth mark inside it; liquid colour or tint alone never separates two items. Run the metric before drawing a set, not after.
+
+## L51. Terraria Asgard (2026-11-29)
+**Evidence:** four accessories drawn as round badges read as a beet, a pretzel, a tent and a donut at 1x; a tail that curls back into a body made a ring. A fan of five equal strands (a warg tuft) read as a hand in two drafts, and a loop on the side of a slab (bark) read as a mug handle.
+**Rule:** an accessory's identity is one part that breaks its own outline and that no other piece has; check the flat silhouette for accidental holes before colour. A fan of equal strands reads as a hand (vary length and curve, tilt the fan); a curl attached to a slab reads as a handle (open it into a trough or leave it off).
+
+## L52. Terraria Asgard (2026-11-29)
+**Evidence:** `outline_sel` darkens every transparent pixel next to an opaque one, so a 2 px hole meant to show through came out solid. Wings drawn as overlapping fan triangles merged into a white blob; a single vertical white helm wing read as a unicorn horn; horizontal bone stripes read as a striped shirt; a pair of checkered tooth pixels read as noise; a prop hung over a head hid the face.
+**Rule:** a hole that must show needs a radius of at least 4 px; wings are thin feathers at least 18 degrees apart with a darker far wing; ribs are arcs on a spine; teeth are two or three single fang pixels; keep wide props clear of the face.
+
+## L53. Terraria Asgard, bosses (2026-11-29)
+**Evidence:** four boss colossi (100 to 160 px, 4 frames each). 43 colours on Fenrir fell to 32 with 4-tone ramps and shared ramps across parts (chain = pale fur, grip = gold hilt) and no palette flicker between frames; making the outline the deepest tone of the ramp it touches added no colours and gave inner seams for free; 2-bone IK legs on a stance/swing foot path gave four distinct walk poses with no popping; a thigh radius over about 9 px on a bent knee made Surtr squat; a diagonal S coil collapsed into a ribbon while an S lying on its side left room for roots; an (x+y) pattern fill on mist read as drill stripes.
+**Rule:** at boss scale fix the colour budget with shared 4-tone ramps (never per-frame quantizing), colour the outline from the ramp, drive legs with IK, check leg-to-torso ratio before detail, lay a coil on its side, and draw soft effects (mist, flame tips) after the outline in flat fills.
+
+## L54. Terraria Asgard, tiles (2026-11-29)
+**Evidence:** two tiles built from a periodic unit left transparent holes where a stepped shape gapped (visible only in the silhouette view); a ribbon drawn at the top tone gave harsh white blocks because ramp highlights are nearly white; lateral wobble in a bark pattern read as noise while a ridge that steps one pixel sideways over a band read as a crack.
+**Rule:** fill a tile with its base colour first and draw the pattern over it; cap ribbons at tone 3 on a darker base with a dark edge at each crossing; texture is a clean step, never wobble (see L42).
+
+## L55. Terraria Asgard (2026-11-29)
+**Evidence:** the owner's "make all those way better like c sprites rn" came with a baseline: 51 of 62 items near-twins, three enemies reusing Egyptian and Greek art (a hoplite, a cyclops, a gold guardian), Fenrir reusing a Cerberus. Helpers' own grades (A- to B+) are not the person's grades.
+**Rule:** an Art run on a mod starts by printing the baseline per group over its denominator, replaces every reused sprite from another myth first (L37), and ends with a grading sheet and `art-grades.json` entries set to `redrawn_awaiting_grade`; helper self-grades are never recorded as grades.
