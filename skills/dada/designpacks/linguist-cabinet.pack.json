@@ -1,0 +1,209 @@
+{
+  "designpack_version": "1",
+  "id": "linguist-cabinet",
+  "name": "Linguist Cabinet",
+  "version": "0.1.0",
+  "status": "draft",
+  "summary": "A dark cabinet whose colours come from the subject: GitHub Linguist's programming-language colours. Language dots use each language's own colour (lifted only as far as needed for 4.5:1 on the ink); the kinds of thing take the Linguist colours of four languages the subject does not use, and one more is reserved as the signal. Display type is Bricolage Grotesque, labels JetBrains Mono.",
+  "intent": {
+    "mood": "bold, game-cabinet, exact, a little irreverent",
+    "for": [
+      "a site that catalogues many things written in many languages",
+      "a tracker or showcase where kind, language and status are the data",
+      "work whose subject already has a colour system (languages, formats, protocols)"
+    ],
+    "not_for": [
+      "subjects with no colour system of their own",
+      "pages that must work in a light scheme (this pack is dark only)"
+    ]
+  },
+  "tokens": {
+    "modes": {
+      "dark": {
+        "bg": "#0C0A12",
+        "ink": "#F4EFE6",
+        "ink2": "#A9A1BD",
+        "accent": "#FFC200",
+        "link": "#FFC200",
+        "panel": "#151222",
+        "on-accent": "#0C0A12",
+        "warn": "#F05138",
+        "edge": "#443D5F",
+        "p-ink": "#F4EFE6",
+        "p-ink2": "#A9A1BD",
+        "p-accent": "#FFC200",
+        "p-link": "#FFC200"
+      }
+    },
+    "pairs": [
+      {
+        "fg": "ink",
+        "bg": "bg",
+        "role": "text body",
+        "min_ratio": 7
+      },
+      {
+        "fg": "ink2",
+        "bg": "bg",
+        "role": "text secondary",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "accent",
+        "bg": "bg",
+        "role": "text accent",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "link",
+        "bg": "bg",
+        "role": "text link",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "warn",
+        "bg": "bg",
+        "role": "text error",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "on-accent",
+        "bg": "accent",
+        "role": "text on a button",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "p-ink",
+        "bg": "panel",
+        "role": "text on a raised panel",
+        "min_ratio": 7
+      },
+      {
+        "fg": "p-ink2",
+        "bg": "panel",
+        "role": "text secondary on a raised panel",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "p-accent",
+        "bg": "panel",
+        "role": "text accent on a raised panel",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "p-link",
+        "bg": "panel",
+        "role": "text link on a raised panel",
+        "min_ratio": 4.5
+      }
+    ],
+    "type": {
+      "display": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "text": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+      "base_px": 16,
+      "floor_px": 12
+    },
+    "shape": {
+      "radius_px": 10,
+      "target_px": 44,
+      "note": "rounded panels, 1 to 1.5 px hairlines, kind colours as fills on section tiles and as borders on nodes; kind is also carried by border style (solid, dashed, dotted) and by a word"
+    }
+  },
+  "signature": {
+    "name": "the stack diagram",
+    "rule": "One diagram of the whole subject: layers (method, languages and runtimes, shared tools, what is made), every box a real item, every line a relation the items' own notes state, arrows from the thing used to the thing made, dashed undirected lines for companions, second parents tagged on the box, and a text list of every line. Choosing a box lights its neighbours and fills a detail panel that names the relation.",
+    "carries": "the relations between the things the site catalogues: which language or engine each runs on, which shared tool feeds which project, which are companions",
+    "derived_from": "data/stack.json (nodes, layers, edges with notes), built by _src/stack_data.py from the repositories' own notes",
+    "asset": "none"
+  },
+  "motifs": [
+    {
+      "id": "language-dots",
+      "use": "every chip and table row that names a language",
+      "rule": "A dot in the language's own GitHub colour, lifted toward white only until it reaches 4.5:1 on the ink; the lift is recorded in data/lang_colors.json."
+    },
+    {
+      "id": "kind-fills",
+      "use": "section tiles and kind tags",
+      "rule": "Games Swift #F05138, mods Shell #89E051, tools Go #00ADD8, languages and music Kotlin #A97BFF: Linguist colours of languages none of the catalogued things use. Signal #FFC200 is Nim and is never a kind."
+    },
+    {
+      "id": "fact-marks",
+      "use": "any claim of uneven reliability",
+      "rule": "A rule style plus a word: solid Firm, dashed Reported, dotted Uncertain. The definition of Firm says what was re-run and that the output is not published; Reported says it is copied and may be out of date."
+    }
+  ],
+  "status_encoding": [
+    {
+      "state": "idea",
+      "color": "ink",
+      "shape": "○ ring",
+      "word": "Idea"
+    },
+    {
+      "state": "early",
+      "color": "ink",
+      "shape": "▼ down triangle",
+      "word": "Early"
+    },
+    {
+      "state": "prototype",
+      "color": "ink",
+      "shape": "▲ up triangle",
+      "word": "Prototype"
+    },
+    {
+      "state": "slice",
+      "color": "ink",
+      "shape": "■ square",
+      "word": "Vertical slice"
+    },
+    {
+      "state": "working",
+      "color": "ink",
+      "shape": "● disc",
+      "word": "Working"
+    },
+    {
+      "state": "shipped",
+      "color": "ink",
+      "shape": "★ star",
+      "word": "Shipped"
+    }
+  ],
+  "motion": {
+    "allowed": [
+      "a 2px lift on card hover (hover-capable devices only)"
+    ],
+    "reduced_motion": "off",
+    "hover": "gated"
+  },
+  "floors": [
+    "mobile"
+  ],
+  "never": [
+    "a status or kind carried by colour alone (every one has a shape, a border style or a word)",
+    "a generated render or promo image captioned as a screenshot",
+    "a ranking printed as measured when it is a judgment",
+    "a relation drawn that no note states",
+    "hiding the relations of a diagram by default when there are fewer than two per box"
+  ],
+  "provenance": {
+    "source_run": "SolutionsAsService/games-showcase, second design, Adaptive Full run (six seats over two rounds: Marinetti, Krug, Tufte; Debord, Cairo, Mace); see its DESIGN-LOG-2.md",
+    "date": "2026-11-29",
+    "measured": [
+      "Mobile Floor 12 of 12 at 360, 390 and 430 px on the home page; route probe on every route and 46 project pages at 390 and 1280",
+      "kind hues and signal pairwise CIE76 minimum 63.5, each at least 5.6:1 on the ink; language display colours at least 4.5:1",
+      "first screen graphic complete at 1280 x 800 (775 px) and 375 x 812 (733 px)"
+    ],
+    "open": [
+      "dark scheme only; no light scheme measured",
+      "no real phone",
+      "the owner's 'B plus, much better' (29 November 2026) was given on a version before the panel's second round; the final state has not been graded; status stays draft",
+      "three of the panel's requests were not applied (a 120 px headline, a full-bleed spotlight, fixed box widths)"
+    ],
+    "grade": "B+",
+    "graded_by": "owner"
+  }
+}
