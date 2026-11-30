@@ -25,6 +25,13 @@ Used in step F2. Each family gives **fit signals** (what in the design docs poin
 **Reject:** photoreal lighting, smooth gradients, cartoon-mobile bubbles, an outline whose weight changes at random, a plumbob-style marker (it ties the look to The Sims).
 **Distinct by:** halftone shadows, neon and window glow punching through purple dusk, a recurring local motif (a lighthouse on posters, banners, a sign).
 
+## I2. Bright storybook cel, isometric (life sim, cozy)
+**Fit:** a cozy or social sim whose reference sheet shows bright cream paper, rounded panels, chibi people and a green world; customisation (body, hair, outfit, expression) is a core promise.
+**Rules:** one clean dark-navy outline (about 2.3 px), flat two-tone cel shading (no halftone, no dither), pastel facades with coloured roofs, a gentle daylight-leaning key light (night kept as a showpiece), chibi figures (head 1.3x, big glossy eyes, short body), UI as cream rounded panels with a dark border, slate buttons and a yellow active state, cutaway interiors on a garden backdrop.
+**Measure:** `theme_from_art.py` on the sheet and the build: mean lightness about 0.65, saturation about 0.55, warm share about 0.6, edge density about 0.19.
+**Reject:** halftone grain, a brown dusk cast over everything, outlines of random weight.
+**Distinct by:** the customiser (a `look` command so saves replay), a local motif, per-neighbourhood accents. Compare with I1: I1 is grainy and dusk-lit, I2 is clean and daylight-lit.
+
 ## V1. Voxel / low-res 3D
 **Fit:** building and destruction verbs, modding, "blocky". Rules: one voxel size, 3 shade steps by face normal, no textures larger than the voxel, an ambient-occlusion approximation baked per vertex.
 

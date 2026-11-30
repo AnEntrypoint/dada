@@ -36,6 +36,13 @@ Engraving or woodcut: hatching carries shade, a single ink colour on paper. Not 
 **Reject:** photoreal lighting, gradients, random outline weight, noise, a plumbob-style marker.
 **Used:** Commonplace (first run: ink on target, warm +0.09 and edge density 0.103 against 0.234, so not yet a match).
 
+## 6. Bright storybook cel (isometric)
+**Adopted:** 2026-11-30 for *Commonplace* v2 (owner: "make art look more like this pic", `design/Commonplace_ Style Guide.png`). Rules in the game's `prototype/THEME.md` (v2) and the `I2` family of `gdada-find-gaming-theme`.
+**Rules:** a clean dark outline, flat two-tone shading with no halftone, pastel facades and coloured roofs, chibi figures, cream rounded UI panels with a yellow active state.
+**Measure:** `theme_from_art.py` against the sheet: lightness about 0.65, saturation about 0.55, edge density about 0.19.
+**Reject:** halftone grain, a brown dusk cast, random outline weight.
+**Used:** Commonplace v2 (build: lightness 0.583, saturation 0.413, edge 0.082: not yet a match).
+
 ## How to add a style
 1. Write the rules and the measures above in the same shape.
 2. Show the owner one object in the style and the same object in the nearest existing style, side by side.

@@ -11,3 +11,5 @@
 **T5. A bundler is a style risk.** `String.replace` treats `$$` as an escape; the build's money readouts lost their `$`. Use function replacements when inlining source.
 
 **T6. Cool is a budget.** A dusk-lit warm scene collapses to brown; reserve one cool (teal/slate) for water, glass, roofs and asphalt and check warm share against the art.
+
+**T7 (Commonplace v2, 30 Nov 2026). A second reference sheet can overrule the first.** The owner supplied a Style Guide sheet mid-project ("make art look more like this pic"). It was brighter and cleaner than the dusk concept art (mean lightness 0.655 against 0.353). Rule: put the new sheet in `design/`, measure it, version the theme (v1 kept, v2 supersedes by rule number), log the owner's words, and re-run the gap table. Do not blend the two sheets silently. A sheet may also carry a marker the docs forbid (the sheet's plumbob against "distinguishable from The Sims"): adopt the look, keep the doc's rule, and say so.
