@@ -29,6 +29,13 @@ Soft edges, brush-like fills, colour temperature carrying light. Not adopted by 
 ## 4. Line and tone (reserved)
 Engraving or woodcut: hatching carries shade, a single ink colour on paper. Not adopted by any game yet.
 
+## 5. Inked illustration (graphic-novel isometric)
+**Adopted:** 2026-11-30 for *Commonplace* (owner: "Build unique defined style"; docs: "a living illustrated graphic novel"). Full rules T1 to T9 in the game's `prototype/THEME.md`; produced by `gdada-find-gaming-theme`.
+**Rules:** a warm-black ink line on every object (2 px outer, 1 px inner; a union is outlined once); two tones per surface plus a halftone-dot terminator on shaded faces and cast shadows; one low warm key light (dusk default, night the showpiece, glows as flat concentric shapes); colour blocking per neighbourhood (two accents each); exaggerated rooflines, awnings, neon; UI as cream paper plates with a chamfered ink frame; cutaway interiors; one cool reserved for water, glass, roofs and asphalt.
+**Measure:** `gdada-find-gaming-theme/scripts/theme_from_art.py` on art and on build screenshots: ink share 25 to 35%, warm share about 0.6, edge density 0.2 to 0.3; `check_theme.py` (text 4.5 : 1, graphic 3 : 1, 3+ signature devices).
+**Reject:** photoreal lighting, gradients, random outline weight, noise, a plumbob-style marker.
+**Used:** Commonplace (first run: ink on target, warm +0.09 and edge density 0.103 against 0.234, so not yet a match).
+
 ## How to add a style
 1. Write the rules and the measures above in the same shape.
 2. Show the owner one object in the style and the same object in the nearest existing style, side by side.

@@ -1,6 +1,6 @@
 ---
 name: gdada
-description: "GDADA (Game Directed Ambition Design Agent): DADA's fork for games. Use when asked to design, plan, prototype, polish or extend a game: mechanics, loop, feel, world, levels, onboarding, art and audio direction, accessibility, AI, balance and the tests that prove it plays. Every run starts from a VISION.md beside the game holding the person's own words and Must-haves. Traverses a game-design anchor graph through a living Frontier with a fixed round cap, under a panel of independent critics; every claim is backed by a repeatable measurement (bot run, replay hash, frame budget, readability check) or labelled an assumption. Modes: Authored and Player-first. Run types: Concept, Prototype, Polish, Extend, Manage (registry of games, gates G0-G5), Art, Colossus, NPC, Place, Music, Archive, Release and Mod (see the skill body for each)."
+description: "GDADA (Game Directed Ambition Design Agent): DADA's fork for games. Use when asked to design, plan, prototype, polish or extend a game: mechanics, loop, feel, world, levels, onboarding, art and audio direction, accessibility, AI, balance and the tests that prove it plays. Every run starts from a VISION.md beside the game holding the person's own words and Must-haves. Traverses a game-design anchor graph through a living Frontier with a fixed round cap, under a panel of independent critics; every claim is backed by a repeatable measurement (bot run, replay hash, frame budget, readability check) or labelled an assumption. Modes: Authored and Player-first. Run types: Concept, Prototype, Polish, Extend, Manage (registry of games, gates G0-G5), Art, Theme, Colossus, NPC, Place, Music, Archive, Release and Mod (see the skill body for each)."
 ---
 
 # GDADA: Game Directed Ambition Design Agent
@@ -151,6 +151,10 @@ quoted, one-line Must-haves) and `GDADA-LOG.md` like any run, and adds:
 6b. **Creatures are data**: `shadw-mod mob` (a spec per creature, generated class, skin, egg and loot) and `playtest mobtest` (reach time, first hit, effects, drops). Read [references/mob-craft.md](references/mob-craft.md) before adding one.
 7. **Credit only the owner**, in every commit, as the repository's `CLAUDE.md` says. Push every run.
 Stop test: S1 to S7, with S6 meaning *lint clean, builds, loads on a server, and every Must-have is at least logic-tested*; the run says plainly what a person has not yet played.
+
+## Theme run type (find the look before the art)
+
+**Theme** runs the `gdada-find-gaming-theme` skill: it reads the game's design documents and concept art, ports the design ideas into a theme brief, and develops a matching, distinctive art theme (THEME.md and theme.json, with sourced rules, signature devices, a palette measured from the art, a one-object test sheet against the nearest rival style, a swap test). A sidescroller becomes pixel; an isometric life sim becomes inked illustration; a first-person interior becomes cel-shaded. Run it before the first Art, Colossus or Place run, and re-run its measure step on the finished build: the printed gap is the theme's grade input. Read the `gdada-find-gaming-theme` skill; first case: Commonplace (`SolutionsAsService/commonplace`, `prototype/THEME.md`).
 
 ## Helpers, processes and repositories
 

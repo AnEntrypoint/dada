@@ -79,3 +79,6 @@ Keep this file compact. If it exceeds 30 KB, reconcile current facts, notes, mem
 **Deploy (Vercel and Shadw).** Root `vercel.json` (`framework: null`, empty install/build, `outputDirectory: "web"`, `cleanUrls`, `fluid`) plus a root `index.html` redirect, so Shadw's detector picks the `static` preset. Keep root free of a `package.json` `start` script and any `server.*`: either makes Shadw detect `node`. Every DADA fork repo that ships a site does the same; one that ships none (gdada) has nothing to deploy.
 
 From uTCP and 3dada (field-note 61): the eighty-second, **default the validator to the pin it enforces, and write deploy config against the platform's detector, not against what happened to work once**.
+
+
+**Find gaming theme (30 Nov 2026).** `skills/gdada-find-gaming-theme/` is a gdada derivative: design docs and concept art in, THEME.md and theme.json out. Scripts `theme_from_art.py` and `check_theme.py` stay standard-library only. Lessons live in its `references/lessons.md`; art styles it files go in `skills/gdada/references/art-styles.md`.
