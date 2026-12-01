@@ -34,3 +34,7 @@ Graded A/B/C by a critic who has NOT drawn the sprite. A unit ships only at A. L
 6. Facing consistency: the 16 facings look like the same figure turning (equipment on the same side, no pops, no clipped weapon at canvas edge).
 7. Era truth against the concept art: costume/colour palette matches the era sheet; no medieval knight in revolution cut etc.
 8. Pixel hygiene: no orphan pixels, no jagged 1px staircases on long weapons where a clean 2px line works, consistent outline.
+
+13. **Dress by role, not by random colour (Commonplace people, 1 Dec 2026).** A police cap and badge, a white coat, a hi-vis vest, an apron and a tie told the player who a person was at 1x; random jacket colours on one body did not. Twelve outfits, nine hairstyles and per-person height, width and hat variation took near-twin pairs from 8% to 4.5% of all pairs.
+14. **Measure distinctness with a lab, not a feeling.** `spritelab.js` renders a contact sheet at 3x and at game zoom (walk pose and back view) and prints mean silhouette IoU and near-twin pairs (IoU above 0.9 and mean colour distance under 40). The measure is self-run; an independent critic still has to grade the sheet.
+15. **Draw the union once.** Stroke every body part thick in ink, then fill them all; internal lines stay thin. This gives the Style Guide's clean single outline without double lines where parts overlap.

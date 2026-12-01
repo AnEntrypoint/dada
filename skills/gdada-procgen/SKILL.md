@@ -43,6 +43,13 @@ Evidence for each rule is in dada-lessons `LESSONS.md`, "Games", lessons 125 to 
 26. **Frame-time budget:** draw each structure once to a texture and blit it; record banners, smoke and sails and replay them (176 structures: 37 to 56 ms a frame to 1 to 3 ms). Benchmark in the gallery.
 27. **Staged generator ports:** core, relief, cities, eras, each behind a hook seam, gated by the consumer's own map checks on exported copies; grow the schema additively to accept the consumer's real maps; keep a parity export with a `--check`; lock worlds with a recorded `report` tolerance first and drive it to zero deviations; validate connectivity with the consumer's rule on the shipped data; scan every placement family for overlaps; ban engine trig for cross-engine determinism.
 
+## Towns from blocks (Commonplace, 1 Dec 2026)
+
+28. **Plan the row before the lot.** Tiling lots first and choosing kinds second left blocks mostly empty (the preview PNG showed it at once; the numbers had passed). Plan each row kind by kind (required institutions first, widest footprints first, then weighted zone fillers), then lay the row out densely and spread the leftover width as gaps.
+29. **Every door needs a walkway, so give the grid a last street.** With no street below the bottom block row, every door in it failed the reach check. Space streets evenly (`2 + (j+1)(H-6)/n`), make the last one the bottom street, and put a lane between two rows in a block.
+30. **Size the map to the grid, not the other way round.** A 44-wide "small town" with four columns left blocks 5 wide and no room for the required kinds (`no row for books`); 56 wide with three columns generated 20 of 20. Print `bail:` reasons by name and read them before tuning anything.
+31. **Validate with the consumer's rules:** required kinds present, no overlaps, every door reachable from the hall by an A* that returns null, housing at least the target population; retry the seed up to 12 times and sweep 20 seeds per size in a stats table.
+
 ## Pitfalls seen
 
 * A sweep that tests only the old geometry breaks when the generator changes: five tests assumed open land and spacing.
