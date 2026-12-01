@@ -46,3 +46,7 @@ Design lessons live in the other ledgers ([lessons-index.md](lessons-index.md));
   SolutionsAsService, and the history was rewritten and force-pushed (2026-11-12). Each repository now carries the rule in `CLAUDE.md`
   (which overrides a tool's default attribution) and git is configured with the owner's identity. Ask before the first commit of a new
   project, and record the answer in the repository, not only in the conversation.
+
+## R18. A one-file build is one scope: gate duplicate names (Commonplace slice 4, 1 Dec 2026)
+A bundle that concatenates modules into one `<script>` shares one top-level scope, so `const REQ` in two files is a white screen at load, not a lint warning. Three of these shipped through local tests in one slice (`HAIR`, `REQ`, `NEXT`) because the Node tests import modules separately. Rule: the build tool scans every module's top-level names and refuses to emit on a duplicate, and one browser load per build is part of the check.
+
