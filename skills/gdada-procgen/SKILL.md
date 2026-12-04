@@ -58,3 +58,8 @@ Evidence for each rule is in dada-lessons `LESSONS.md`, "Games", lessons 125 to 
 * A fixed probe tile made a test fail on a good map: probe several offsets.
 * Era-neutral map data with era-specific rendering is enough for building looks (cast `style` names per age in the renderer) but not for layouts: castles, walled towns and fortress plans must be generated per age (rule 15).
 * Walls with no gate cut the map: leave gaps where roads cross and on each axis.
+
+* Tall buildings need three things at once or the city drops to a slideshow: a draw cache and level-of-detail flag for window strips, an indexed-heap A* with scratch buffers and a route cache (a linear open list cost 52% of CPU), and adaptive internal resolution; measure in the worst renderer you can find (software canvas) and say so.
+* Themes are data (water width, palette, ground, tree styles, wall tint, backdrop, landmark name) layered on one generator; keep the default theme's random draws identical and assign decor styles from a coordinate hash, not the generator RNG. Test every theme at every size over several seeds.
+* Generated history gets its own RNG stream, ties events to real buildings, and must obey one invariant: a building named in an event already stood when it happened.
+* Store kinship on each person (parents, children) and derive siblings, grandparents and trees by walking; check that links agree both ways and that every parent is older than the child. Death must clean every list that mentions the person (household, couples, jobs, pets, estates).
