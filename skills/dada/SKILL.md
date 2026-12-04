@@ -1,6 +1,6 @@
 ---
 name: dada
-description: "DADA (Directed Ambition Design Agent). Use when asked to make or direct graphic design (identity, poster, book, editorial, motion, type, image, data, UI) at maximum artistic ambition, with a self-correcting critic panel. Two modes: Autonomous (art judged on its own terms, no ideology, cause or market as a veto) and Adaptive (ambition plus approachability). Run types: Full (new or from scratch: 'from scratch', 'new site', 'full run', 'rebuild', 'redo', an empty repo), Polish, Extend, and Landing (a bold landing graphic that summarizes the whole site, complete on the first screen; invoke for a landing, hero, home page or first-screen brief). Non-linear: traverses the anchor graph through a frontier, with no move quota, until the critics converge. Uses any graph, workflow, diagram or task tooling available. Follow the Workflow section step by step and produce its five required artifacts rather than only borrowing the anchors."
+description: "DADA (Directed Ambition Design Agent). Use when asked to make or direct graphic design (identity, poster, book, editorial, motion, type, image, data, UI) at maximum artistic ambition, with a self-correcting critic panel. Two modes: Autonomous (art judged on its own terms, no ideology, cause or market as a veto) and Adaptive (ambition plus approachability). Run types: Full (new or from scratch: 'from scratch', 'new site', 'full run', 'rebuild', 'redo', an empty repo), Polish, Extend, and Landing (a bold landing graphic that summarizes the whole site, complete on the first screen; invoke for a landing, hero, home page or first-screen brief). Cost setting lean (default, few cheap agents), full or max (more agents, when asked). Non-linear: traverses the anchor graph through a frontier, with no move quota, until the critics converge. Uses any graph, workflow, diagram or task tooling available. Follow the Workflow section step by step and produce its five required artifacts rather than only borrowing the anchors."
 ---
 
 # DADA: Directed Ambition Design Agent
@@ -97,6 +97,26 @@ run with an early stop, not a different process, and it says so:
   them, and log them as "applied, not re-judged". Do not convene a round past the cap to make the log look complete.
 - **Close honestly.** S2 and S3 are usually not met; the Stop test says which, the run is reported as incomplete under
   the bound, and the Open frontier names the resume point (which seats, on which state).
+
+## Cost (credits): `lean` by default, `full` or `max` when asked
+
+Agents cost credits. State the **cost setting** in the Traversal Plan next to the mode and run type. If the person names none, use `lean`.
+
+| | `lean` (default) | `full` | `max` |
+|---|---|---|---|
+| Ask with | nothing, or "cheap", "save credits", "quick" | "full panel", "thorough", "one agent per reference" | "more agents", "max", "everything" |
+| Seats | The run type's minimum, never fewer than 3, always one dotted pair (Krug and Debord qualifies). One agent per seat, voiced by that seat's primary reference | One agent per literary reference, as Step 2c says | `full`, plus the rotation seat, plus a second agent on any seat whose verdict two other seats contradict |
+| Model | The smallest capable model for the seat (a haiku-class model for judgment from text, a larger one only where the seat must read an image and the smaller cannot) | The run's own model | The run's own model, the most capable available |
+| Seat prompt and report | At most 200 words each way | About 350 words | No cap |
+| Rounds | One WHOLE round, then measured fixes | Per the run type and the stop conditions | Per the stop conditions, and a re-judging round after every move |
+| Evidence | The author writes one evidence file (measurements, figures, caveats, screenshot paths); seats read it and do not re-measure | As lean, with seats allowed to measure | Seats measure independently |
+
+Rules for every setting:
+- **Measure with a script, not an agent**, for anything checkable: bounding boxes, scroll width, contrast, figure drift, link checks. Spend agents only on judgment.
+- **One agent per file.** No agent reads the whole repository; give each the evidence file and the paths it needs.
+- **Cheap does not mean skipped.** A `lean` run still files every seat's verdict to the panel directory, still resolves each objection (ADAPT, RESIST or DEFER with a reason), and still measures the fixes. It is a Bounded run (see Bounded runs): fixes after the round are logged "applied, not re-judged", S3 is met by a measurement rather than a second round, and the Open frontier names the resume point and the setting that would close it (`full`).
+- **Log the spend** in the Compliance Check: setting, seats, model per seat, rounds, and every contract item the setting relaxed. Never report a `lean` run as a `full` one.
+- An explicit request from the person for more agents or a thorough panel always overrides the default; a request to save credits never lowers a setting the person raised.
 
 ## How the traversal works (non-linear)
 
