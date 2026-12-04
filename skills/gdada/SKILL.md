@@ -117,6 +117,8 @@ host previews the person can hear (WAV files and a browser listener), and is gra
 first (form A-B-A', 10-20 s loops, one idea per region, wrongness as one note) and run `scripts/music_check.py <music.txt> --keep name:"motif"` for
 every graded tune, so a graded motif is never lost when a tune is extended.
 
+**Music for a mod** (a soundtrack that plays by cue inside another game, with a listening site): read [references/mod-music.md](references/mod-music.md) (process, formats, rules MM1-MM7, how to replicate the Minecraft mod music run).
+
 ## Archive run type (content from a real archive)
 
 **Archive** builds places from real records, programs, places or people. Read [references/archive-craft.md](references/archive-craft.md) first: read the
