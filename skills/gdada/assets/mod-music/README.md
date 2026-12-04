@@ -1,0 +1,2 @@
+Banner art and the build script from `SolutionsAsService/minecraft-mod-music` (live: minecraft-mod-music.shadw.app), graded A+ (banners) and A (site) by the owner.
+`khemet.svg`, `olympia.svg`, `asgard.svg` are the three 1200x420 banners; `build-reference.py` is that repository's `tools/build.py` (needs `gdmusic`, numpy, Pillow, soundfile; not runnable alone). Lessons AG1-AG6: `../../references/mod-music.md`.

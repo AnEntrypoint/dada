@@ -25,3 +25,19 @@ formats are in [shadw-modding `docs/MUSIC.md`](https://github.com/SolutionsAsSer
 
 ## Replicating
 Copy `minecraft-mod-music`, replace `scores/` and the `GAMES`, `ORDER`, `CUES` tables in `tools/build.py` and the `CUES` dict in `tools/wire_mods.py`, then build, check, wire and compile. For Terraria the renderer feeds the mod directly (`content/music`, `music_track`; see `terraria-mods.md`); no engine is needed.
+
+## Banner art (graded A+ by the owner, 2026-12-04) and the site (graded A)
+The three mode banners are saved as standalone SVGs in [`../assets/mod-music/`](../assets/mod-music) (`khemet.svg`, `olympia.svg`, `asgard.svg`, 1200x420), with `build-reference.py` (the full `tools/build.py`: `GAMES` palettes and ramps, `art()`, the page and player-bar markup, the OG image). Reuse them as the starting point for the next mode; do not redraw from memory.
+
+What they are: one wide, quiet scene per mode, built only from gradients and flat polygons (no raster, about 2-3 KB each), seeded stars, a single big light source, three depth planes.
+- **Khemet**: teal night to gold horizon, a huge low sun (r 128) half behind two pyramids whose lit face is a second, lighter triangle, a dark dune, one thin Nile line in the accent teal.
+- **Olympia**: indigo to terracotta dusk, a pale moon (r 78) left, a temple on the right (pediment, eight columns each with one highlight stripe, stepped base) standing over a sea with a few shimmer dashes.
+- **Asgard**: near-black to slate, a blurred aurora band (a gradient path under a Gaussian blur), jagged mountains with snow-cap highlights, a dark Yggdrasil silhouette with a few rune-red points in the crown.
+
+Lessons (evidence: the first site graded "C plus", the second "A", its banners "A+"):
+- **AG1. One scene per mode, one light, three planes.** The banner is the mode's identity; each uses the mode's two accents and nothing else, so the three read as a family with different weather.
+- **AG2. Draw from flat shapes and gradients, never from effects stacked on a photo.** It stays sharp at any size, is deterministic, and is cheap to ship as inline SVG (`aria-hidden`, `preserveAspectRatio="xMidYMid slice"`, so it crops, never stretches).
+- **AG3. Keep the light source away from the label.** The Olympia moon first sat behind the card label and killed its contrast; move it to the empty side (cx 420, cy 236) and check text over art at every card size.
+- **AG4. Dark ground, one accent per mode, serif headlines, no rotated or slanted text.** The spectrogram strips use a per-mode dark ramp (background, accent, highlight) so the data is part of the art.
+- **AG5. Unique SVG ids per instance** (`id + game + uid`), because the same banner appears on the home card and the mode page; duplicate ids break gradients.
+- **AG6. Look at it.** Screenshot the page at desktop and 375 px (the hero title must wrap, not overflow) and read the console before claiming the design.
