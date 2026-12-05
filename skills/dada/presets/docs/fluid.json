@@ -1,0 +1,5 @@
+{
+  "project": "autheo-dev-docs",
+  "static_dir": "dist",
+  "routes": [{ "pattern": "/", "target": "static" }]
+}
