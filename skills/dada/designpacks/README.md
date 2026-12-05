@@ -13,6 +13,7 @@ A design language as data, so a run starts from a tested look and the next run l
 | `vga-sixteen` | adopted | A- (owner) | HolyC site (panel R1) | a site that looks like its subject: 16 colours enforced by the build, windows on a desk, marks on facts of uneven reliability |
 | `linguist-cabinet` | draft | B+ (owner, interim) | games-showcase second design (six seats, two rounds) | a dark site that catalogues many things in many languages: Linguist language colours, kind fills, a stack diagram as the signature, marks on every status and fact |
 | `label-sheet` | adopted | B+ (owner) | CannabisCo site (panel R1) | a site where each product is shown as its package label: a shared-scale data wheel, strict sample marking, a build that refuses thin real labels |
+| `shadcn-tokens` | draft | none | shadcn-svelte skill rules and the 2026-12-05 LearnSolidity, EngineDisplay and portfolio runs | UIs built from shadcn components in Svelte, Vue/Nuxt or React: semantic tokens with measured pairs in both modes, a ladder of contrast ratios as the signature; neutral on purpose, so a run adds topic hues |
 ## Use
 
 ```

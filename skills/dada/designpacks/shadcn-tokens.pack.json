@@ -1,0 +1,182 @@
+{
+  "designpack_version": "1",
+  "id": "shadcn-tokens",
+  "name": "shadcn Tokens",
+  "version": "0.1.0",
+  "status": "draft",
+  "summary": "shadcn's semantic token set (background, foreground, card, muted, border, primary, destructive, ring) as a DADA design pack, so a UI built from shadcn components in any framework (Svelte, Vue/Nuxt, React, Solid) starts from measured pairs and never from raw colour. The neutral base is a floor, not a look: a run must replace primary and add one hue per category from the topic.",
+  "intent": {
+    "mood": "calm, utilitarian, component-first; the interface recedes so the content's own colours carry meaning",
+    "for": [
+      "dashboards, tools and apps built from shadcn-svelte, shadcn-vue or shadcn/ui components",
+      "component kits and registries",
+      "any UI where a team will keep adding screens and needs one token vocabulary"
+    ],
+    "not_for": [
+      "posters, editorial pages and identities where the type or a drawing is the design",
+      "a site whose palette is not yet derived from its topic (this pack is neutral on purpose)"
+    ]
+  },
+  "tokens": {
+    "modes": {
+      "light": {
+        "background": "#FFFFFF",
+        "foreground": "#0A0A0A",
+        "card": "#FFFFFF",
+        "muted": "#F5F5F5",
+        "muted-foreground": "#525252",
+        "border": "#E5E5E5",
+        "primary": "#171717",
+        "primary-foreground": "#FAFAFA",
+        "destructive": "#B91C1C",
+        "destructive-foreground": "#FFFFFF",
+        "ring": "#525252"
+      },
+      "dark": {
+        "background": "#0A0A0A",
+        "foreground": "#FAFAFA",
+        "card": "#141414",
+        "muted": "#262626",
+        "muted-foreground": "#A3A3A3",
+        "border": "#2E2E2E",
+        "primary": "#FAFAFA",
+        "primary-foreground": "#171717",
+        "destructive": "#F87171",
+        "destructive-foreground": "#0A0A0A",
+        "ring": "#A3A3A3"
+      }
+    },
+    "pairs": [
+      {
+        "fg": "foreground",
+        "bg": "background",
+        "role": "text body",
+        "min_ratio": 7
+      },
+      {
+        "fg": "muted-foreground",
+        "bg": "background",
+        "role": "text secondary",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "foreground",
+        "bg": "card",
+        "role": "text on card",
+        "min_ratio": 7
+      },
+      {
+        "fg": "muted-foreground",
+        "bg": "muted",
+        "role": "text on muted",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "primary-foreground",
+        "bg": "primary",
+        "role": "text on primary",
+        "min_ratio": 7
+      },
+      {
+        "fg": "destructive-foreground",
+        "bg": "destructive",
+        "role": "text on destructive",
+        "min_ratio": 4.5
+      },
+      {
+        "fg": "destructive",
+        "bg": "background",
+        "role": "text signal",
+        "min_ratio": 4.5
+      }
+    ],
+    "type": {
+      "display": "\"Inter\", system-ui, sans-serif",
+      "text": "\"Inter\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
+      "base_px": 16,
+      "floor_px": 12
+    },
+    "shape": {
+      "radius_px": 8,
+      "target_px": 44,
+      "note": "one radius token (--radius) drives every corner; 44px targets (shadcn's default h-9 is 36px, so size=\"lg\" or a min-h override is required on touch); focus ring is a 2px ring token, never removed"
+    }
+  },
+  "signature": {
+    "name": "the token ladder",
+    "rule": "A ladder of every foreground/background pair the UI uses, in both modes, each row printed with its measured contrast ratio. It is the proof that no component reaches for a raw colour.",
+    "carries": "which token pairs exist and the contrast each one measures, in light and dark",
+    "derived_from": "the pack's own tokens.pairs, computed by scripts/validate_designpacks.py (contrast ratio), regenerated when a token changes",
+    "asset": "assets/shadcn-token-ladder.svg"
+  },
+  "motifs": [
+    {
+      "id": "compose-first",
+      "use": "every screen",
+      "rule": "Build from existing components (Tabs + Card + Field, Sidebar + Table) before writing markup; a custom block must say which component it could not use."
+    },
+    {
+      "id": "semantic-colour-only",
+      "use": "every colour in markup",
+      "rule": "bg-primary, text-muted-foreground, border; never a raw hex or a palette class such as bg-blue-500. Category hues are added as named tokens (--chart-1..n or --topic-name) in the same pack, each measured."
+    },
+    {
+      "id": "variant-before-override",
+      "use": "component styling",
+      "rule": "Use the component's variant and size props; `class` is for layout only. A colour or type override on a component is a missing token, so add the token."
+    }
+  ],
+  "status_encoding": [
+    {
+      "state": "ok",
+      "color": "foreground",
+      "shape": "filled square",
+      "word": "OK"
+    },
+    {
+      "state": "pending",
+      "color": "muted-foreground",
+      "shape": "hollow circle",
+      "word": "Pending"
+    },
+    {
+      "state": "failed",
+      "color": "destructive",
+      "shape": "cross",
+      "word": "Failed"
+    }
+  ],
+  "motion": {
+    "allowed": [
+      "opacity and transform on overlays (dialog, sheet, popover) under 200ms",
+      "focus ring"
+    ],
+    "reduced_motion": "off",
+    "hover": "gated"
+  },
+  "floors": [
+    "mobile"
+  ],
+  "never": [
+    "a raw colour value or a palette class in a component",
+    "space-x-* or space-y-* (use flex with gap)",
+    "a manual dark: colour override (the token already flips)",
+    "a hand-set z-index on dialog, sheet or popover",
+    "shipping the neutral zinc palette as the site's identity: derive primary and category hues from the topic",
+    "a control under 44px on touch (the default button is 36px)",
+    "removing the focus ring"
+  ],
+  "provenance": {
+    "source_run": "design of the shadcn-tokens pack from the shadcn-svelte skill rules (skills/shadcn-svelte in SolutionsAsService/shadcn-svelte) and the LearnSolidity, EngineDisplay and portfolio runs of 2026-12-05; not yet used on a site",
+    "date": "2026-12-05",
+    "measured": [
+      "14 declared pairs (7 per mode) meet their own min_ratio, computed by validate_designpacks.py: lowest 6.0:1 (muted-foreground on muted, dark)"
+    ],
+    "open": [
+      "no site built from it yet; draft until a run uses it and someone else grades it",
+      "default shadcn button height (36px) is below the Mobile Floor's 44px target and needs the lg size or an override",
+      "status shapes (square, circle, cross) are untested on a phone"
+    ]
+  }
+}
