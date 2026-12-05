@@ -104,7 +104,7 @@ forks use, with where each skill attaches to a run. External skills from
 
 ## Run manuals
 
-The run types (Full, Polish, Extend, Landing) are also published as data in
+The run types (Full, which also covers a makeover, Polish, Extend, Landing) are also published as data in
 [`skills/dada/runtypes/dada.manual.json`](skills/dada/runtypes/dada.manual.json), against the JSON Schema
 [`skills/dada/schema/dada-manual.schema.json`](skills/dada/schema/dada-manual.schema.json). It takes UTCP's declarative
 manual with direct call templates and MCP's capability detection and tool annotations, and adds the run contract,
