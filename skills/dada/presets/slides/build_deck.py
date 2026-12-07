@@ -26,6 +26,17 @@ def text(x, y, w, h, paras, size=18, color="#ffffff", bold=False, align="l", anc
     return dict(t="text", x=x, y=y, w=w, h=h, paras=paras, size=size, color=color, bold=bold, align=align,
                 anchor=anchor, font=font, spacing=spacing, caps=caps, mono=mono)
 
+def poly(points, fill):
+    """A filled polygon; points are (x, y) in inches."""
+    return dict(t="poly", pts=points, fill=fill)
+
+def mark(x, y, size, fill):
+    """The Autheo A mark (from the site favicon, a 32-unit box), as two polygons."""
+    k = size / 32.0
+    P = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+    return [poly(P([(3, 26), (14, 5), (19, 5), (29, 26), (22, 26), (16.5, 14), (11, 26)]), fill),
+            poly(P([(14, 23), (19, 23), (19, 28), (14, 28)]), fill)]
+
 def pic(x, y, w, h, path, fit="contain", frame=None, top=False):
     return dict(t="pic", x=x, y=y, w=w, h=h, path=path, fit=fit, frame=frame, top=top)
 
@@ -39,19 +50,22 @@ def chrome(theme, n, total, kicker, title, accent):
     if kicker:
         out.append(text(0.75, 0.42, 9, 0.3, kicker, size=12, color=accent, bold=True, caps=True))
     if title:
-        out.append(text(0.75, 0.72, 11.8, 1.0, title, size=32, color=c["text"], bold=True, anchor="t", spacing=1.0))
+        out.append(text(0.75, 0.72, 11.0, 1.0, title, size=32, color=c["text"], bold=True, anchor="t", spacing=1.0))
+    out += mark(12.05, 0.42, 0.5, accent)
     out.append(text(0.75, 7.08, 8, 0.3, theme["footer"], size=10, color=c["dim"]))
     out.append(text(11.6, 7.08, 1.0, 0.3, f"{n} / {total}", size=10, color=c["dim"], align="r"))
     return out
 
 def L_title(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = [rect(0, 0, W, H, fill=c["bg"])]
     # brand mark: stylised A built from rectangles/polygon-free shapes (simple blocks)
     out.append(rect(0, 0, 0.16, H, fill=a))
-    out.append(text(0.9, 1.7, 11.5, 0.4, s.get("kicker", ""), size=14, color=a, bold=True, caps=True))
-    out.append(text(0.9, 2.15, 11.5, 2.4, s["title"], size=58, color=c["text"], bold=True, spacing=0.98))
-    out.append(text(0.9, 4.75, 10.5, 1.0, s.get("subtitle", ""), size=22, color=c["dim"], spacing=1.25))
+    out.append(rect(9.6, 0.9, 3.0, 3.0, fill=c["panel"], radius=0.2))
+    out += mark(9.6 + 0.5, 0.9 + 0.5, 2.0, a)
+    out.append(text(0.9, 1.5, 8.0, 0.4, s.get("kicker", ""), size=14, color=a, bold=True, caps=True))
+    out.append(text(0.9, 1.95, 8.3, 2.4, s["title"], size=52, color=c["text"], bold=True, spacing=0.98))
+    out.append(text(0.9, 4.6, 11.5, 1.2, s.get("subtitle", ""), size=21, color=c["dim"], spacing=1.25))
     # status chips along the bottom
     x = 0.9
     for label, key in s.get("chips", []):
@@ -62,7 +76,7 @@ def L_title(s, theme, n, total):
     return out
 
 def L_table(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     cols = s["cols"]; widths = s["widths"]; rows = s["rows"]
     x0, y0 = 0.75, 1.95
@@ -80,7 +94,7 @@ def L_table(s, theme, n, total):
         x = x0
         for i, (cell, wd) in enumerate(zip(r["cells"], widths)):
             if i == s.get("badge_col", -1):
-                key = r.get("badge", "teal")
+                key = r.get("badge", "brand")
                 bw = min(wd - 0.3, 0.3 + 0.1 * len(cell))
                 out.append(rect(x + 0.18, y + rh / 2 - 0.2, bw, 0.4, fill=None, line=c[key], lw=0.022, radius=0.2))
                 out.append(text(x + 0.18, y + rh / 2 - 0.2, bw, 0.4, cell, size=12, color=c[key], bold=True, align="c", anchor="m"))
@@ -94,12 +108,12 @@ def L_table(s, theme, n, total):
     return out
 
 def L_stats(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     stats = s["stats"]; k = len(stats)
     gap = 0.3; cw = (11.8 - gap * (k - 1)) / k
     for i, st in enumerate(stats):
-        x = 0.75 + i * (cw + gap); col = c[st.get("color", s.get("accent", "teal"))]
+        x = 0.75 + i * (cw + gap); col = c[st.get("color", s.get("accent", "brand"))]
         out.append(rect(x, 2.0, cw, 2.15, fill=c["panel"], radius=0.12))
         out.append(rect(x, 2.0, cw, 0.07, fill=col))
         out.append(text(x, 2.2, cw, 1.2, st["value"], size=58, color=col, bold=True, align="c", anchor="m"))
@@ -110,7 +124,7 @@ def L_stats(s, theme, n, total):
     return out
 
 def L_shot(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     side = s.get("side", [])
     px = 0.75; pw = s.get("pw", 8.0 if side else 11.8)
@@ -125,7 +139,7 @@ def L_shot(s, theme, n, total):
     return out
 
 def L_shots2(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     for i, im in enumerate(s["images"]):
         x = 0.75 + i * 6.0
@@ -136,20 +150,22 @@ def L_shots2(s, theme, n, total):
     return out
 
 def L_cards(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     cards = s["cards"]; cols = s.get("cols", 3); rows = (len(cards) + cols - 1) // cols
     gap = 0.28; cw = (11.8 - gap * (cols - 1)) / cols
-    ch = (4.75 - gap * (rows - 1)) / rows
+    ch = s.get("h") or (4.75 - gap * (rows - 1)) / rows
     for i, cd in enumerate(cards):
         x = 0.75 + (i % cols) * (cw + gap); y = 1.95 + (i // cols) * (ch + gap)
-        col = c[cd.get("color", s.get("accent", "teal"))]
+        col = c[cd.get("color", s.get("accent", "brand"))]
         out.append(rect(x, y, cw, ch, fill=c["panel"], radius=0.1))
         out.append(rect(x, y, 0.08, ch, fill=col))
         out.append(text(x + 0.3, y + 0.14, cw - 0.45, 0.45, cd["title"], size=18, color=c["text"], bold=True, anchor="m"))
         if cd.get("tag"):
             out.append(text(x + 0.3, y + 0.58, cw - 0.45, 0.3, cd["tag"], size=11, color=col, bold=True, caps=True))
         out.append(text(x + 0.3, y + (0.92 if cd.get("tag") else 0.66), cw - 0.5, ch - 1.0, cd["text"], size=cd.get("size", 14), color=c["dim"], spacing=1.14))
+        if cd.get("url"):
+            out.append(text(x + 0.3, y + ch - 0.5, cw - 0.45, 0.35, cd["url"], size=11, color=col, mono=True, anchor="m"))
     return out
 
 def L_steps(s, theme, n, total):
@@ -165,17 +181,17 @@ def L_steps(s, theme, n, total):
         out.append(text(x + 0.22, 3.22, sw - 0.4, 1.1, st["text"], size=13, color=c["dim"], spacing=1.1))
     if s.get("code"):
         out.append(rect(0.75, 4.65, 11.8, 1.15, fill=c["code"], radius=0.08))
-        out.append(text(1.0, 4.65, 11.3, 1.15, s["code"], size=13, color=c["teal"], anchor="m", mono=True, spacing=1.25))
+        out.append(text(1.0, 4.65, 11.3, 1.15, s["code"], size=13, color=c.get("teal", c["brand"]), anchor="m", mono=True, spacing=1.25))
     if s.get("bullets"):
         out.append(text(0.75, 5.95, 11.8, 1.0, s["bullets"], size=15, color=c["dim"], spacing=1.15))
     return out
 
 def L_closing(s, theme, n, total):
-    c = theme["colors"]; a = c[s.get("accent", "teal")]
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
     out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
     items = s["items"]; k = len(items); gap = 0.28; cw = (11.8 - gap * (k - 1)) / k
     for i, it in enumerate(items):
-        x = 0.75 + i * (cw + gap); col = c[it.get("color", "teal")]
+        x = 0.75 + i * (cw + gap); col = c[it.get("color", "brand")]
         out.append(rect(x, 2.0, cw, 3.7, fill=c["panel"], radius=0.1))
         out.append(rect(x, 2.0, cw, 0.07, fill=col))
         out.append(text(x + 0.3, 2.25, cw - 0.5, 0.4, it["when"], size=12, color=col, bold=True, caps=True))
@@ -185,7 +201,44 @@ def L_closing(s, theme, n, total):
         out.append(text(0.75, 6.0, 11.8, 0.8, s["line"], size=20, color=c["text"], bold=True, anchor="m"))
     return out
 
-LAYOUTS = dict(title=L_title, table=L_table, stats=L_stats, shot=L_shot, shots2=L_shots2, cards=L_cards, steps=L_steps, closing=L_closing)
+
+def L_transcript(s, theme, n, total):
+    """A real tool run: short notes on the left, a terminal block on the right. Lines are (text, colour key)."""
+    c = theme["colors"]; a = c[s.get("accent", "coral")]
+    out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
+    side = s.get("side", [])
+    out.append(text(0.75, 2.0, 3.9, 4.4, [(b, {"space_after": 0.16}) for b in side], size=15, color=c["text"], spacing=1.18))
+    x0, y0, w, h = 4.95, 1.95, 7.65, 4.85
+    out.append(rect(x0, y0, w, h, fill=c["code"], radius=0.1))
+    out.append(rect(x0, y0, w, 0.38, fill=c["panel2"], radius=0.1))
+    out.append(rect(x0, y0 + 0.2, w, 0.18, fill=c["panel2"]))
+    for i, col in enumerate(("coral", "amber", "green")):
+        out.append(rect(x0 + 0.2 + i * 0.26, y0 + 0.11, 0.16, 0.16, fill=c[col], radius=0.08))
+    out.append(text(x0 + 1.1, y0, w - 1.3, 0.38, s.get("terminal_title", "autheo-mcp"), size=11, color=c["dim"], anchor="m", mono=True))
+    paras = [(ln[0] if ln[0] else " ", {"color": c.get(ln[1], c["text"]) if len(ln) > 1 else c["text"], "space_after": 0.015}) for ln in s["lines"]]
+    out.append(text(x0 + 0.3, y0 + 0.55, w - 0.5, h - 0.7, paras, size=s.get("size", 12), color=c["text"], mono=True, spacing=1.1))
+    if s.get("caption"):
+        out.append(text(x0, y0 + h + 0.08, w, 0.3, s["caption"], size=11, color=c["dim"]))
+    return out
+
+def L_links(s, theme, n, total):
+    c = theme["colors"]; a = c[s.get("accent", "brand")]
+    out = chrome(theme, n, total, s.get("kicker"), s["title"], a)
+    rows = s["rows"]; cols = 2; per = (len(rows) + 1) // 2
+    cw = 5.75; rh = min(0.72, 4.6 / per)
+    for i, r in enumerate(rows):
+        col = i // per; row = i % per
+        x = 0.75 + col * (cw + 0.3); y = 1.95 + row * (rh + 0.1)
+        k = c[r.get("color", s.get("accent", "brand"))]
+        out.append(rect(x, y, cw, rh, fill=c["panel"], radius=0.08))
+        out.append(rect(x, y, 0.07, rh, fill=k))
+        out.append(text(x + 0.25, y, 2.0, rh, r["label"], size=15, color=c["text"], bold=True, anchor="m"))
+        out.append(text(x + 2.2, y, cw - 2.35, rh, r["url"], size=13, color=k, anchor="m", mono=True))
+    if s.get("line"):
+        out.append(text(0.75, 6.45, 11.8, 0.5, s["line"], size=14, color=c["dim"]))
+    return out
+
+LAYOUTS = dict(transcript=L_transcript, links=L_links, title=L_title, table=L_table, stats=L_stats, shot=L_shot, shots2=L_shots2, cards=L_cards, steps=L_steps, closing=L_closing)
 
 
 # ---------------------------------------------------------------- renderers
@@ -244,6 +297,12 @@ def render_pptx(deck, theme, scenes, out_path, base):
                     f = r.font; f.name = mono if el["mono"] else (el["font"] or font)
                     f.size = Pt(ov.get("size", el["size"])); f.bold = ov.get("bold", el["bold"])
                     f.color.rgb = RGBColor(*rgb(ov.get("color", el["color"])))
+            elif el["t"] == "poly":
+                pts = [(Inches(x), Inches(y)) for x, y in el["pts"]]
+                fb = slide.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
+                fb.add_line_segments(pts[1:], close=True)
+                shp = fb.convert_to_shape()
+                shp.fill.solid(); shp.fill.fore_color.rgb = RGBColor(*rgb(el["fill"])); shp.line.fill.background()
             elif el["t"] == "pic":
                 p = Path(base) / el["path"]
                 im = Image.open(p); iw, ih = im.size
@@ -264,7 +323,7 @@ def render_html(deck, theme, scenes, out_path, base):
     for sc, _ in scenes:
         els = []
         for el in sc:
-            st = f"left:{el['x']}in;top:{el['y']}in;width:{el['w']}in;height:{el['h']}in;"
+            st = f"left:{el['x']}in;top:{el['y']}in;width:{el['w']}in;height:{el['h']}in;" if el["t"] != "poly" else ""
             if el["t"] == "rect":
                 bg = f"background:{el['fill']};" if el["fill"] else ""
                 bd = f"border:{el['lw']}in solid {el['line']};box-sizing:border-box;" if el["line"] else ""
@@ -282,6 +341,12 @@ def render_html(deck, theme, scenes, out_path, base):
                              f'margin:0 0 {ov.get("space_after", 0)}in 0;text-align:{ta}">{t}</p>')
                 ff = f"'{mono}',monospace" if el["mono"] else f"'{el['font'] or font}','Segoe UI',Arial,sans-serif"
                 els.append(f'<div class="e t" style="{st}justify-content:{an};font-family:{ff};">{body}</div>')
+            elif el["t"] == "poly":
+                xs = [a for a, _ in el["pts"]]; ys = [b for _, b in el["pts"]]
+                x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+                pts = " ".join(f"{(a - x0):.4f},{(b - y0):.4f}" for a, b in el["pts"])
+                els.append(f'<svg class="e" style="left:{x0}in;top:{y0}in;width:{x1 - x0}in;height:{y1 - y0}in" '
+                           f'viewBox="0 0 {x1 - x0:.4f} {y1 - y0:.4f}" preserveAspectRatio="none"><polygon points="{pts}" fill="{el["fill"]}"/></svg>')
             elif el["t"] == "pic":
                 p = Path(base) / el["path"]
                 mime = mimetypes.guess_type(str(p))[0] or "image/png"
