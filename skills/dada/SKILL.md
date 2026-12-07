@@ -83,6 +83,8 @@ Mode sets the governing criterion. Run type sets **how much of the artifact may 
 
 **Docs preset.** For documentation, reference or developer-portal work, start from [presets/docs/README.md](presets/docs/README.md): a Next.js static-export docs format (Markdown content, dark/light reading surface, sticky sidebar and outline, terminal-style search, code copy buttons, start-building home cards, committed `dist/` with the Shadw/Vercel files) that the owner graded A. State it in the Traversal Plan at R0 like a design pack, keep the content unchanged, swap only brand, palette, hero cards and the checks' private-string rules, and run its `check-dist.mjs`. It never replaces the Landing run's first-screen rule or the Mobile Floor.
 
+**Slides preset.** For a PowerPoint or PDF presentation, start from [presets/slides/README.md](presets/slides/README.md): `build_deck.py` turns one `deck.json` and `theme.json` into an editable `.pptx` and a `.pdf` from the same scene, with eight layouts (title, table, stats, shot, shots2, cards, steps, closing). Ten to twelve slides, titles that state the idea, real screenshots, computed numbers, a gaps slide with owners, and every slide rendered and looked at before delivery. State it in the Traversal Plan at R0.
+
 ## Bounded runs
 
 The person may cap the run: a number of critic rounds, "one round max, ship", a cost limit. A bounded run is a normal
