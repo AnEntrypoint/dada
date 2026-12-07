@@ -8,7 +8,7 @@ const presetDir = path.join(dir, "presets"); const presets = fs.existsSync(prese
 const need = ["id", "name", "region", "home", "sprite", "species", "role", "look", "mind", "voice", "behavior", "relationships", "lines"];
 const strict = cast.filter(c => c.d.lines && c.d.lines.length && c.d.voice);   // people who have been through an NPC run
 const FORMS = ["address", "gossip", "notice", "question", "inventory", "fragment", "anecdote", "surroundings", "numbers", "formal", "chatty", "nonsequitur", "stage"];
-const WHEN = /^(first_meeting|returning|late_night|morning|afternoon|evening|mind_low|mind_high|many_questions|mask_any|mask:\d+|talked:\d+|random:\d+|holding:\w+|flag:\w+|asked:\w+|answered:\w+|in_company_of:\w+|past_runs:\d+|past_robbed|past_ending|opinion:(trust|respect|fear|curiosity)(>=|<=)-?\d+)$/;
+const WHEN = /^(first_meeting|returning|late_night|morning|afternoon|evening|mind_low|mind_high|many_questions|mask_any|mask:\d+|talked:\d+|random:\d+|holding:\w+|flag:\w+|asked:\w+|answered:\w+|in_company_of:\w+|(?:in_region|away_from):\w+|past_runs:\d+|past_robbed|past_ending|opinion:(trust|respect|fear|curiosity)(>=|<=)-?\d+)$/;
 let linesAll = 0, firstAll = 0;
 const owner = new Map(), shingles = new Map();
 for (const { f, d } of strict) {
@@ -19,7 +19,7 @@ for (const { f, d } of strict) {
   if (d.behavior && (!d.behavior.routine || !(d.behavior.reacts || []).length)) errs.push(`${d.id}: behavior.routine and reacts`);
   if (!FORMS.includes((d.voice || {}).form)) errs.push(`${d.id}: voice.form must be one of ${FORMS.join("/")}`);
   const R = (d.behavior || {}).reacts || []; if (R.length < 5) errs.push(`${d.id}: ${R.length} reacts, want 5 or more`);
-  for (const r of R) if (!WHEN.test(r.when || "")) errs.push(`${d.id}: bad react when "${r.when}"`);
+  for (const r of R) if (!(r.when || "").split("&").every(w => WHEN.test(w)) || (r.when || "").split("&").length > 2) errs.push(`${d.id}: bad react when "${r.when}"`);
   if (new Set(R.map(r => (r.when || "").split(":")[0])).size < 3) errs.push(`${d.id}: reacts use fewer than 3 kinds of trigger`);
   const L = d.lines || [];
   { const first = L.filter(l => /(^|[\s"(])I(\b|')/.test(l.text || "")).length; linesAll += L.length; firstAll += first; if (L.length && first / L.length > 0.4) errs.push(`${d.id}: ${first} of ${L.length} lines say I (max 40%)`); } if (L.length < 4 || L.length > 8) errs.push(`${d.id}: ${L.length} lines, want 4-8`);
