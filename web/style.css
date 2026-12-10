@@ -293,3 +293,31 @@ footer p{font-size:12px!important}
 @media(max-width:650px){.hero{padding-bottom:59px}}
 .cap-desktop a{text-decoration:underline;text-underline-offset:3px}.hero .text-action{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art img{width:74%;margin-left:24%}}@media(max-width:650px){.hero-art picture{width:76%}}
 @media(min-width:1001px){.hero{padding-bottom:120px}}
+/* Follow-up maximisation run (max-R12 gates): one filled hero action, masthead pill demoted,
+   detail sentence under the CTA held to the same motion beats as the lede it left,
+   node-id underlined at rest (Cairo/Krug max-R12), graph-art cluster programme (M20). */
+.pill{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.hero .hero-cta{background:var(--red-deep);color:var(--paper);border-radius:999px;padding:14px 26px;font-size:15px;font-weight:600;min-height:48px}
+.hero .hero-cta:hover{background:var(--ink);color:var(--paper)}
+.hero-detail{font-size:15px;line-height:1.65;margin:18px 0 0;max-width:var(--measure);color:var(--ink)}
+.hero-detail a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.hero-detail{animation:beat40 var(--fall) step-end both}}
+@media(min-width:1001px) and (max-width:1699px){.hero-detail{animation:beat var(--fall) step-end both}}
+.hero h1 em.qi{color:var(--ink);font-size:1em}
+.node-id{text-decoration:underline;text-underline-offset:3px}
+.graph-art .graph-row>div{border-left:4px solid #748db2}
+.graph-art .cl-rules{border-left-color:#9aa7b8;background:rgba(229,231,235,.10)}
+.graph-art .cl-break{border-left-color:#f08fc0;background:rgba(252,231,243,.10)}
+.graph-art .cl-welcome{border-left-color:#f0a05a;background:rgba(255,237,213,.10)}
+.graph-art .cl-lens{border-left-color:#e879f9;background:rgba(250,232,255,.10)}
+/* Phone fold budget after M18 (measured: caption 803, 9px above the 812 fold):
+   tighten the new hero stack and seat the picture one step smaller on phones only. */
+@media(max-width:650px){.hero-detail{margin-top:10px;line-height:1.55}.hero-description{line-height:1.55}.hero .hero-cta{padding-top:10px;padding-bottom:10px;min-height:44px}.hero-art picture{width:56%}}
+@media(max-width:650px){.hero-art picture{width:60%}}
+@media(max-width:650px){.hero-art picture{width:76%}}
+/* M21 S4 push trial: desktop headline one step larger (was step*.82). */
+@media(min-width:1001px){.hero h1{font-size:calc(var(--step)*.9)}}
+/* max-R13 Krug F1: the last two colour-only links underlined at rest. */
+.artifact-note a{text-decoration:underline;text-underline-offset:3px}
+footer>a:last-child{text-decoration:underline;text-underline-offset:3px}
