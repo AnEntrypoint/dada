@@ -284,3 +284,7 @@ footer p{font-size:12px!important}
 @media(min-width:1001px){.hero-art figcaption{margin-top:94px}}
 @media(max-width:650px){.lite-gloss{display:inline}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:84px}}
+.masthead nav a:first-child{text-decoration:underline;text-underline-offset:3px}.cap-words a{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art{align-self:end}.hero-art figcaption{margin-top:12px}.showcase-section{padding-top:24px}}@media(max-width:650px){.hero-art img{filter:brightness(.88) contrast(1.12) saturate(1.05)}}
+@media(min-width:1001px){.hero-art figcaption{margin-top:0}}
+@media(min-width:1001px){.hero-content{padding-bottom:0}}
+.hero-summary{margin-bottom:0}
