@@ -6,13 +6,21 @@ root = Path(__file__).resolve().parents[1]
 skills = [path for path in (root / "skills").iterdir() if path.is_dir()]
 if not skills:
     raise SystemExit("No skill packages found")
+
+# Edges that AGENTS.md names as the Autonomous-mode invariant. The graph lives only in
+# references/anchor-graph.md; SKILL.md links to it, so these must survive any edit.
+AUTONOMY_EDGES = [
+    "kandCSA -->|Autonomous mode: inner necessity is the governing criterion of| c_adr",
+    "CRITICS -->|Autonomous mode: judge each move against| kandCSA",
+    "argyris -->|double loop revises the Autonomous criterion in| kandCSA",
+]
 for skill in skills:
     entry = skill / "SKILL.md"
     text = entry.read_text(encoding="utf-8")
-    sections = text.split("---", 2)
-    if len(sections) != 3 or sections[0].strip():
+    frontmatter = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not frontmatter:
         raise SystemExit(f"{entry}: YAML frontmatter required")
-    metadata = yaml.safe_load(sections[1])
+    metadata = yaml.safe_load(frontmatter.group(1))
     if not isinstance(metadata, dict):
         raise SystemExit(f"{entry}: metadata must be a mapping")
     if metadata.get("name") != skill.name or not re.fullmatch(r"[a-z0-9-]{1,64}", skill.name):
@@ -31,6 +39,17 @@ for skill in skills:
             reference = (skill / target.split("#", 1)[0]).resolve()
             if not reference.is_relative_to(skill.resolve()) or not reference.is_file():
                 raise SystemExit(f"{entry}: invalid local reference {target}")
+    graph_path = skill / "references" / "anchor-graph.md"
+    if graph_path.is_file():
+        graph_text = graph_path.read_text(encoding="utf-8")
+        blocks = re.findall(r"```mermaid\n(.*?)```", graph_text, re.S)
+        if len(blocks) != 1:
+            raise SystemExit(f"{graph_path}: expected exactly one mermaid block, found {len(blocks)}")
+        for edge in AUTONOMY_EDGES:
+            if edge not in blocks[0]:
+                raise SystemExit(f"{graph_path}: missing Autonomous-mode edge: {edge}")
+        if "references/anchor-graph.md" not in text:
+            raise SystemExit(f"{entry}: must link to references/anchor-graph.md")
     discovery = root / ".agents" / "skills" / skill.name
     if not discovery.is_symlink() or discovery.resolve() != skill.resolve():
         raise SystemExit(f"{skill}: workspace discovery link is invalid")
