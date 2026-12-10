@@ -1,0 +1,9 @@
+node_modules/
+.next/
+web/out/
+.build/
+artifacts/
+.gm/
+.env
+.env.*
+*.log

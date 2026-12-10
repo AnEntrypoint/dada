@@ -1,0 +1,17 @@
+{
+  "name": "",
+  "family": "",
+  "rival": "",
+  "sources": [],
+  "palette": {
+    "ink": "#000000", "paper": "#ffffff", "shade": "#000000", "light": "#ffffff",
+    "accent": "#000000", "zoneA": "#000000", "zoneB": "#000000",
+    "plate": "#000000", "text": "#ffffff"
+  },
+  "line": { "outer_px": 2, "inner_px": 1 },
+  "shade": { "steps": 2, "texture": "halftone|dither|flat|hatch" },
+  "light": { "direction_deg": 225, "time": "dusk" },
+  "signature_devices": [],
+  "measured": { "ink_share": 0, "warm_share": 0, "edge_density": 0 },
+  "reject": []
+}

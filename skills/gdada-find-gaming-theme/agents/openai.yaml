@@ -1,0 +1,4 @@
+interface:
+  display_name: "GDADA find gaming theme"
+  short_description: "Turn design docs and concept art into a checkable art theme"
+  default_prompt: "Use $gdada-find-gaming-theme to read this game's design docs and concept art, then develop a distinctive matching art theme (THEME.md, theme.json) and prove it."
