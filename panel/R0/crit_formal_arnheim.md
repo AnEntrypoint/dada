@@ -1,0 +1,10 @@
+- Anchor used: DADA GitHub Pages first screen (`web/index.html`); idea — Make/Question/Go further as one directed field, echoed by the MAKE/BREAK sculpture.
+- Observed: 1280×800 — eye enters black pill top-right and “Make.” top-left, travels down the black headline to red italic “Go further.”, then diagonally to the sculpture at x430 y390 w818 h545, bottom 935 past the 800 fold; caption right 1285 past 1280, hero bottom 836. 375×812 — same vertical path, sculpture begins y702, x0 w467 right 467 past 375, bottom 1013; only the top of MAKE is visible in-fold.
+- Findings:
+  F1 [defect] The heaviest mass — sculpture, lower-right — is amputated by the fold at both widths, so directed diagonal tension from headline to red plane dies at the frame edge instead of resting in balance.
+  F2 [defect] At 375 the beige MAKE letters sit on near-matching cream ground (figure/ground failure): the entry point to the image is almost invisible, and overflow x0–467 vs figure box x22 w317 breaks the structural skeleton.
+  F3 [defect] Two competing first pulls — isolated black pill (top-right) vs. black headline (left) — split entry with no bridging vector; at 375 the pill’s wrapped mass outweighs the wordmark it should serve.
+  F4 [premise] Arnheim balance requires the bottom-right weight to counterpoise the top-left type inside the frame; cropping it below/past the edge makes the field top-left-heavy and unresolved — “NO FIXED ROUNDS / STOPS WHEN IT HOLDS” is itself cut at 800.
+  F5 [claim] The red headline word and red plane inside the sculpture do form one congruent upward vector — when both are fully in frame, the eye’s travel is purposeful.
+- Verdict: OBJECT
+- Requested change: F1/F4 — bring the whole sculpture (and hero-bottom line) inside the first-screen frame at 1280×800 and 375×812, or scale/reposition so its weight rests in-fold; F2 — strengthen MAKE’s figure/ground separation and contain the image within its figure box at 375; F3 — subordinate the pill’s weight/size at 375 so entry is singular.

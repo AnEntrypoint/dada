@@ -1,0 +1,9 @@
+- Anchor used: Steve Krug, *Don't Make Me Think* — a first-time visitor must grasp what the page is, what is clickable, and what to do within five seconds, without decoding insider language or needless words.
+- Observed: At 1280px and 375px, “A GRAPHIC DESIGN SKILL FOR AI AGENTS,” “Make. Question. Go further.,” and “Install the skill” are immediately visible; “five stop conditions” is linked and glossed in-line; phones show the short “(Lite: one round, only if asked.)” gloss. At 1280px the new excerpt wraps to the fold edge; at 375px it is absent from the first screen while the caption reads “LAST OBJECTION MOVED IT.”
+- Findings:
+  - F1 [claim] Five-second test passes at both widths: topic, audience (“For designers who work with AI agents”), and the single dominant boxed action, “Install the skill,” are plain and visible before any reading.
+  - F2 [claim] R3/R4 gloss state survived M10: linked, glossed “five stop conditions” at both widths and the short Lite gloss on phones.
+  - F3 [defect] The desktop excerpt links “Panel R1: Arnheim · Krug · Cairo” to the Arnheim verdict file only (evidence-r5), so the link text promises a different destination than it delivers, and adds undecodable names at the fold edge.
+  - F4 [defect] On phones, the linked names/excerpt are absent from the fold and the caption’s unexplained “LAST OBJECTION MOVED IT” forces the visitor to decode an insider reference.
+- Verdict: OBJECT
+- Requested change: F3 — relabel to the actual destination, e.g. “Panel R1 verdict — Arnheim,” or link each name separately; move the credit off the first screen. F4 — on phones, gloss or drop the caption tail so no insider phrase is required to understand the image. F1–F2 — none.

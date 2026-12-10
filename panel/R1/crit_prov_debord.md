@@ -1,0 +1,10 @@
+- Anchor used: Guy Debord, *The Society of the Spectacle* — the spectacle is not images but a social relation mediated by images (thesis 4); lived relations replaced by their representation (thesis 1).
+- Observed: web/index.html hero and revised claims (lines 6-7, 22-23, 28-38, 40) against skills/dada/SKILL.md:10-18,250-270 and README.md:28,53-54; evidence-r1.md:7-17,20-27.
+- Findings:
+F1 [claim] "No move quota: a run stops when its five stop conditions hold" (index.html:22) is backed — SKILL.md:18,254-262 (S1-S5), README.md:28. Passes audit.
+F2 [claim] Headings Traversal Plan/Decision Records/Panel Reports/Anchor Ledger/Compliance Check (index.html:30-34) match SKILL.md:12-16 exactly; "52 critic seats, 50 authorities" (index.html:37) matches README.md:53-54 and anchor-graph.md:958-960 (52 seat files confirmed; Shklovsky/Pater duplicated). Passes.
+F3 [claim] "3–7 sit per run" (index.html:37) has no source: pick_panel.py:114-119 sets size from required seats with no 3-7 bound, and SKILL.md states none. A precise number the procedure cannot reproduce — spectacle of auditability.
+F4 [defect] Hero sculpture (index.html:23) is now complete in-fold (evidence-r1.md:7-10) but remains image, not claim: alt narrates "MAKE, BREAK, REMAKE… preserves MAKE with a red RE" while caption reads MAKE/QUESTION/REVISE, and neither shows traversal, critics, or the five artifacts the fold promises. The picture stands in for the lived process it cannot depict.
+F5 [claim] Overselling verbs survive the revision: "turns your brief into ambitious design" (index.html:22) and "keeps going until the work holds together" (index.html:28) promise an outcome no source measures; SKILL.md:18 promises only convergence of stop conditions, with incompleteness declared if forced.
+- Verdict: OBJECT
+- Requested change: F3 delete or source the 3–7 bound in pick_panel/SKILL; F4 align alt/caption and label sculpture as decoration, not summary of the method; F5 replace outcome verbs with the SKILL's own stop-condition language.

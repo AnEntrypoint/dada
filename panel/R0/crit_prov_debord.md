@@ -1,0 +1,11 @@
+- Anchor used: Guy Debord, *The Society of the Spectacle*, theses 1–4 — social relations mediated by images; what appears replaces what is lived.
+- Observed: `web/index.html:7,22,24,32,41` hero/install claims against `skills/dada/SKILL.md:18,28,62,95-102,107-115,197` and `README.md:12,15,23,53-54`; first-screen overflow in `evidence-r0.md:8-12`.
+- Findings:
+  F1 [claim] “Checked by independent critics” (`index.html:22,32`) is unconditional, but SKILL permits one author writing seats sequentially and warns it “cannot disagree with itself” (`SKILL.md:95-97,197`); lean is default (`SKILL.md:107,115`).
+  F2 [claim] “No fixed rounds / stops when it holds” (`index.html:7,24,40`) conflates no move quota (`SKILL.md:18`) with rounds, which are capped at 3 for Polish/Extend/Landing (`SKILL.md:62`), one in lean (`SKILL.md:115`), and bounded/incomplete stops exist (`SKILL.md:90-102`).
+  F3 [claim] “52 critics” (`index.html:7,37`) counts seat files on disk (`README.md:53-54`; `evidence-r0.md:26`), not critics sitting on a run — 3 minimum lean, 5–7 mode panels (`SKILL.md:28`).
+  F4 [claim] “Five things you get back” renames SKILL’s five artifacts — Traversal Plan, Decision Records, Panel Reports, Anchor Ledger, Compliance Check (`SKILL.md:12-16`) — as Route/Source list/Finish checklist (`index.html:30-34`), so the promised list is not the contract named.
+  F5 [defect] Hero sculpture stands in for the work but is incomplete in the first screen at both sizes (`evidence-r0.md:8-12`), violating the skill’s own complete-first-screen rule (`SKILL.md:37`): image announcing ambition, not the thing summarily shown.
+  F6 [claim] `npx skills add AnEntrypoint/dada -s dada` and `$dada` token (`index.html:41`) are backed verbatim (`README.md:12,23`; prerequisites stated at `index.html:41`) — the one hero claim the source fully keeps.
+- Verdict: OBJECT
+- Requested change: F1 state independence only when separate agents sat, else say sequential seat reports; F2 qualify no move quota, name round caps/bounded stops and the five stop conditions; F3 “52 seat definitions; 3–7 sit per run”; F4 use SKILL artifact names or map each renamed item explicitly; F5 make the hero graphic complete in both first screens or replace the slogan image with a summary of the five outputs; F6 none.
