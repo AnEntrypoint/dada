@@ -91,3 +91,5 @@ print(f"Held amendments intact: {len(held)}")
 
 # Site links: graph #L targets, blob paths and in-page anchors in web/index.html must resolve.
 subprocess.run([sys.executable, str(root / "tools" / "check_links.py")], check=True)
+# Frontend design lint over web/ (fails on FAIL-level rules; WARNs are advisory design decisions).
+subprocess.run([sys.executable, str(root / "tools" / "web_lint.py")], check=True)

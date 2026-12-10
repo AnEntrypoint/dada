@@ -154,14 +154,14 @@ Check your tool list, and any tool-search or registry facility you have, for too
 | Job | Use, if available | Fallback |
 |---|---|---|
 | Render and navigate the anchor graph | A Mermaid or diagram renderer, visualizer, graph database or knowledge-graph tool; a Mermaid parser to validate | Mermaid text in `DESIGN-LOG.md` |
-| Compute the Frontier | A graph query for unvisited in- and out-neighbours of visited nodes | Read the edge lines of the graph and list them by hand |
+| Compute the Frontier | A graph query for unvisited in- and out-neighbours of visited nodes | `scripts/frontier.py --visited <ids>` in this skill (stdlib, parses the graph's mermaid edges); failing that, read the edge lines and list them by hand |
 | Track workflow state | A todo, plan, task-list or workflow-engine tool: one task per Frontier candidate taken and per panel round | A checklist in `DESIGN-LOG.md` |
 | Run the panel | A sub-agent, task or parallel-agent tool: one agent per literary reference (see Step 2c), **launched at most three at a time, each filing its verdict to a panel directory** | Sequential, written one reference at a time |
 | Collect panel reports | A panel directory on disk plus `scripts/collect_panel.py`, listing which seats reported | List the panel directory by hand |
 | Choose the panel | `scripts/pick_panel.py` (required seats by mode, run type and context; the rest by rating, plus one rotation seat) | The mode's required critics plus seats chosen by hand, each with a written reason |
 | Brief each seat | `seats/<seat_id>.md`: the seat's literature, persona and prompt template | Write the prompt from the graph node, keeping the persona fields |
 | Record the run | `scripts/import_log.py` into `ledger/runs.jsonl`, then `scripts/rate_seats.py` | A row in the lessons repository's run index |
-| Measure the artifact | A render-and-inspect tool (headless browser, pixel sampling, link fetch) driven by a seat or by a script | Quote the numbers you can compute by hand |
+| Measure the artifact | A render-and-inspect tool (headless browser, pixel sampling, link fetch) driven by a seat or by a script | Quote the numbers you can compute by hand; `tools/check_links.py` in the dada repo checks graph `#L` targets, blob paths, in-page anchors and local assets |
 | Persist the log | A docs, notes or artifact tool, in addition to `DESIGN-LOG.md` | `DESIGN-LOG.md` only |
 
 Record in the Traversal Plan which tool you used for each job, or "none available". Do not invent tools, and do not claim a tool was used unless you called it.

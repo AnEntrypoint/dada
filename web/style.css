@@ -254,17 +254,17 @@ footer p{font-size:12px!important}
 .hero .text-action{border-bottom:none;padding-bottom:2px}
 .hero-art figcaption span{background:transparent;color:var(--band);padding:0;margin:0;box-decoration-break:initial}
 @media(min-width:1001px){.hero h1{font-size:calc(var(--step)*.88)}.hero .eyebrow{margin-bottom:16px}.hero-description{margin-top:10px;margin-bottom:10px}.hero-art img{margin-left:32%}}
-@media(max-width:650px){.pill{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}.wordmark span{display:none}.hero{padding-bottom:48px}}
+@media(max-width:650px){.pill{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}.wordmark span{display:none}}
 .mark-link{padding-inline:8px}
 @media(min-width:1001px){.hero-art figcaption{margin-top:31px}}
-@media(max-width:650px){.hero-art picture{width:58%}}
+@media(max-width:650px){}
 @keyframes beat50{from{opacity:0}50%{opacity:1}to{opacity:1}}
 @media(min-width:1151px){.build-chip{animation:beat50 var(--fall) step-end both}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:19px}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:73px}}
 @media(min-width:1001px){.hero-art figcaption{justify-content:flex-end}}
 .hero-excerpt{font:12px/1.5 var(--mono);color:var(--muted);margin:8px 0 0;max-width:46ch}.hero-art picture{overflow:hidden}@media(min-width:1001px){.build-chip{animation:beat50 var(--fall) step-end both}.hero-art img{width:84%;margin-left:-8%}}@media(max-width:650px){.hero-art picture{width:52%}.hero{padding-bottom:16px}.pill{border-width:2px;font-weight:700}.hero-excerpt{display:none}}
-@media(min-width:1001px){.hero-art img{width:66%;margin-left:32%}.hero h1{font-size:calc(var(--step)*.84)}.hero .eyebrow{margin-bottom:12px}.hero-description{margin-top:8px;margin-bottom:8px}.hero-excerpt{margin-top:4px}}@media(max-width:650px){.lite-gloss{display:none}.hero-art picture{width:48%}.hero{padding-bottom:8px}}
+@media(min-width:1001px){.hero-art img{width:66%;margin-left:32%}.hero h1{font-size:calc(var(--step)*.84)}.hero .eyebrow{margin-bottom:12px}.hero-description{margin-top:8px;margin-bottom:8px}.hero-excerpt{margin-top:4px}}@media(max-width:650px){.hero-art picture{width:48%}.hero{padding-bottom:8px}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:141px}}
 .lite-short{display:none}@media(max-width:650px){.lite-gloss{display:none}.lite-short{display:inline}.hero-top{margin-top:4px}.hero-content{padding-top:8px}.eyebrow{margin-bottom:8px}.hero-description{margin-top:6px;margin-bottom:6px}.hero-summary{margin-top:4px}.hero-art picture{width:54%}.hero-art figcaption{margin-top:0}.pill{border-width:1.5px;font-weight:600;padding:10px 12px}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:91px}}
@@ -277,7 +277,7 @@ footer p{font-size:12px!important}
 @media(min-width:1001px){.hero-art figcaption{margin-top:157px}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:154px}}
 @media(max-width:650px){.hero-art picture{width:60%;margin-inline:auto}.hero-art figcaption span{background:var(--band);color:var(--paper);padding:6px 10px}.hero-art figcaption a{color:inherit}}
-@media(max-width:650px){.hero-art picture{width:56%}.masthead{padding-top:9px;padding-bottom:9px}.hero-top{margin-top:0}.hero-content{padding-top:4px}.hero-description{margin-top:2px;margin-bottom:2px}.hero-summary{margin-top:0;padding-top:0}}
+@media(max-width:650px){.masthead{padding-top:9px;padding-bottom:9px}.hero-top{margin-top:0}.hero-content{padding-top:4px}.hero-description{margin-top:2px;margin-bottom:2px}.hero-summary{margin-top:0;padding-top:0}}
 .run-excerpt{font:12px/1.6 var(--mono);color:#d5ccbb;margin:0 0 34px;max-width:72ch}.run-excerpt a{color:#f2efe6;text-decoration:underline;text-underline-offset:3px}.cap-mobile a{text-decoration:underline;text-underline-offset:3px}@media(max-width:650px){.cap-words{display:none}.hero-art picture{width:68%}.hero-art img{filter:brightness(.94) contrast(1.08)}}
 @media(min-width:1001px){.hero-art figcaption{margin-top:114px}}
 .run-excerpt{font-size:15px!important}
@@ -291,7 +291,7 @@ footer p{font-size:12px!important}
 .hero-description a{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero{padding-bottom:93px}}@media(max-width:650px){.hero-art img{filter:brightness(.84) contrast(1.15) saturate(1.08)}}
 @media(min-width:1001px){.hero{padding-bottom:118px}}
 @media(max-width:650px){.hero{padding-bottom:59px}}
-.cap-desktop a{text-decoration:underline;text-underline-offset:3px}.hero .text-action{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art img{width:74%;margin-left:24%}}@media(max-width:650px){.hero-art picture{width:76%}}
+.cap-desktop a{text-decoration:underline;text-underline-offset:3px}.hero .text-action{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art img{width:74%;margin-left:24%}}@media(max-width:650px){}
 @media(min-width:1001px){.hero{padding-bottom:120px}}
 /* Follow-up maximisation run (max-R12 gates): one filled hero action, masthead pill demoted,
    detail sentence under the CTA held to the same motion beats as the lede it left,
@@ -321,3 +321,75 @@ footer p{font-size:12px!important}
 /* max-R13 Krug F1: the last two colour-only links underlined at rest. */
 .artifact-note a{text-decoration:underline;text-underline-offset:3px}
 footer>a:last-child{text-decoration:underline;text-underline-offset:3px}
+/* Dark scheme (prefers-color-scheme): the navy band's ground becomes the page ground;
+   tokens invert (--ink<->--paper), red brightens for the dark ground. Every pair
+   recomputed: paper/ground 15.73, muted/ground 8.72, red/ground 6.39 (large),
+   paper on red-deep CTA 5.20, gold/peach/small unchanged on band/panel (>=6.47). */
+@media (prefers-color-scheme: dark){
+:root{--paper:#101623;--ink:#f2efe6;--muted:#b9b4a4;--red:#ff6a4d;--rule:#f2efe6}
+body{background:#101623}
+.masthead{background:#0d1322}
+.hero{background:linear-gradient(180deg,#141b2c 0%,#101623 100%)}
+.deliverable-section{background:linear-gradient(180deg,#0d1322 0%,#0a101d 100%)}
+footer{background:linear-gradient(180deg,#0a101d 0%,#080d17 100%)}
+a:focus-visible,button:focus-visible{outline-color:#ff6a4d}
+.hero-art figcaption span{color:#f2efe6}
+.hero .hero-cta{color:#f2efe6}
+.skip-link{background:#f2efe6;color:#101623}
+.mark-link:hover,.hero .text-action:hover{color:#ff6a4d}
+main .install-section{background:#050b18;color:#f2efe6}
+main .install-steps pre{color:#f2efe6}
+}
+@media (max-width:650px) and (prefers-color-scheme: dark){
+.hero-art figcaption span{background:#f2efe6;color:#101623}
+}
+@media (prefers-color-scheme: dark){
+main .install-step-heading button{color:#f2efe6}
+main .install-step-heading button:hover{border-color:#f2efe6}
+}
+/* Multi-page split: subpage titles are h1 (floor M9 names the page); rules mirror the
+   h2/h3 rules they replace, declarations verbatim, so rendering is unchanged. */
+.section-heading h1{font:400 calc(var(--step)*.9)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}
+.deliverable-section h1{font:400 calc(var(--step)*.8)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}
+.artifact-set h2{grid-column:2;font:500 18px/1.3 var(--sans);letter-spacing:-.015em;margin:0}
+.install-invitation h1{font:400 var(--step)/.97 var(--display);letter-spacing:-.055em;margin:50px 0 35px -.04em}
+.install-invitation h1 em{font-family:var(--serif);font-weight:600;color:#ff997e}
+.install-step-heading h2{font-size:16px;font-weight:500;margin:0}
+/* split-R1 fixes (M25). */
+.masthead nav a:not(.pill),.masthead nav>span{display:inline-flex;align-items:center;min-height:44px}
+.masthead nav a:not(.pill){text-decoration:underline;text-underline-offset:3px}
+.masthead nav [aria-current="page"]{font-weight:600}
+.graph-art .graph-row>div.cl-rules{border-left-color:#9aa7b8}
+.graph-art .graph-row>div.cl-break{border-left-color:#f08fc0}
+.graph-art .graph-row>div.cl-welcome{border-left-color:#f0a05a}
+.graph-art .graph-row>div.cl-lens{border-left-color:#e879f9}
+@media(min-width:1001px){.hero-art figcaption{margin-top:-4px}.cap-desktop a{display:inline-flex;align-items:center;min-height:24px}}
+/* install order swap reverted: floor M9 (h1 in fold) outranks it; command measured in-fold invitation-first (Krug split-R1 F2 y745 < 844 fold) */
+.run-excerpt{font-family:var(--sans);font-size:15px;line-height:1.65;max-width:55ch}
+.section-heading h1 em,.deliverable-section h1 em{display:block;margin-left:.35em}
+@media(min-width:1151px){.graph-art .graph-row:nth-of-type(2)>div:first-child{transform:translateX(14px)}.graph-art .graph-row:nth-of-type(2)>div:last-child{transform:translateX(-14px)}}
+.starter-prompt{transform:rotate(-1.2deg)}
+.range-uses span{display:block;font:400 clamp(26px,3.4vw,44px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.range-uses span:nth-child(2){margin-left:1.2em}
+.range-uses span:nth-child(3){margin-left:2.4em;font-style:italic;color:var(--red)}
+.range-uses span:nth-child(4){margin-left:3.6em}
+.range-uses span:nth-child(5){margin-left:4.8em;font-style:italic}
+.install-success-h{font:12px var(--mono);letter-spacing:.035em;color:#e7ce94;margin:0 0 10px}
+.section-heading em,.deliverable-section em{font-family:var(--display)}
+.install-invitation h1 em{font-family:var(--display)}
+.hero h1 em{font-family:var(--display);font-size:.8em}
+@media(max-width:650px){.hero h1{letter-spacing:-.03em;line-height:1.04}.section-heading h1,.section-heading h2,.deliverable-section h1,.deliverable-section h2{letter-spacing:-.021em}}
+/* Phone masthead fit with three nav items (split-R1): at 360px the middle link squeezed to 39px. */
+@media(max-width:650px){.masthead{padding-left:4%;padding-right:4%}.masthead nav{gap:8px}.masthead .wordmark{font-size:24px}.masthead .pill{padding-left:10px;padding-right:10px}}
+/* split-R2 fixes (M26). */
+span.node-id{text-decoration:none}
+@media(max-width:650px){.section-heading h1,.deliverable-section h1{line-height:1.04}.install-invitation h1{letter-spacing:-.03em;line-height:1.04}}
+.section-heading h1 em,.deliverable-section h1 em,.install-invitation h1 em{transform:rotate(-1.2deg);margin-top:-.06em}
+@media(min-width:1151px){.graph-art .graph-row:nth-of-type(2)>div:first-child{transform:translateX(38px)}.graph-art .graph-row:nth-of-type(2)>div:last-child{transform:translateX(-38px)}}
+.starter-prompt{transform:rotate(-2deg) translateX(10px)}
+.range-uses span:nth-child(1){font-size:clamp(28px,3vw,38px)}
+.range-uses span:nth-child(2){margin-left:1.2em;font-weight:600;font-size:clamp(34px,3.8vw,48px)}
+.range-uses span:nth-child(3){margin-left:2.1em;font-size:clamp(26px,3vw,36px)}
+.range-uses span:nth-child(4){margin-left:3.8em;font-size:clamp(40px,4.4vw,54px)}
+.range-uses span:nth-child(5){margin-left:5.2em;font-size:clamp(30px,3.4vw,42px)}
+.pair-note{font:15px/1.6 var(--mono);color:#d5ccbb;margin:-12px 0 24px;max-width:55ch}

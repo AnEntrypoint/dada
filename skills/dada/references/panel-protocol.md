@@ -64,6 +64,26 @@ anything the caller remembers seeing.
 
 Nothing else. Everything else belongs in a file the seat reads.
 
+## Verdict lines for the ledger
+
+`import_log.py` also reads prose verdict lines under a panel heading, so a log whose Panel Reports
+summarise verdicts in prose still records seat-rounds — provided each round carries one line in
+exactly this shape:
+
+    Verdicts panel/R13/: Arnheim PASS; Debord PASS; Cairo OBJECT; Krug OBJECT.
+
+Names may be comma-, `and`- or slash-joined per verdict (`Arnheim, Cairo, Debord OBJECT`).
+Parentheticals after a verdict are ignored by the parser. Prefer the full Step 2c table; the
+prose line is the floor, not the ceiling.
+
+## Round numbering across resumed runs
+
+Rounds keep one increasing sequence per artifact (`panel/R0`, `panel/R1`, …). A resumed or
+follow-up run on the same artifact may prefix its rounds (`panel/max-R12`, …) provided the log's
+Traversal Plan states the prefix and the sequence does not collide with existing directories.
+Verification re-seats after an evidence-only correction continue the sequence; they are not new
+design rounds.
+
 ## Collector
 
 `scripts/collect_panel.py` lists which seats reported and which did not:

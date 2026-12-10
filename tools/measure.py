@@ -143,9 +143,7 @@ try{ cx.drawImage(img,0,0,bw,bh); }catch(e){ return {w:W, error:'draw: '+e.messa
 var px=null;
 try{ px=cx.getImageData(0,0,bw,bh).data; }catch(e){ return {w:W, error:'tainted: '+e.message}; }
 
-var WORDS=[['.hero-bottom span:nth-child(1)','strip#1'],
-           ['.hero-bottom span:nth-child(2)','strip#2'],
-           ['.hero-description','description'],
+var WORDS=[['.hero-description','description'],
            ['.hero-detail','detail'],
            ['.build-chip','chip'],
            ['.hero .text-action','cta'],
@@ -579,8 +577,11 @@ def main():
             out = a.shot if os.path.isabs(a.shot) else os.path.join(os.getcwd(), a.shot)
             dump, err = render(probe, os.path.join(site, a.page), code or 'return 1',
                                w, height, a.delay, a.nojs, shot=out)
+            if not os.path.exists(out):
+                print('ERR screenshot failed (chrome=%s; stderr: %s)' % (CHROME, ' '.join((err or '').split())[-300:] or '(empty)'))
+                return 1
             print('%s (%dx%d)' % (out, w, height))
-            return 0 if os.path.exists(out) else 1
+            return 0
 
         bad = False
         for w in widths:

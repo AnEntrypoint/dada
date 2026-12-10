@@ -38,6 +38,8 @@ names the failure that put it here; the lesson numbers refer to `LESSONS.md` in 
 | `[hidden]` state | after every interaction, every `[hidden]` element computes `display: none` | an author `display` rule beats the attribute; add `[hidden]{display:none !important}` (lesson 55) |
 | Smallest label | the smallest text in any figure, measured at the **narrowest supported viewport** | a figure's labels rendered at 3.5 px on a phone (lesson 50) |
 | Data encoding | every grid line, tick, bar and animation extent derived from the data scale, checked against the figure it encodes | a time-driven flood kept growing after the data stopped (lesson 46) |
+| Shared datum between breakpoints | any two boxes the layout aligns (caption/summary, baselines) measured equal at a width *between* breakpoints (e.g. 1001px), not only at 1280/1100 | an extrapolated container width hid a possible wrap for two rounds; the 1001px measure was exact only when finally taken |
+| Motion cross word list | every visible hero word is scored; a selector matching nothing is itself a finding, and the scored count is printed (`0 of 6 scored words`) | a preset scored five words while a sixth sat unscored under the moving artwork; the evidence then claimed eight |
 | Printed figures | every number on the page re-computed from its source after the last edit (Step 2g) | figures drift as later moves land |
 | Claims about software | every sentence that states a limit, default or refusal checked against `file:line` | copy written from memory of the code overstated it (lesson 44) |
 | Links | every internal link resolves; no page without an inbound link | a flagship page with no inbound link (lesson 52) |

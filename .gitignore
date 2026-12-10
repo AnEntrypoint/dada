@@ -4,3 +4,7 @@
 DESIGN-LOG.md
 DESIGN-CARRY-FORWARD.md
 __pycache__/
+# First GH-pages run: per-round screenshots are local evidence (verdicts + evidence .md are committed)
+runs/dada-gh-pages-r0/fold-*.png
+runs/dada-gh-pages-r0/fs*.txt
+runs/dada-gh-pages-r0/measure-*.txt
