@@ -278,3 +278,9 @@ footer p{font-size:12px!important}
 @media(min-width:1001px){.hero-art figcaption{margin-top:154px}}
 @media(max-width:650px){.hero-art picture{width:60%;margin-inline:auto}.hero-art figcaption span{background:var(--band);color:var(--paper);padding:6px 10px}.hero-art figcaption a{color:inherit}}
 @media(max-width:650px){.hero-art picture{width:56%}.masthead{padding-top:9px;padding-bottom:9px}.hero-top{margin-top:0}.hero-content{padding-top:4px}.hero-description{margin-top:2px;margin-bottom:2px}.hero-summary{margin-top:0;padding-top:0}}
+.run-excerpt{font:12px/1.6 var(--mono);color:#d5ccbb;margin:0 0 34px;max-width:72ch}.run-excerpt a{color:#f2efe6;text-decoration:underline;text-underline-offset:3px}.cap-mobile a{text-decoration:underline;text-underline-offset:3px}@media(max-width:650px){.cap-words{display:none}.hero-art picture{width:68%}.hero-art img{filter:brightness(.94) contrast(1.08)}}
+@media(min-width:1001px){.hero-art figcaption{margin-top:114px}}
+.run-excerpt{font-size:15px!important}
+@media(min-width:1001px){.hero-art figcaption{margin-top:94px}}
+@media(max-width:650px){.lite-gloss{display:inline}}
+@media(min-width:1001px){.hero-art figcaption{margin-top:84px}}
