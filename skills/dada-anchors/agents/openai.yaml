@@ -1,0 +1,4 @@
+interface:
+  display_name: "DADA Anchors: the workflow as a literature graph"
+  short_description: "The DADA workflow as a backreferencing literature graph"
+  default_prompt: "Use $dada-anchors to find the literature anchor and graph edges for a design move, and cite the anchor in its decision record."

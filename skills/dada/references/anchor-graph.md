@@ -332,6 +332,42 @@ flowchart LR
     gombrich["The Sense of Order (E. H. Gombrich)"]:::autonomy
     poetics["Poetics (Aristotle)"]:::autonomy
   end
+  %% Process anchors: each names the DADA workflow concept it stands for (the comment before the node).
+  subgraph PROCESS["Process: Traversal, Records and the Stop Test"]
+    %% Frontier (one hop from visited anchors, both directions)
+    hart["A Formal Basis for the Heuristic Determination of Minimum Cost Paths (Peter Hart, Nils Nilsson, Bertram Raphael)"]:::process
+    %% Non-linear traversal and associative trails
+    bush["As We May Think (Vannevar Bush)"]:::process
+    %% REOPENED moves and dependency-directed backtracking
+    stallman["Dependency-Directed Backtracking (Richard Stallman, Gerald Sussman)"]:::process
+    %% Branch comparison in a Pugh-Matrix; losers SCRAPped
+    pughTD["Total Design: Integrated Methods for Successful Product Engineering (Stuart Pugh)"]:::process
+    %% Seed: exploit visited anchors, explore the Frontier
+    march["Exploration and Exploitation in Organizational Learning (James G. March)"]:::process
+    %% Leverage tiebreak when Frontier candidates rank equal
+    pareto["Cours d'économie politique (Vilfredo Pareto)"]:::process
+    %% Measure the move, assert on the computed value
+    kelvin["Electrical Units of Measurement (William Thomson, Lord Kelvin)"]:::process
+    %% Inert lever: a measure stops being a measure once it becomes the target
+    goodhartM["Problems of Monetary Management: The U.K. Experience (Charles Goodhart)"]:::process
+    %% Saturation (S3)
+    glaserStrauss["The Discovery of Grounded Theory (Barney G. Glaser, Anselm L. Strauss)"]:::process
+    %% Premortem, WHOLE round R0
+    klein["Performing a Project Premortem (Gary Klein)"]:::process
+    %% Andon: stop making new moves until the objection is resolved
+    ohnoTPS["Toyota Production System: Beyond Large-Scale Production (Taiichi Ohno)"]:::process
+    %% Looking back before closing (stop test)
+    polya["How to Solve It (George Pólya)"]:::process
+    %% Compliance Check: every line pointed to where it is satisfied
+    gawande["The Checklist Manifesto (Atul Gawande)"]:::process
+    %% Carry-Forward Ledger: tacit run knowledge made explicit
+    nonaka["The Knowledge-Creating Company (Ikujiro Nonaka, Hirotaka Takeuchi)"]:::process
+    polanyi["The Tacit Dimension (Michael Polanyi)"]:::process
+    %% Degenerating programme triggers a frame swap
+    lakatos["Proofs and Refutations (Imre Lakatos)"]:::process
+    %% S4 ambition push: escalate the chosen Breaker, with a measured delta
+    locke["A Theory of Goal Setting and Task Performance (Edwin A. Locke, Gary P. Latham)"]:::process
+  end
   fft -->|debate context for| lookC
   fft -.->|reaffirmed by| pater
   brody -->|signatory of| fft
@@ -866,6 +902,36 @@ flowchart LR
   kandCSA -->|Autonomous mode: inner necessity is the governing criterion of| c_adr
   CRITICS -->|Autonomous mode: judge each move against| kandCSA
   argyris -->|double loop revises the Autonomous criterion in| kandCSA
+  %% Process edges. Dotted edges are back-references: they point to an anchor already visited.
+  bush -->|associative trails precede the Frontier| hart
+  bush -.->|trail back-references reopen| stallman
+  hart -->|one-hop frontier of unvisited neighbours| march
+  hart -->|R0 objections become the first Frontier candidates| klein
+  march -->|exploit visited anchors, explore the Frontier for the seed| CRITICS
+  stallman -->|reopens every dependent move of| c_adr
+  stallman -.->|dependency back-reference to the seed| hart
+  pughTD -->|selection matrix compares spike branches in| c_pugh
+  pughTD -->|scraps the losing branch| c_spike
+  pareto -->|leverage tiebreak ranks equal candidates by| meadows
+  kelvin -->|measure the move before judging it| c_genchi
+  kelvin -.->|assert on the computed value| popper
+  goodhartM -->|inert lever: a measured target stops measuring| c_goodhart
+  goodhartM -->|S4 demands a measured delta, not a declared push| locke
+  glaserStrauss -->|S3 saturation across two WHOLE rounds| CRITICS
+  klein -->|premortem R0 on an inherited artifact| c_premortem
+  ohnoTPS -->|andon: stop new moves until resolved| c_andon
+  ohnoTPS -->|Five Whys resolve the objection| c_five
+  polya -->|looking back precedes the stop test S1 to S5| c_dod
+  gawande -->|compliance check, one line per requirement| c_dod
+  nonaka -->|tacit run knowledge made explicit as the Carry-Forward Ledger| c_naur
+  polanyi -->|we know more than we can tell, so the ledger records facts| nonaka
+  lakatos -->|degenerating programme triggers a frame swap| kuhn
+  lakatos -.->|a refuted premise is an OVERRULE, not a move| popper
+  locke -->|S4 ambition push escalates the chosen Breaker in| BREAK
+  rams -->|deletion review: less, but better| c_refactor
+  toulmin -->|grounds, warrant and rebuttal for each objection| c_adr
+  popper -->|a change that no measurement can refute is not a change| kelvin
+  classDef process fill:#f1f5f9,stroke:#334155,color:#111827
   classDef stance fill:#fef3c7,stroke:#b45309,color:#111827
   classDef rules fill:#e5e7eb,stroke:#374151,color:#111827
   classDef break fill:#fce7f3,stroke:#be185d,color:#111827
