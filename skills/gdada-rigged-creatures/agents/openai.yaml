@@ -1,0 +1,4 @@
+interface:
+  display_name: "GDADA rigged creatures"
+  short_description: "Skinned GLB creatures in a cel-shaded Three.js game"
+  default_prompt: "Use $gdada-rigged-creatures to load, shade in the cel style, animate and judge real skinned creature models in a Three.js game."
