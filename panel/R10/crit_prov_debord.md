@@ -1,0 +1,9 @@
+- Anchor used: Debord, *The Society of the Spectacle* — spectacle is not the image but a social relation mediated by images (theses 1, 4); a representation that replaces the lived process it advertises is the defect to hunt.
+- Observed: index.html:23 hero image captioned "ILLUSTRATION, NOT A RUN RECORD" / phone "not a run record — see the objection", all three spans linked to panel/R1/crit_formal_arnheim.md; index.html:36 excerpt below the artifact list; index.html:22,28 hero lede and #what copy. Evidence: runs/dada-gh-pages-r0/evidence-r10.md:8-16,23-29.
+- Findings:
+  F1 [claim] The hero no longer lets its image pass for lived work: the caption renounces run-record status and routes to the recorded objection in the same line (index.html:23), so the image is demoted from evidence to illustration.
+  F2 [claim] The excerpt quotes Arnheim R1 F2 whole and verbatim — checked against panel/R1/crit_formal_arnheim.md F2 — with Krug's illegibility and Cairo's 4px-margin premise as separate, separately linked grounds (index.html:36; panel/R1/crit_use_krug.md F5, crit_evid_cairo.md F6 premise). Critique is cited as relation, not pasted as decoration, though its placement as a closing credential under the artifact list is the residual recuperation risk.
+  F3 [claim] The closing measure is arithmetic the evidence backs: caption bottom 738 of 812 = 74px above the fold (index.html:36; evidence-r10.md:12), replacing the earlier assertion with a checkable number.
+  F4 [claim] No overselling verb survives its source: "five stop conditions… or it reports the run incomplete. No move quota" (index.html:22) and the Lite gloss kept once in #what (index.html:28, absent from the lede) match skills/dada/SKILL.md:18 and README.md:28; sizes on index.html:23 are the disclosed rounding of measured slots (evidence-r10.md:14-16).
+- Verdict: PASS
+- Requested change: none

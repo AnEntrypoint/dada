@@ -291,3 +291,5 @@ footer p{font-size:12px!important}
 .hero-description a{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero{padding-bottom:93px}}@media(max-width:650px){.hero-art img{filter:brightness(.84) contrast(1.15) saturate(1.08)}}
 @media(min-width:1001px){.hero{padding-bottom:118px}}
 @media(max-width:650px){.hero{padding-bottom:59px}}
+.cap-desktop a{text-decoration:underline;text-underline-offset:3px}.hero .text-action{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art img{width:74%;margin-left:24%}}@media(max-width:650px){.hero-art picture{width:76%}}
+@media(min-width:1001px){.hero{padding-bottom:120px}}
