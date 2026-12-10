@@ -1,0 +1,9 @@
+- Anchor used: Arnheim, Art and Visual Perception — the work as structural skeleton and field of forces: weight × distance from centre, figure–ground segregation, directed tensions resolved inside the frame.
+- Observed: Desktop 1280×800 screenshot and evidence — sculpture img x575 w672, bottom 664, right 1248; caption bottom 683 = summary bottom 683; hero bottom 803, band wholly below the 800 fold. Phone 375×812 screenshot and evidence — img x60 w241, margins 60/59 in 360 client, bottom 699; navy caption block bottom 755, 57px above fold; hero bottom 830.
+- Findings:
+  F1 [claim] Desktop datum holds: enlarged sculpture seated on its shadow 19px above the shared 683 caption/summary line binds left text weight and right pictorial weight into one skeleton, with no weight resting outside the viewport frame.
+  F2 [defect] Phone figure–ground fails at w241: cream MAKE/REMAKE fronts sit near the cream page ground, segregating only by narrow side-faces and drop shadow, so upper contours threaten to dissolve into ground.
+  F3 [defect] Internal directed forces die inside the picture: the red plane thrusts up-right and the taped BREAK thrusts right into empty picture ground near the right edge (img right 1248), tension unresolved by any containing contour or counterforce.
+  F4 [claim] Phone sequence resolves: centred sculpture (60/59) under the single column gives a clean downward path from title to navy terminator, which now rests 57px inside the fold rather than clipped at it.
+- Verdict: OBJECT
+- Requested change: F2 — strengthen phone-scale separation of cream fronts from ground (darker side-face/shadow or contour) without moving the centred w241 seat; F3 — pull the rightward red/tape thrusts inward or close them with a counter-contour so the force resolves inside the picture; F1/F4 — none.
