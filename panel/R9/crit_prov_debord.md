@@ -1,0 +1,8 @@
+- Anchor used: Debord, *The Society of the Spectacle* — the spectacle is a social relation mediated by images; what appears announces itself as good, and must be checked against the lived thing it replaces.
+- Observed: web/index.html:36 quotes Arnheim R1 F2 whole below the artifact list, with Krug (illegibility) and Cairo (4px premise) as separate linked findings; evidence-r9.md:11-15 prints sizes against measured slots on a nominal basis and Lite gloss bottoms at both widths (618 desktop, 465 phone, both in-fold); web/index.html:23 links the phone caption plainly ("see the objection ↗") but on desktop links only "MAKE / BREAK / REMAKE", leaving "ILLUSTRATION, NOT A RUN RECORD" itself unlinked.
+- Findings:
+  F1 [claim] Excerpt, separate Krug/Cairo grounds, tracked links, sizes/nominal basis and Lite gloss match panel/R1 files and evidence-r9.md — no oversell found there.
+  F2 [defect] Desktop caption splits title-link from disclaimer (web/index.html:23): the linked words promise the artwork, the landing file is an objection to its placement; the phone caption says so plainly, the desktop one does not.
+  F3 [premise] The buried objection now also works as a badge — "hence the caption moved" (web/index.html:36) converts critique into advertisement for the skill, the smooth surface announcing the product's honesty rather than showing a run.
+- Verdict: OBJECT
+- Requested change: F2 link the desktop "ILLUSTRATION, NOT A RUN RECORD" span (or the whole caption) to the same Arnheim verdict with objection wording, as on phone; F3 drop "hence the caption moved" or tie it to the printed 37px-above-fold measure, so the footnote records rather than sells.

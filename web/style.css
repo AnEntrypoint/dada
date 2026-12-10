@@ -288,3 +288,6 @@ footer p{font-size:12px!important}
 @media(min-width:1001px){.hero-art figcaption{margin-top:0}}
 @media(min-width:1001px){.hero-content{padding-bottom:0}}
 .hero-summary{margin-bottom:0}
+.hero-description a{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero{padding-bottom:93px}}@media(max-width:650px){.hero-art img{filter:brightness(.84) contrast(1.15) saturate(1.08)}}
+@media(min-width:1001px){.hero{padding-bottom:118px}}
+@media(max-width:650px){.hero{padding-bottom:59px}}
