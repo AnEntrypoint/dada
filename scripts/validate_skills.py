@@ -80,3 +80,14 @@ print(f"Valid ledger: {number} runs, {len(seat_ids)} seats")
 
 # The run manual (skills/dada/runtypes) is the machine-readable form of SKILL.md's run-type table.
 subprocess.run([sys.executable, str(dada / "scripts" / "validate_runtypes.py"), "--seats-dir", str(dada / "seats")], check=True)
+
+# Held amendments: prose amendments carried here pending an upstream resync must survive in SKILL.md.
+held = json.loads((dada / "references" / "held-amendments.json").read_text(encoding="utf-8"))["held_amendments"]
+skill_text = (dada / "SKILL.md").read_text(encoding="utf-8")
+missing = [f"amendment {h['amendment']}: {h['phrase']!r}" for h in held if h["phrase"] not in skill_text]
+if missing:
+    raise SystemExit("held amendments missing from SKILL.md (resync dropped them?): " + "; ".join(missing))
+print(f"Held amendments intact: {len(held)}")
+
+# Site links: graph #L targets, blob paths and in-page anchors in web/index.html must resolve.
+subprocess.run([sys.executable, str(root / "tools" / "check_links.py")], check=True)

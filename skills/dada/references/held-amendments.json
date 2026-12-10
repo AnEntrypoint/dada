@@ -1,0 +1,65 @@
+{
+ "held_amendments": [
+  {
+   "amendment": "10",
+   "phrase": "one agent per literary reference",
+   "note": "one subagent per literary reference, not per critic"
+  },
+  {
+   "amendment": "9",
+   "phrase": "Step 2g",
+   "note": "re-measure every figure at final state before the stop test"
+  },
+  {
+   "amendment": "12",
+   "phrase": "frame swap",
+   "note": "frame swap is a graph object (frame_swap node), prose form here"
+  },
+  {
+   "amendment": "2d",
+   "phrase": "premise refuted",
+   "note": "overrule whose premise a measurement refuses"
+  },
+  {
+   "amendment": "7",
+   "phrase": "Carry-Forward",
+   "note": "Carry-Forward Ledger"
+  },
+  {
+   "amendment": "contract",
+   "phrase": "no move quota",
+   "note": "no move quota; stop conditions govern"
+  },
+  {
+   "amendment": "S4",
+   "phrase": "measured delta",
+   "note": "S4 push requires a measured delta or measured inert-lever finding"
+  },
+  {
+   "amendment": "33",
+   "phrase": "at most three",
+   "note": "panel seats launched at most three at a time"
+  },
+  {
+   "amendment": "32",
+   "phrase": "verdict is a file",
+   "note": "a verdict is a file, not a return value (panel protocol)"
+  },
+  {
+   "amendment": "floor",
+   "phrase": "Mobile Floor",
+   "note": "Mobile Floor applies to every run that ships a page"
+  },
+  {
+   "amendment": "R0",
+   "phrase": "premortem",
+   "note": "premortem WHOLE round R0 on any inherited artifact"
+  },
+  {
+   "amendment": "2f",
+   "phrase": "residual diff",
+   "note": "Step 2f deletion review plus the residual diff"
+  }
+ ],
+ "note": "Amendments held in this repo pending an upstream (gdaw) resync. scripts/validate_skills.py fails if any marker phrase disappears from skills/dada/SKILL.md, so a resync that drops one fails loudly instead of silently. When upstream carries an amendment, remove its row here."
+}

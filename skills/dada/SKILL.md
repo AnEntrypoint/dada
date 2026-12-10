@@ -101,6 +101,12 @@ run with an early stop, not a different process, and it says so:
   them, and log them as "applied, not re-judged". Do not convene a round past the cap to make the log look complete.
 - **Close honestly.** S2 and S3 are usually not met; the Stop test says which, the run is reported as incomplete under
   the bound, and the Open frontier names the resume point (which seats, on which state).
+- **When no browser is available, freeze the baseline.** If the render tool refuses or is absent mid-run, the last
+  rendered state becomes the verification baseline: post-baseline moves are limited to deltas provable from source
+  (shorter text in a measured container, cascade-deterministic declarations), every figure taken after the freeze is
+  labelled source-verified in the evidence and never reported as rendered, and the Open frontier names the seats
+  whose rendered verdict is still owed. A seat whose doctrine requires rendered perception OBJECTs on that ground
+  alone; that OBJECT is procedural, not a design defect, and the resume point is the re-render, not a redesign.
 
 ## Cost (credits): `lean` by default, `full` or `max` when asked
 
@@ -195,7 +201,7 @@ Mode field: Reception dial (Autonomous) | Advanced pole and Acceptable pole (Ada
 
 - Composition: the required critics for your mode, chosen from the CRITICS box.
 - Independence: if you have a sub-agent or task tool, **one agent per literary reference, not per critic**. Every thinker named in a panel critic — and every text in the LENSES cluster — is instantiated as its own agent, arguing from that author's own doctrine alone: a two- or three-name critic (`Critic: Apollonian Order (Wölfflin, Gombrich)`) convenes Wölfflin and Gombrich as two separate agents. No reference may be merged into a composite voice, dropped, or reduced to a label, and the run is not compliant while a required critic has never sat on the panel. The panel must still meet the mode's composition rule. Otherwise write each reference's report in full before reading the others, with no voice reacting to another's verdict.
-- Evidence rule: every critic must point to something observable in the artifact and name one literature anchor that grounds the judgment. A critic that cites only the plan is invalid; redo it.
+- Evidence rule: every critic must point to something observable in the artifact and name one literature anchor that grounds the judgment. A critic that cites only the plan is invalid; redo it. The evidence file lists the screenshot paths for the round; a verdict on a state for which no screenshot or measure of that state exists must tag that finding `[premise]` and name the missing render — seats do not silently pass unrendered states.
 - Run the Critical Response Process in this order: (1) statements of meaning, what the work seems to say; (2) artist questions; (3) neutral questions from critics; (4) opinions, only after the artist permits them.
 - Any critic may pull the Andon. Stop making new moves until its objection is resolved.
 - **Measurement (see [the field notes](references/field-notes.md), §2).** The panel does not measure by default. Where the artifact can be inspected, convene `Critic: Evidence (Cairo)` as a seat briefed to *run measurements* — contrast over images, focus visibility, overflow, target size, link inventory, and for a website the First screen rule (the landing graphic's full bounding box, bottom edge included, at 1280 x 800 and 375 x 812) — rather than to read screenshots, and give `Critic: Inclusion (Mace)` a named focus-visibility check. A finding that appears only in a tool's output is measured on the rendered page before a move is spent on it.
@@ -247,7 +253,7 @@ The same rule binds this log: a verification row is evidence only if it was meas
 
 ### Step 3. Whole-artifact rounds
 
-Moves that pass alone can fail together. Run a **WHOLE** panel round on the entire artifact whenever a cluster of related moves settles, whenever the Frontier changes substantially, and always before the stop test. Objections raised here about interactions become new Frontier candidates or REOPENED moves. Whole-artifact rounds are not capped, but if 3 consecutive whole rounds each produce a new OBJECT, do not make another move: perform a frame swap or a double-loop revision of the criterion, panel or graph instead.
+Moves that pass alone can fail together. Run a **WHOLE** panel round on the entire artifact whenever a cluster of related moves settles, whenever the Frontier changes substantially, and always before the stop test. Objections raised here about interactions become new Frontier candidates or REOPENED moves. Whole-artifact rounds after the last design move are capped per run type where the table caps them (Polish, Extend and Landing: 3 post-move WHOLE rounds; Full: uncapped, governed by the stop conditions). Verification re-seats convened only to judge a corrected figure or evidence wording are not new WHOLE rounds and do not consume the cap. If 3 consecutive whole rounds each produce a new OBJECT, do not make another move: perform a frame swap or a double-loop revision of the criterion, panel or graph instead.
 
 ### Step 4. Stop test and close
 

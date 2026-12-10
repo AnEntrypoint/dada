@@ -101,6 +101,21 @@ def parse(text, index, mode):
             in_resolutions = title.lower().startswith("resolutions")
             current_round = None if in_resolutions else panel_round(title, in_reports)
             continue
+        if current_round and not line.startswith("|"):
+            # prose verdict lines: "Verdicts <dir>/: Cairo PASS (...); Arnheim, Debord OBJECT ..."
+            vm = re.search(r'[Vv]erdicts?\b[^:]*:\s*(.+)', line)
+            if vm:
+                text = re.sub(r'\([^)]*\)', '', vm.group(1))
+                for m2 in re.finditer(r'([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .,/-]*?)\b(PASS|OBJECT)\b', text):
+                    names_raw = m2.group(1)
+                    names = [n.strip() for n in re.split(r'\s*(?:,|/|\+|\band\b)\s*', names_raw) if n.strip()]
+                    for n in names:
+                        sid = map_seat(n, index, mode)
+                        if sid:
+                            seat_rounds.append({"seat": sid, "round": current_round, "verdict": m2.group(2)})
+                        else:
+                            unmapped.add(n[:60])
+            continue
         if not line.startswith("|") or set(line.replace("|", "").strip()) <= set("-: "):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

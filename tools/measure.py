@@ -146,6 +146,7 @@ try{ px=cx.getImageData(0,0,bw,bh).data; }catch(e){ return {w:W, error:'tainted:
 var WORDS=[['.hero-bottom span:nth-child(1)','strip#1'],
            ['.hero-bottom span:nth-child(2)','strip#2'],
            ['.hero-description','description'],
+           ['.hero-detail','detail'],
            ['.build-chip','chip'],
            ['.hero .text-action','cta'],
            ['.hero h1','headline'],
@@ -493,10 +494,12 @@ def render(probe, src, code, w, h, delay, nojs, shot=None, extra=(), base=None):
 
 
 
-def extract(dump):
+def extract(dump, err=''):
     m = re.search(r'<pre id="out">(.*?)</pre>', dump, re.S)
     if not m:
-        return 'ERR no result element — page or probe failed to load'
+        tail = ' '.join((err or '').split())[-300:]
+        return ('ERR no result element — page or probe failed to load '
+                '(chrome=%s; stderr: %s)' % (CHROME, tail or '(empty)'))
     return html.unescape(m.group(1)).strip()
 
 
@@ -590,7 +593,7 @@ def main():
                                    w, height, a.delay, a.nojs,
                                    extra=os.environ.get('CHROME_ARGS', '').split() + (MOBILE_ARGS if (a.preset == 'mobile' and code is None) else []),
                                    base=origin if (code is None and name == 'perf') else None)
-                res = extract(dump)
+                res = extract(dump, err)
                 if res.startswith('ERR'):
                     bad = True
                     print('%s: %s' % (name, res))
