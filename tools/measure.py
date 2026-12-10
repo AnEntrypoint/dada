@@ -293,8 +293,36 @@ const grammar=out.map(o=>o.status).filter(Boolean)
 return {w:W, steps:out, grammarBugs:grammar, focusable:btns.filter(b=>!b.hidden).length};
 """
 
+# Load performance, read from the browser's own timing entries rather than
+# inferred from the source. Budgets are the web.dev "good" thresholds for
+# FCP 1.8s, LCP 2.5s, CLS 0.1 and TTFB 0.8s. These are local-copy numbers, so
+# they bound the page's own cost (markup, CSS, JS, images), not network latency.
+# `imgNoDims` counts <img> without width and height, the usual cause of CLS.
+P_PERF = r"""
+const nav=win.performance.getEntriesByType('navigation')[0]||{};
+const paint=win.performance.getEntriesByType('paint');
+const fcpE=paint.find(e=>e.name==='first-contentful-paint');
+const lcpE=win.performance.getEntriesByType('largest-contentful-paint');
+const lcp=lcpE.length?lcpE[lcpE.length-1].startTime:null;
+const cls=win.performance.getEntriesByType('layout-shift')
+  .filter(e=>!e.hadRecentInput).reduce((a,e)=>a+e.value,0);
+const res=win.performance.getEntriesByType('resource');
+const bytes=res.reduce((a,e)=>a+(e.transferSize||0),0);
+const r=v=>v==null?null:Math.round(v);
+const m={ttfb:r(nav.responseStart),dcl:r(nav.domContentLoadedEventEnd),load:r(nav.loadEventEnd),
+         fcp:r(fcpE&&fcpE.startTime),lcp:r(lcp),cls:+cls.toFixed(3)};
+const budget={ttfb:800,fcp:1800,lcp:2500,cls:0.1};
+const over=Object.keys(budget).filter(k=>m[k]!=null&&m[k]>budget[k]);
+// A null is an entry the browser did not record in this run, not a pass. Name it.
+const unmeasured=['fcp','lcp'].filter(k=>m[k]==null);
+const imgNoDims=[...doc.querySelectorAll('img')].filter(i=>!i.getAttribute('width')||!i.getAttribute('height')).length;
+return {w:W, metrics:m, requests:res.length, kbTransferred:Math.round(bytes/1024),
+        imgNoDims:imgNoDims, overBudget:over, unmeasured:unmeasured, total:over.length};
+"""
+
 PRESETS = {
     'overflow': P_OVERFLOW,
+    'perf': P_PERF,
     'targets': P_TARGETS,
     'bands': P_BANDS,
     'contrast': P_CONTRAST,
@@ -302,7 +330,7 @@ PRESETS = {
     'state': P_STATE,
     'cross': P_CROSS,
 }
-ALL = ['overflow', 'targets', 'bands', 'contrast', 'structure', 'state', 'cross']
+ALL = ['overflow', 'perf', 'targets', 'bands', 'contrast', 'structure', 'state', 'cross']
 
 # The case panels are hidden unless their tab is chosen, so a rect taken inside
 # one reads 0x0. Clicking the tab first is the whole of the fix.
@@ -338,11 +366,43 @@ def stage(v=None, nojs=False):
     return d, site, probe
 
 
-def render(probe, src, code, w, h, delay, nojs, shot=None, extra=()):
-    url = 'file://%s?src=file://%s&w=%d&h=%d&d=%d&js=%s%s' % (
-        probe, src, w, h, delay,
-        __import__('urllib.parse', fromlist=['quote']).quote(code),
-        '&nojs=1' if nojs else '')
+def serve(root):
+    """Serve the staged copy over http on loopback, for timing that file:// hides.
+
+    Chromium exposes no subresource Resource Timing for opaque file:// origins,
+    so a load-time reading must come from a real origin. The probe and the
+    page share that origin, so the probe can still read the iframe's DOM.
+    """
+    import socket
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        port = s.getsockname()[1]
+    proc = subprocess.Popen(
+        [sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1',
+         '--directory', root],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(100):
+        try:
+            socket.create_connection(('127.0.0.1', port), timeout=0.1).close()
+            return proc, 'http://127.0.0.1:%d' % port
+        except OSError:
+            time.sleep(0.05)
+    proc.kill()
+    raise RuntimeError('local server did not start')
+
+
+def render(probe, src, code, w, h, delay, nojs, shot=None, extra=(), base=None):
+    if base:
+        # base is the http origin of the staged copy root; probe.html and site/ live there.
+        from urllib.parse import quote
+        url = '%s/probe.html?src=%s&w=%d&h=%d&d=%d&js=%s%s' % (
+            base, quote(base + '/site/index.html', safe=''), w, h, delay,
+            quote(code, safe=''), '&nojs=1' if nojs else '')
+    else:
+        url = 'file://%s?src=file://%s&w=%d&h=%d&d=%d&js=%s%s' % (
+            probe, src, w, h, delay,
+            __import__('urllib.parse', fromlist=['quote']).quote(code),
+            '&nojs=1' if nojs else '')
     cmd = [CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
            '--allow-file-access-from-files',
            '--virtual-time-budget=15000']
@@ -420,6 +480,9 @@ def main():
     height = a.fold or a.h
 
     d, site, probe = stage(nojs=a.nojs)
+    server, origin = None, None
+    if code is None and 'perf' in names:
+        server, origin = serve(d)
     try:
         if a.shot:
             w = widths[0]
@@ -436,9 +499,11 @@ def main():
                 c = code if code is not None else PRESETS[name]
                 if a.tab:
                     c = TAB_PRELUDE % json.dumps(a.tab) + c
+                use_http = code is None and name == 'perf'
                 dump, err = render(probe, os.path.join(site, 'index.html'), c,
                                    w, height, a.delay, a.nojs,
-                                   extra=os.environ.get('CHROME_ARGS', '').split())
+                                   extra=os.environ.get('CHROME_ARGS', '').split(),
+                                   base=origin if use_http else None)
                 res = extract(dump)
                 if res.startswith('ERR'):
                     bad = True
@@ -453,6 +518,9 @@ def main():
                     print('%s: %s' % (name, res))
         return 1 if bad else 0
     finally:
+        if server is not None:
+            server.kill()
+            server.wait()
         shutil.rmtree(d, ignore_errors=True)
 
 
