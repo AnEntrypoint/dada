@@ -1,5 +1,7 @@
 # Evidence max-R19 (WHOLE round on the live page, commit be705fb)
 
+Commits bound (F5): be705fb is the before state; 03a8301 is the first after state (round b, live); 7fb286d (round c, live); 0bd605c (final live, measured after the push). Numbers in this file apply to the commit named beside them.
+
 Commit measured: be705fb (web/ identical to the live site: 22 of 22 served files). Live before the round: f97d18f CTA fix, cross total 0 at 375, 390, 900, 1001.
 Procedure: `CHROME_ARGS=--force-prefers-reduced-motion python3 tools/measure.py --web <dir> --file runs/dada-gh-pages-max/fold.js --widths W --fold H`. Judged state: commit 6acccc5 (the state R13 to R16 judged), measured the same way. Cross: `tools/cross_gate.py --widths 375,390,900` and `--preset cross` (no reduced motion).
 
