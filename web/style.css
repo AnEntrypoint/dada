@@ -399,3 +399,6 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 @media(max-width:650px){.hero-summary{animation:beat-settled var(--fall) step-end both}}
 
 @media(max-width:650px){.hero-summary{font-size:15px}}
+.hero .hero-cta:focus-visible{opacity:1!important}
+@media(min-width:651px) and (max-width:1000px){.hero .hero-content>.hero-art{grid-row:1 / span 4}.hero .hero-type>.hero-summary{grid-column:2;grid-row:5}.hero .hero-type>.hero-summary{margin-top:-6px}}
+.hero-summary:focus-within,.hero-detail:focus-within{opacity:1!important}
