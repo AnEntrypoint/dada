@@ -188,3 +188,51 @@ Witness: web/what/index.html, the figure changed to 34px and caption bottom 778 
 Under srcset, an image's naturalWidth is its file width divided by the density the browser chose. A 1536 px file chosen for a 1100 px sizes slot reads as naturalWidth 1100. Round R21 read that 1100 beside a "1536px source" claim and took it for a conflict. The served file (currentSrc) and the file's own width settled it: the 1536 px WebP at 1280 and 1440. A measure of what is served reads currentSrc and the file dimensions, and reads naturalWidth only with the density in mind.
 
 Witness: range/index.html sizes="(max-width:1000px) 89vw, 1100px" over 720w, 1080w and 1536w sources; the probe at 1280 and 1440 reads currentSrc make-break-remake-v2-1536.webp and naturalWidth 1100; the density is 1536 over 1100, 1.396.
+
+## A measurement expression is a function body, so it returns through return
+
+The measuring tool wraps `--expr` as a function body. An expression written as an immediately invoked arrow, with no `return`, gives no output, and every read comes back empty. Round R22 lost a whole sweep to this: twenty layout reads returned nothing until each one began with `return`.
+
+Witness: evidence-r22.md, the candidate table; the first sweep returned empty output at every width and the same expression with `return` in front returned the layout JSON.
+
+## A candidate stylesheet rule is measured where it ships
+
+A candidate written as a rule appended to the end of the stylesheet does not get the cascade the shipped rule gets. Round R22 appended the band rule and read a 358 px picture at 651 px; the same declarations in their shipped position read 363 px. The difference is a column gap the candidate applied (24 px, its own declaration) and the shipped page did not (16 px, from `.hero-content{gap:16px}` at style.css:324, later in the same breakpoint). A declaration that never applies is inert, and a candidate that measures a value the shipped page does not have is a different design.
+
+Witness: evidence-r22b.md, the Cairo finding on the 358 and 363 px widths and the computed column gap; the box diff of the candidate file and the shipped file at 651 px.
+
+## A stock value cited in a decision is read from the browser, not derived from the source
+
+The round R22 evidence derived the band motion distance from the root rules as 8vw + 158 px, which is 230 px at 900 px. That is the desktop value. The band cascade sets `--over` to max(9.3vw, 42px) and `--cross` to 122 px. The computed value in the browser is 182.5 px at 651 px, 196.4 at 800, 205.7 at 900 and 215 at 1000. A figure a decision rests on is read from the rendered page with a probe that resolves the custom property, and the derivation is checked against that read.
+
+Witness: evidence-r22b.md, the Cairo round-2 finding and its measured values; the probe that resolves `--bleed` through a margin declaration.
+
+## A collision probe counts every element that carries text, not only the leaves
+
+A probe that compares the rectangles of leaf elements (no children) skips any text element with a child node, such as a paragraph with a line break. The masthead caption is such a paragraph. The leaf-only probe reported no overlap at 1000 px, and a rectangle check of the caption against the nav links found the caption over "What you get" from 901 to 1080 px in the committed state.
+
+Witness: evidence-r22b.md, the masthead rectangle table (901, 950, 1000, 1001, 1080 px hits; 1100 px clear); the leaf-only probe returned an empty list at 1000 px.
+
+## A focus-order jump is a later target higher on the page and not to its right
+
+The first focus check counted a jump only when a later target was above and to the left of the one before it. On the old tablet order that check read 0, although the caption was focused 124 px after a link lower on the page. The corrected check counts a jump when a later target sits more than 24 px higher and not to the right of the one before it, and it reads 1 at 651, 800 and 900 px on the same order. A focus check runs against a fixture that must fail before it is trusted.
+
+Witness: evidence-r22b.md, the witness paragraph (the caption at y 889 after the "How they connect" link at y 1013, on the 2f38c66 stylesheet, 1 jump at 651, 800 and 900 px).
+
+## A layout that moves artwork beside words is gated on every band width
+
+The motion cross gate catches artwork that passes over a word. A layout that moves the artwork up beside the text is the case it exists for. In round R22 the top-aligned layout passed the gate with a 40 px sink and failed it with the stock 183 to 215 px sink, which crosses the build chip at every band width (cross 2, 1, 2 and 2 in place). A headline spanning both columns failed at every width, because the sink passes over the headline unless the gap below the headline is at least the sink distance.
+
+Witness: evidence-r22.md, the candidate table (cross values per candidate and per sink distance) and evidence-r22b.md, the in-place stock cross.
+
+## A target-size rule later in the file overrides an earlier breakpoint rule of the same specificity
+
+The summary links were set to 44 px in the base rule and then to 24 px in a later rule of the same selector and specificity. A breakpoint override placed earlier in the file loses to the later rule. Round R22 needed the `.hero` prefix on the band override to win. Measure the computed height after an override, and read which rule sets it.
+
+Witness: evidence-r22c.md, the link heights (24 px committed, 44 px after the override) at 651, 900 and 1000 px.
+
+## A before value in an evidence table is measured, or printed as not measured
+
+The round R22 evidence draft printed a before value at 700 px that had not been measured. It was replaced with "not measured" before any seat read the table, and the note says the value is not used in any decision. An evidence table that prints a number the run did not take is a fabrication, whatever the run meant by it.
+
+Witness: evidence-r22.md, the 700 px row and its note; the corrected row in evidence-r22b.md.

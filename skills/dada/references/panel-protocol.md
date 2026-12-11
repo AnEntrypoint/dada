@@ -152,3 +152,15 @@ Witness: the hero detail sentence. Krug, round 1 F2, round 2 F2 and round 3 F1; 
 Mace's round-1 finding read the hero's focus ring as absent in forced colours, because the forced-colours rule it found covered only the showcase and install sections. The rule at style.css:321 gives every a:focus-visible a Highlight ring in forced colours. Round 2 OVERRULED the finding on that line and on a forced-colours emulation, and round 3 confirmed it.
 
 Witness: panel/polish-R21b/crit_inc_mace.md (its F2 premise), panel/polish-R21c/crit_inc_mace.md (its F3), and the R21b resolutions table in evidence-r21b.md.
+
+## A batch of background launches is not a three-seat bound until each in-flight seat is counted
+
+Background agent launches return at once with an agent id, so a batch of three followed by a fourth in the same script puts four seats in flight. Round R22 launched three seats in one batch and the fourth in the next step, and all four were running within a second. The bound is kept by counting the in-flight agent ids and waiting for a completion notification before the next launch. Rounds R22b and R22c did this.
+
+Witness: the R22 launch results, four `async_launched` records between 11:44:27 and 11:44:30; the R22b and R22c launch records, one completion awaited before each later launch.
+
+## A seat is briefed only on captures that exist when it launches
+
+The round R22c evidence named the 900 px capture before it had been taken. The Krug seat, launched first, reported the capture missing, and the file was there ten seconds after its launch. Captures are taken, opened and listed in the evidence before any seat is launched, and each evidence path is checked on disk first.
+
+Witness: panel/tablet-R22c/crit_use_krug.md, finding F4 (the missing capture); runs/dada-gh-pages-max/r22c-900.png, taken after the launch.
