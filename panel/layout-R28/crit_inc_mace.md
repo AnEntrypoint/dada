@@ -1,11 +1,8 @@
-Anchor used: Universal Design principles 4 and 7; WCAG 2.5.8 and 2.4.3.
+Re-seat R28, crit_inc_mace. Objection F4 only.
 
-F1 [claim] PASS: void 26 px at 651, 800, 900, 1000 px. Evidence: evidence-r27.md final table; style.css:403 is the only band rule placing the summary.
-F2 [defect] PASS: superseded `grid-row:5` and `span 5` removed. Evidence: git diff web/style.css.
-F3 [defect] PASS: summary link at 651 and 800 px takes focus-visible, opacity 1, parent opacity 1. Evidence: evidence-r27.md corrections (Mace F3); style.css:404. Not run at 900 or 1000 px.
-F4 [defect] OBJECT: Tab reaches the summary links before the figure caption link, yet the caption (bottom 630 px) sits above the summary (top 656 px) at 651 px. Evidence: index.html offsets 2933 (summary) before 3215 (figure). Predates this round. Requested change: put the figure before the summary in the DOM, or record why not.
-F5 [claim] PASS: summary links, CTA and caption links min-height 44 px (style.css:44).
-F6 [premise] OBJECT: evidence-r27.md has no forced-colours figure for final bytes. Artifact rules (style.css:321) hold. Requested change: run tools/measure.py --forced-colors at 651 and 800 px.
-F7 [claim] PASS: style.css?v=29 on all four pages. Evidence: web/*.html line 23.
+F4 (deferred Tab order): PASS.
+- 375 px clause: PASS. evidence-r27.md line 96 now reads "at 650 px and below", and style.css:397 sets hero-detail order 3, hero-summary 4, hero-art 5 at max-width:650px, so the phone order holds.
+- Offsets: PASS. Summary 2926 is the hero-summary tag (web/index.html, from 2923); figure 3215 is inside the figure tag (from 3200); figcaption 4587 is exact; caption link 4752 is inside the desktop anchor text (anchor opens at 4658). DOM order is as stated.
+- Trigger ("next Full run on the hero, or an owner decision on reading order") is specific and checkable: acceptable for the Polish cap.
 
-Verdict: OBJECT (F4, F6).
+Verdict: PASS (F4). The deferral reason and trigger are acceptable.
