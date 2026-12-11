@@ -28,8 +28,8 @@ the seat, not toward a persona version. Use `scripts/pick_panel.py` to choose a 
 | [Critic: Aestheticist (Gautier)](../seats/crit_aesth_gautier.md) | 0.811 | 1 | 1 | 1 | 0 | 2.5 | 0 | 0 | -0.00 |  |
 | [Critic: Dionysian Excess (Nietzsche)](../seats/crit_dionys_nietzsche.md) | 0.807 | 6 | 3 | 2 | 1 | 2.45 | 0.33 | 0 | +0.23 |  |
 | [Critic: Brand Strategy (Ries)](../seats/crit_brand_ries.md) | 0.800 | 3 | 2 | 1 | 1 | 1 | 0 | 0 | +0.00 |  |
-| [Critic: Rupture (Shklovsky)](../seats/crit_rupt_shklovsky.md) | 0.796 | 2 | 1 | 2 | 0 | 1.67 | 0 | 0 | +0.10 |  |
 | [Critic: Perception (Kahneman)](../seats/crit_perc_kahneman.md) | 0.796 | 2 | 1 | 1 | 1 | 1 | 0 | 0 | -0.08 |  |
+| [Critic: Rupture (Shklovsky)](../seats/crit_rupt_shklovsky.md) | 0.796 | 2 | 1 | 2 | 0 | 1.67 | 0 | 0 | +0.10 |  |
 | [Critic: Wit (Fletcher)](../seats/crit_wit_fletcher.md) | 0.767 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | +0.00 |  |
 | [Critic: Social (Papanek)](../seats/crit_soc_papanek.md) | 0.763 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | -0.08 |  |
 | [Critic: Erasure (Kelly Walters)](../seats/crit_erasure_walters.md) | 0.755 | 2 | 1 | 2 | 0 | 2.53 | 1 | 0 | -0.00 |  |
