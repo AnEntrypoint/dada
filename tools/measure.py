@@ -1,49 +1,3 @@
-#!/usr/bin/env python3
-"""Measure the DADA web page in headless Chromium without touching web/.
-
-Every round of this project needs the same thing: render the page at several
-widths, run a snippet against the live DOM, read a number. Doing it by hand
-costs a hand-encoded query string, a manual `?v=` cache bust, and scraping a
-<pre> out of a --dump-dom dump. This does all three, on a *copy* of the page
-in a temp dir, so the published files are never edited to take a measurement.
-
-    python3 tools/measure.py --preset overflow
-    python3 tools/measure.py --preset all --widths 1440,900,390
-    python3 tools/measure.py --file /tmp/check.js --widths 1440,390
-    python3 tools/measure.py --expr 'return doc.title'
-    python3 tools/measure.py --shot /tmp/fold.png --widths 1440 --fold 900
-    python3 tools/measure.py --shot /tmp/no-h1.png --widths 1440 --fold 900 \
-            --expr 'doc.querySelector(".hero h1").style.visibility="hidden"'
-    python3 tools/measure.py --preset state --widths 390
-    python3 tools/measure.py --preset mobile                  # the Mobile Floor at 360, 390, 430 (fold 800)
-    python3 tools/measure.py --preset mobile --web ../site    # any site, not only this one
-
-The snippet runs with (doc, win, W, H) in scope. Return anything
-JSON-serialisable, or a string for raw output.
-
-Three readings that cost a round to learn: `--fold N` is the *iframe height*,
-so it is the viewport `win.innerHeight` sees — omit it and every width reports
-3,000px tall, and any "above the fold" figure is fiction. And the `contrast`
-preset's `n` is the number of **failing** rows, so `n:0` with an empty `fails`
-is a clean run, not an unrun one. And the `state` preset drives the install
-section's copy buttons, not a tab strip: it reports how many of them are still
-`hidden` once the script has run, so `hidden:0` is both buttons revealed.
-
-`--preset cross` answers the question this page keeps being asked: while the
-sculpture descends, is any word read against it? It pauses every animation on
-the page and drives them all to the same instant of the fall, then composites
-the artwork's own pixels over the hero gradient under each visible word and
-takes the contrast against that word's own colour, at 41 instants. `total` is
-the count of instants at which a visible word sat below 4.5:1, so `total:0` is
-clean; `firstVisible` is the fraction of the fall at which a word's beat let it
-in, and `crossed` is the px of the artwork's ink under it.
-
-Reduced motion is a Chromium switch, not a snippet — nothing in the page can
-turn the media query on, so set it in the launch:
-`CHROME_ARGS=--force-prefers-reduced-motion python3 tools/measure.py ...`
-Extra flags from `CHROME_ARGS` are appended to the browser command line.
-"""
-
 import argparse
 import html
 import json
@@ -58,8 +12,6 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, 'web')
 def _find_chrome():
-    # CHROME overrides; otherwise the first browser found. A hard-coded path made the tool
-    # fail on any machine whose Chromium lives elsewhere.
     cand = [os.environ.get('CHROME'), '/usr/bin/chromium', '/usr/bin/chromium-browser',
             '/usr/bin/google-chrome', '/opt/pw-browsers/chromium']
     for c in cand:
@@ -76,17 +28,12 @@ PROBE = """<!doctype html><meta charset="utf-8"><style>html,body{margin:0}iframe
 <iframe id="f" src=""></iframe>
 <pre id="out">pending</pre>
 <script>
-// window.onerror first, so a probe that dies before it can attach its listener
-// still says why: a snippet containing "%" used to throw inside the (redundant)
-// second decode below, and the run reported a clean "pending" instead of an error.
 window.onerror=function(m){var o=document.getElementById('out');if(o.textContent==='pending')o.textContent='ERR probe: '+m;};
 const q=new URLSearchParams(location.search);
 const W=+q.get('w')||1440,H=+q.get('h')||3000;
 const src=q.get('src')||'';
 const f=document.getElementById('f');f.src=src;f.scrolling=q.get('sb')?'auto':'no';
 f.style.width=W+'px';f.style.height=H+'px';
-// q.get() already decodes; decoding again turns any literal "%" in a snippet
-// into a URIError, which used to kill the probe before it ever ran.
 const code=q.get('js')||'return 1;';
 function run(){
  try{
@@ -100,11 +47,6 @@ f.addEventListener('load',()=>{setTimeout(run,+q.get('d')||2500)});
 </script>
 """
 
-# --------------------------------------------------------------------------
-# Presets: the checks this project re-runs every round. Each is a snippet
-# returning a compact object, so a whole battery is one browser launch per
-# width instead of one launch per question.
-# --------------------------------------------------------------------------
 
 P_OVERFLOW = r"""
 const de=doc.documentElement;
@@ -116,26 +58,21 @@ return {w:W, scroll:de.scrollWidth, client:de.clientWidth, ovf:de.scrollWidth-de
 """
 
 P_CROSS = r"""
-// What the object crosses, and whether a word is ever read against it.
-// Every animation on the page is paused and driven to the same instant, so
-// the sculpture's place and each word's beat are sampled together. The ink
-// under a visible word is composited over the hero's own gradient and its
-// contrast taken against the word's own colour, pixel by pixel.
 var STEPS = 41, STRIDE = 2, FLOOR = 4.5;
-var BG0 = [247, 244, 238], BG1 = [238, 233, 220];   // .hero, 180deg
+var HERO_TOP = [247, 244, 238], HERO_BOTTOM = [238, 233, 220];
 function lin(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
 function lum(c){return 0.2126*lin(c[0])+0.7152*lin(c[1])+0.0722*lin(c[2]);}
 function ratio(a,b){var l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
 function rgb(s){var m=(s||'').match(/(\d+(?:\.\d+)?)/g);return m?[+m[0],+m[1],+m[2]]:[0,0,0];}
 function bgAt(y,hr){var t=(y-hr.top)/(hr.height||1);t=t<0?0:t>1?1:t;
-  return [0,1,2].map(function(i){return BG0[i]+(BG1[i]-BG0[i])*t;});}
+  return [0,1,2].map(function(i){return HERO_TOP[i]+(HERO_BOTTOM[i]-HERO_TOP[i])*t;});}
 
 var hero=doc.querySelector('.hero'), img=doc.querySelector('.hero-art img');
 var all=doc.getAnimations?doc.getAnimations():[];
 all.forEach(function(a){a.pause();});
 var sink=(img.getAnimations?img.getAnimations():[])[0];
 var dur=sink?sink.effect.getTiming().duration:0;
-if(!dur) return {w:W, error:'no animation on .hero-art img'};
+var STATIC=!dur, RUN=STATIC?1:STEPS;
 
 var ir=img.getBoundingClientRect();
 var bw=Math.max(1,Math.round(ir.width)), bh=Math.max(1,Math.round(ir.height));
@@ -159,8 +96,8 @@ var res=els.map(function(o){return {n:o.n, firstVisible:null, crossed:0,
                                     worst:99, worstU:null,
                                     visWorst:99, visWorstU:null, visBad:0};});
 var violations=[];
-for(var s=0;s<STEPS;s++){
-  var u=s/(STEPS-1), t=u*dur;
+for(var s=0;s<RUN;s++){
+  var u=STATIC?0:s/(STEPS-1), t=u*dur;
   all.forEach(function(a){try{a.currentTime=t;}catch(e){}});
   var hr=hero.getBoundingClientRect(), r=img.getBoundingClientRect();
   els.forEach(function(o,k){
@@ -196,7 +133,7 @@ els.forEach(function(o,k){
   res[k].worst=+res[k].worst.toFixed(2);
   res[k].visWorst=+res[k].visWorst.toFixed(2);
 });
-return {w:W, dur:dur, steps:STEPS, stride:STRIDE, floor:FLOOR,
+return {w:W, dur:dur, static:STATIC, steps:RUN, stride:STRIDE, floor:FLOOR,
         words:res, violations:violations,
         total:violations.reduce(function(a,v){return a+1;},0)};
 """
@@ -264,7 +201,7 @@ const rows=[];
   if(r.width<2||r.height<2) return;
   const cs=getComputedStyle(el);
   if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0) return;
-  if(el.closest('[aria-hidden=true]')) return;  // decorative text is exempt from contrast, as from the 12px floor (mobile-standard.md M4, M10)
+  if(el.closest('[aria-hidden=true]')) return;
   const fg=parse(cs.color), bg=bgOf(el);
   if(!fg) return;
   const L1=lum(fg),L2=lum(bg);
@@ -310,50 +247,41 @@ return {w:W, steps:out, grammarBugs:grammar, focusable:btns.filter(b=>!b.hidden)
 
 
 P_MOBILE = r"""
-// The Mobile Floor (skills/dada/references/mobile-standard.md). Counts, not impressions:
-// each key is a number a run type can assert on. `n:0` / `ovf:0` is clean.
 const de=doc.documentElement;
 const vis=el=>{const r=el.getBoundingClientRect();const cs=getComputedStyle(el);
   return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity!==0;};
 const tag=el=>el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(/\s+/)[0]:'');
-// 1. no sideways scroll, and no visible box past the viewport edge
 const clipped=[...doc.querySelectorAll('body *')].filter(el=>{
   if(!vis(el)) return false; const r=el.getBoundingClientRect();
   if(!(r.right>W+1||r.left<-1)) return false;
   for(let a=el.parentElement;a&&a!==doc.body;a=a.parentElement){const o=getComputedStyle(a).overflowX;
     if(o==='auto'||o==='scroll'||o==='hidden'){const b=a.getBoundingClientRect();if(b.right<=W+1&&b.left>=-1)return false;}}
   return true;}).slice(0,6).map(el=>tag(el)+':'+Math.round(el.getBoundingClientRect().right));
-// 2. viewport meta: device-width, and pinch-zoom left alone
 const meta=(doc.querySelector('meta[name=viewport]')||{}).content||'';
 const viewportIssues=[];
 if(!/width\s*=\s*device-width/.test(meta)) viewportIssues.push('no width=device-width');
 if(/user-scalable\s*=\s*(no|0)/.test(meta)) viewportIssues.push('user-scalable=no');
 if(/maximum-scale\s*=\s*1(\.0)?\b/.test(meta)) viewportIssues.push('maximum-scale=1');
-// 3. touch targets: 44px floor; 24px is the WCAG 2.2 AA hard minimum. Inline links in a sentence are exempt.
 const sel='a[href],button,summary,input:not([type=hidden]),select,textarea,[role=button],[tabindex]:not([tabindex="-1"])';
 const targets=[...doc.querySelectorAll(sel)].filter(vis).map(el=>{
   const r=el.getBoundingClientRect();
   const inline=el.tagName==='A'&&el.parentElement&&!/^(NAV|LI|UL|HEADER|FOOTER)$/.test(el.parentElement.tagName)
     &&el.parentElement.textContent.trim().length>el.textContent.trim().length+8;
-  // a positioned ::after (inset:-9px) is a real hit area getBoundingClientRect cannot see: take its computed box
-  const pa=getComputedStyle(el,'::after');
-  const ax=pa.content!=='none'&&pa.position==='absolute'?parseFloat(pa.width)||0:0, ay=pa.content!=='none'&&pa.position==='absolute'?parseFloat(pa.height)||0:0;
-  return {el:tag(el),w:Math.round(Math.max(r.width,ax)),h:Math.round(Math.max(r.height,ay)),inline,t:(el.textContent||'').trim().slice(0,20)};
+  const afterStyle=getComputedStyle(el,'::after');
+  const afterW=afterStyle.content!=='none'&&afterStyle.position==='absolute'?parseFloat(afterStyle.width)||0:0, afterH=afterStyle.content!=='none'&&afterStyle.position==='absolute'?parseFloat(afterStyle.height)||0:0;
+  return {el:tag(el),w:Math.round(Math.max(r.width,afterW)),h:Math.round(Math.max(r.height,afterH)),inline,t:(el.textContent||'').trim().slice(0,20)};
 }).filter(o=>!o.inline);
 const under44=targets.filter(o=>Math.min(o.w,o.h)<44), under24=targets.filter(o=>Math.min(o.w,o.h)<24);
-// 4. text floor: nothing under 12px; body copy 15px and up
 const tiny=[],body=[];
 for(const el of doc.querySelectorAll('body *')){
   const t=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join('');
-  if(!t||!vis(el)||el.closest('[aria-hidden=true]')) continue;  // decorative text is not content; the floor is for what is read
+  if(!t||!vis(el)||el.closest('[aria-hidden=true]')) continue;
   const px=parseFloat(getComputedStyle(el).fontSize);
   if(px<12) tiny.push(tag(el)+':'+px+':'+t.slice(0,16));
   else if(/^(P|LI|DD)$/.test(el.tagName)&&t.length>60&&px<15) body.push(tag(el)+':'+px);
 }
-// 5. inputs under 16px make iOS zoom the page on focus
 const inputZoom=[...doc.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea')]
   .filter(vis).filter(el=>parseFloat(getComputedStyle(el).fontSize)<16).map(tag);
-// 6. :hover outside (hover:hover) sticks after a tap
 let hoverUngated=0,vh100=0,hasSafeArea=false,hasDvh=false;
 const walk=(rules,gated)=>{for(const r of rules){
   if(r.cssRules&&r.media){walk(r.cssRules,gated||/hover\s*:\s*hover/.test(r.media.mediaText));continue;}
@@ -364,13 +292,11 @@ const walk=(rules,gated)=>{for(const r of rules){
   if(/safe-area-inset/.test(css)) hasSafeArea=true;
   if(/100d?svh|100dvh|100lvh/.test(css)) hasDvh=true;}};
 for(const ss of doc.styleSheets){try{walk(ss.cssRules,false);}catch(e){}}
-// 7. fixed/sticky bars that eat the phone: share of the viewport they cover
 let barPx=0;const bars=[];
 for(const el of doc.querySelectorAll('body *')){const cs=getComputedStyle(el);
   if((cs.position==='fixed'||cs.position==='sticky')&&vis(el)){const r=el.getBoundingClientRect();
     if(r.width>W*0.6){barPx+=r.height;bars.push(tag(el)+':'+Math.round(r.height));}}}
 const barPct=Math.round(100*barPx/H);
-// 8. the first screen: an h1 inside the fold
 const h1=doc.querySelector('h1');const h1InFold=!!h1&&h1.getBoundingClientRect().top<H;
 return {w:W,ovf:de.scrollWidth-de.clientWidth,clipped:clipped,
   viewport:{n:viewportIssues.length,issues:viewportIssues,safeAreaNeedsCover:hasSafeArea&&!/viewport-fit\s*=\s*cover/.test(meta)},
@@ -419,9 +345,7 @@ MOBILE_WIDTHS = '360,390,430'
 MOBILE_FOLD = 800
 MOBILE_ARGS = ['--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1,availableHoverTypes=1']
 
-# The case panels are hidden unless their tab is chosen, so a rect taken inside
-# one reads 0x0. Clicking the tab first is the whole of the fix.
-TAB_PRELUDE = (
+CLICK_TAB_PRELUDE = (
     "(function(){var _n=%s;"
     "var _t=doc.getElementById('step-'+_n)||doc.querySelector('[data-step=\"'+_n+'\"]')"
     "||doc.querySelector(_n);"
@@ -429,12 +353,6 @@ TAB_PRELUDE = (
 
 
 def stage(v=None, nojs=False, web=None, page='index.html'):
-    """Copy web/ to a temp dir with a fresh cache-bust token. Never edits web/.
-
-    nojs=True strips every <script> from the copy, so a "with scripting off"
-    figure is actually measured with scripting off. The probe's own script is
-    separate and still runs — it is what reports the number.
-    """
     v = v or str(int(time.time() * 1000))
     d = tempfile.mkdtemp(prefix='dada-measure-')
     site = os.path.join(d, 'site')
@@ -567,12 +485,6 @@ def extract(dump, err=''):
 
 
 def warn_snippet(code):
-    """Name the three traps that make a snippet lie instead of fail.
-
-    `document` is the probe wrapper, not the page: it is empty of the staged
-    copy, so a snippet that reaches for it finds 0 elements and reports a clean
-    zero rather than an error. `doc` is the page.
-    """
     if re.search(r'\bdocument\s*\.', code):
         sys.stderr.write(
             'warning: snippet uses `document` — the staged page is `doc`. '
@@ -589,8 +501,7 @@ def warn_snippet(code):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description='Measure a staged copy of a site in headless Chromium, leaving the site itself untouched.')
     ap.add_argument('--preset', help='one of: %s, all' % ', '.join(PRESETS))
     ap.add_argument('--file', help='file containing the JS snippet')
     ap.add_argument('--expr', help='inline JS snippet')
@@ -662,7 +573,7 @@ def main():
             for name in names:
                 c = code if code is not None else PRESETS[name]
                 if a.tab:
-                    c = TAB_PRELUDE % json.dumps(a.tab) + c
+                    c = CLICK_TAB_PRELUDE % json.dumps(a.tab) + c
                 dump, err = render(probe, os.path.join(site, a.page), c,
                                    w, height, a.delay, a.nojs,
                                    extra=os.environ.get('CHROME_ARGS', '').split() + (MOBILE_ARGS if (a.preset == 'mobile' and code is None) else []),

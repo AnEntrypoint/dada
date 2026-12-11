@@ -32,7 +32,7 @@ READ = """(() => {
 
 FILTER = r"""[...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !e.closest('[hidden],[inert]') && !e.disabled; })"""
 FOCUSABLE = "JSON.stringify((" + FILTER + ").map((e, i) => { const r = e.getBoundingClientRect(); return {i: i, tag: e.tagName, text: (e.textContent || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 40), x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height)}; }))"
-STEP = "JSON.stringify((() => { const L = " + FILTER + "; const e = document.activeElement; return {i: L.indexOf(e), fv: !!e && e.matches(':focus-visible'), tag: e ? e.tagName : null}; })())"
+STEP = "JSON.stringify((() => { const L = " + FILTER + "; const e = document.activeElement; const cs = e ? getComputedStyle(e) : null; return {i: L.indexOf(e), fv: !!e && e.matches(':focus-visible'), tag: e ? e.tagName : null, fc: matchMedia('(forced-colors: active)').matches, ol: cs ? cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor : null}; })())"
 
 
 def sequence(ev, press, a, shot=None):
@@ -57,6 +57,7 @@ def main():
     ap.add_argument('--no-wait-css', action='store_true', help='press Tab before the stylesheet has applied')
     ap.add_argument('--sequence', type=int, default=0, help='press Tab this many times and record every focus stop in DOM order')
     ap.add_argument('--shot-stops', default='', help='directory for a viewport PNG after each real Tab press (with --sequence)')
+    ap.add_argument('--forced-colors', action='store_true', help='emulate forced-colors: active before the presses')
     a = ap.parse_args()
     url = a.src if a.src.startswith('http') else 'file://' + os.path.abspath(a.src)
     sock = socket.socket()
@@ -100,6 +101,8 @@ def main():
         call('Page.enable')
         call('Runtime.enable')
         call('Emulation.setDeviceMetricsOverride', {'width': a.width, 'height': a.height, 'deviceScaleFactor': 1, 'mobile': False})
+        if a.forced_colors:
+            call('Emulation.setEmulatedMedia', {'features': [{'name': 'forced-colors', 'value': 'active'}]})
         call('Page.navigate', {'url': url})
         for _ in range(400):
             if ev('document.readyState') in ('interactive', 'complete'):
