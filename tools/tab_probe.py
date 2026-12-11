@@ -30,6 +30,20 @@ READ = """(() => {
 })()"""
 
 
+FILTER = r"""[...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !e.closest('[hidden],[inert]') && !e.disabled; })"""
+FOCUSABLE = "JSON.stringify((" + FILTER + ").map((e, i) => { const r = e.getBoundingClientRect(); return {i: i, tag: e.tagName, text: (e.textContent || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 40), x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height)}; }))"
+STEP = "JSON.stringify((() => { const L = " + FILTER + "; const e = document.activeElement; return {i: L.indexOf(e), fv: !!e && e.matches(':focus-visible'), tag: e ? e.tagName : null}; })())"
+
+
+def sequence(ev, press, a):
+    listing = json.loads(ev(FOCUSABLE))
+    stops = []
+    for _ in range(a.sequence):
+        press()
+        stops.append(json.loads(ev(STEP)))
+    return {'width': a.width, 'count': len(listing), 'list': listing, 'stops': stops}
+
+
 def main():
     ap = argparse.ArgumentParser(description='Send real Tab key presses and read a focus target and its parent.')
     ap.add_argument('src', help='a file path or an http(s) URL')
@@ -39,6 +53,7 @@ def main():
     ap.add_argument('--mode', choices=['focus-early', 'blur-after'], default='focus-early')
     ap.add_argument('--presses', type=int, default=16)
     ap.add_argument('--no-wait-css', action='store_true', help='press Tab before the stylesheet has applied')
+    ap.add_argument('--sequence', type=int, default=0, help='press Tab this many times and record every focus stop in DOM order')
     a = ap.parse_args()
     url = a.src if a.src.startswith('http') else 'file://' + os.path.abspath(a.src)
     sock = socket.socket()
@@ -89,6 +104,10 @@ def main():
                     break
                 time.sleep(0.005)
         css_ready = ev(CSS_READY)
+        if a.sequence:
+            print(json.dumps(sequence(ev, press, a)))
+            ws.close()
+            return
         if a.mode == 'blur-after':
             for _ in range(800):
                 if ev('(() => { const as = document.getAnimations(); return as.length > 0 && as.every(x => x.playState === "finished"); })()'):

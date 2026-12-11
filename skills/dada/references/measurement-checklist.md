@@ -343,3 +343,10 @@ Witness (R28, 2026-12-11): the first DEFERRED reason for a tab-order objection s
 A static detector reads colours from the source and can report text that never renders. The finding is checked against the rendered page's computed colours before it is acted on or suppressed.
 
 Witness (2026-12-11): the impeccable detector reported eight low-contrast findings on web/range/index.html (for example black text on #0d1322). The rendered page, walked for every text node with computed colour and its nearest opaque background at 1280 and 651 px, has no text in those colours. The only text below 4.5:1 is the red identity chip, "DADA*" at 30 px semibold (20 px on phones), a logotype specimen with a 13 px asterisk at 3.5:1; the wordmark passes the large-text 3:1 and logotypes are exempt. The findings were recorded as source-only and not as defects.
+
+
+## A reading-order check sweeps every focus stop in DOM order, at every width including the band edges
+
+A single-target focus probe reads one element and cannot show that the stops around it are in order. The sweep records every stop in DOM order and compares each with its position on the page.
+
+Witness (Full run R0, 2026-12-11): the single-target probe read the call to action and the verdict link as correct at 651 px, and never reported the order between the summary links and the verdict link. The sweep (tools/tab_probe.py --sequence) found the inversion at 651 and 900 px: the verdict link (y 589) follows "How they connect" (y 668). At 390 and 1280 px the same sweep shows no stop above its predecessor. The band edges (1000 and 1001 px) are swept too, because the band's layout changes at 1001 px.
