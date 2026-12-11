@@ -383,3 +383,12 @@ Witness (Full run R0, 2026-12-11): the single-target probe read the call to acti
 
 - Rule: a hover fill equal to the page background in either scheme hides the control. Check the hover against the page in both schemes, and check the rule order at equal specificity.
 - Witness: the CTA hover fill (#101623, style.css line 154) equalled the dark page (#101623), so the hovered pill had 1.00:1 contrast against it (Debord R1 F1; Cairo R1 F2). The fix is a dark hover rule at the end of the file (line 396: fill #f2efe6, text #101623). A dark rule earlier in the file (line 186) would have won at equal specificity, so the fix sits last.
+
+
+## Measurement findings, queue round R1 and R2 (Polish, lean)
+
+- A figure carried from an earlier round is measured again against the state the round judges. Witness: the 200 to 230 px void under the picture was measured at R22, before the 17% enlargement at R23; three seats judged a figure the page no longer had (Cairo queue-R1 F2, Debord queue-R1 F4, Krug queue-R1 F2). From the DOM at 900 px the space is 26 px.
+- A copy change that lengthens or wraps a link runs the Mobile Floor at once. Witness: the detail sentence became a 43 px inline link at 390 px; check_floor reported under44 n=1 at 360, 390 and 430 px; a 44 px box at 1000 px and below restored 12/12.
+- A detector ignore is written only after the rendered probe has run in every scheme and width the detector flags. Witness: the range page's ignore was written after a light-scheme probe; the dark-scheme probe then found a real 3.03:1 failure in the DADA span, which is also in HEAD; the ignore was removed.
+- A text-presence probe reports each match with its display, visibility and rendered boxes, because the first match can be a hidden copy. Witness: the masthead caption text matched a display:none paragraph and a footer gloss with the same words; a seat read the gloss as the caption (Krug queue-R2 F1), and the 1050 screenshot showed no caption.
+- A capture or tab stop is named by its press count and its list index. Witness: stop-06 is the seventh press (list index 6), so a 12-press sequence over 13 focusable targets is not "13 stops" (Debord queue-R2 F2, Cairo queue-R2 F2).

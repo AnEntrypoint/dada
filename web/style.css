@@ -400,3 +400,5 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 @media(max-width:650px){.hero-art img{margin-left:0;margin-right:auto}}
 @media(max-width:650px){.install-steps pre{transform:rotate(-1.2deg)}}
 @media(max-width:650px){.install-steps pre{white-space:nowrap;overflow-x:auto}}
+@media(max-width:1000px){.hero-detail a{display:inline-flex;align-items:center;min-height:44px}}
+.sum-item{display:inline-flex;align-items:center;gap:16px}

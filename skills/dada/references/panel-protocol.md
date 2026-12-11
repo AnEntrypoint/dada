@@ -187,3 +187,9 @@ Witness: the R22 log before the fix, `import_log.py` reported "0 seat-rounds ove
 
 - Rule: build each seat prompt from the round's evidence file and name the artifact (the working tree, or the committed bytes, stated). Check that the verdict cites the round's files before counting it.
 - Witness: in R1 the wrapper built the prompt from the R0 template. The first Krug verdict judged git HEAD and cited the cta-R0 screenshots (its F7: "I judged committed bytes"). The R1 brief named the working tree as the artifact and listed the R0 files as superseded; that verdict was the one counted.
+
+
+## Process findings, queue round R1 and R2 (Polish, lean)
+
+- A verdict wait is tested before it gates anything. The wait for a verdict file tested existence through an un-awaited shell promise, so every file read as missing and the fourth seat was never launched; the wait ran to its limit with three verdicts already on disk. Witness: queue R1, the eval timed out with three Agent calls and no fourth. Use `file(path).exists()` (or an awaited test), and check the helper once against a file that exists before the loop relies on it.
+- Each verdict cites a line and a property, and each evidence column names the element it measures. Witness: Cairo queue R1 F1 (the 16 px spacing is the column gap of `gap:2px 16px` at style.css line 96, not a row gap); Cairo queue R2 F1 (a table column measured the paragraph, so its figures differed by 1 px from the link box it was meant to report).
