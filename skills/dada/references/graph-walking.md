@@ -95,3 +95,9 @@ Names differ; the jobs do not. A run searches for its own harness's name for eac
 - Update frontier state at move start (Step 2e), not at panel time: the checkpoint that matters is the one a crash cannot outrun.
 - Evidence travels as files (evidence file, panel directory, spike renders), because return values are the first thing transport failure, compaction and session death destroy. Name the file in every delegation prompt as the report's destination, as its last action.
 - Recompute, do not re-read: `frontier.py` and the certificate keep the 334-node graph out of context; a run that re-reads the whole graph into context each round spends its walk's capacity on cartography.
+
+## The certificate derives visited anchors from the log, and a log without them reports zero
+
+`walk_certificate.py` takes the visited anchors from the Anchor Ledger (a section whose heading contains "anchor ledger", one row per anchor with its node id in backticks and a non-empty last cell) or from `Anchors:` lines in Decision Records. A log with neither has no visited anchors, so no neighbour is owed and the certificate reports a failure about the empty walk, not about the candidates.
+
+Witness (2026-12-11): the R0 log had neither, and the certificate printed "WALK NOT CLOSED: 0 visited anchors of 334" with seven OPEN rows. After an Anchor Ledger of eight visited nodes and one DEFERRED row for each of their 39 one-hop neighbours, the same certificate printed "WALK CLOSED: 8 visited anchors of 334; frontier open 0, deferred 39, taken 9" and exited 0. Write the ledger before the frontier, and let the certificate list the neighbours it still owes.

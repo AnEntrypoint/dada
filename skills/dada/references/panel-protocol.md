@@ -108,3 +108,9 @@ all — the file would have been there when the caller looked.
 `tools.Agent` returns at once with `status: async_launched`. That return is not a verdict. A seat is filed when its report exists in the panel directory, so launch one seat, wait until its file appears (poll about every 15 s, for up to nine minutes), read the file, and only then launch the next seat. A seat whose file has not appeared after the wait is retried, three attempts in all, and then recorded `NOT REPORTED`.
 
 Witness (max-R18, 2026-12-11): the first Arnheim launch returned `async_launched` with its file absent. Waiting for the file returned after 84 s with the verdict in place. Launching the next seat before that wait would have broken the one-seat-at-a-time rule.
+
+## Each seat prompt carries the status of earlier findings
+
+A seat sees only the prompt it is given, so a finding a seat already raised, and that the panel has since declined or deferred, comes back as new. The conductor lists every earlier finding for the artifact with its status in each seat prompt: ADAPTED (with the measurement that shows it), DECLINED-WITH-MEASUREMENT (with the figure), DEFERRED (with its trigger, and whether the trigger has fired). A seat repeats a finding only with the measurement that refutes its decline. A DEFERRED item whose trigger has fired is listed as due.
+
+Witness (max-R19c, 2026-12-11, live 7fb286d): Debord wrote "deferred in b, not measured-and-declined" for the 900 band, which round b had declined by arithmetic; Arnheim wrote "the deferral's trigger has fired" for the stacked hero rules, which round a had deferred to the next edit to the hero rules. Neither seat had the earlier status in its prompt. The double-loop analysis is in runs/dada-gh-pages-max and the DESIGN-LOG for run R20.

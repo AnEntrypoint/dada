@@ -112,3 +112,9 @@ The Mobile Floor rule `.masthead nav a{padding-block:6px}` matched the Install p
 
 ## Measure a page with its own stylesheet loaded
 `measure.py --web web/what` served the what/ page from a root that has no ../style.css, so the page rendered as browser defaults (h1 32 px, h2 24 px, body 16 px). A 1.50 ratio was reported from that. Measured with `--web web --page what/index.html` (the stylesheet resolves), the same page gave h1 73.7 px, h2 18 px, body 15 px, a 1.20 ratio. Witness: runs/dada-gh-pages-max/evidence-r19.md, round b section. Check computed style values against the source rule before any finding is declined on them.
+
+## A rendered pair is measured in both colour schemes, with every media spelling rewritten
+
+A rule inside `@media (prefers-color-scheme: dark)` does not render in a light browser, so a flagged pair in such a rule is measured as rendered in both schemes. To simulate the dark scheme, rewrite every spelling of the condition (spaced and unspaced, and in `and` clauses), then measure the minimum text contrast over every text element.
+
+Witness (R20, live 14f9a00): the first dark simulation rewrote only the spaced form and reported the hero CTA at 3.03:1. Three unspaced rules at style.css lines 320, 329 and 356 had not been applied. With every spelling rewritten, the minimum is 6.39:1 at 375 and 1280, and the contrast preset reports 0 fails in both schemes. The false failure was in the simulation, not the page. Evidence: runs/dada-gh-pages-max/evidence-r20.md, "Correction on the way".
