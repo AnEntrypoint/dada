@@ -1,0 +1,10 @@
+- Anchor used: Mace's "size and space for approach and use" plus "perceptible information" (the focus ring, the 24 px spacing, forced colours), applied to the R14 web/ edits: style.css rules at lines 2, 321, 331, 333, 250/322, and the 1280/375 screenshots of home, what, range, install and the range poster.
+- Observed: style.css line 2 gives a:focus-visible/button:focus-visible a 3 px var(--red-deep) outline with 5 px offset; line 321 and 333 give forced-colours outlines (Highlight); line 250 and 322 give .jump-links 22 px gap with min-height 24 px at 650 px and below; line 331 hides .nav-long with clip-path at 650 px and below. Screenshots show "What", "Range", "Install" at 375 with underline and weight state; the what-page callout is bold red plus arrows; the install page is dark (#050b18) and the outline on it is about 3.3:1 by my token arithmetic.
+- Findings:
+F1 [premise]: No Tab-press capture exists for any stop; the focus duty cannot be passed from the evidence (evidence "Known open items").
+F2 [defect]: Forced-colour renders for what, range and install are not re-captured after the R13 edits, so the forced-colours duty is unverified on the current files.
+F3 [claim]: 24 px spacing: target sizes pass (targets under24 []), but adjacent-target gaps are unmeasured; from CSS (style.css 250, 322) the 22 px gap between 24 px-tall links looks like it passes the 2.5.8 circle test, not confirmed.
+F4 [claim]: At 650 px and below the long nav labels are clipped (style.css 331) and keep their accessible name; the visible short labels stay inside it, so label-in-name holds.
+F5 [claim]: Colour plus second channel holds on the four pages opened: the what callout pairs red with bold and arrows; the poster caption and motion specimen are text.
+- Verdict: OBJECT
+- Requested change: F1: capture a real Tab press at each stop, 1280 and 375, for home, what, range and install, with focus rectangles read from the screenshots. F2: re-capture forced colours (forced-colors: active) for what, range and install at 1280 and 375. F3: measure the horizontal gap between adjacent .jump-links and .hero-summary targets at 375. F4 and F5: none.

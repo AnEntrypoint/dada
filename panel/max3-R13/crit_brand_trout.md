@@ -1,0 +1,11 @@
+# Critic report: Brand Strategy (Trout), R13
+
+- Anchor used: the hero line "Critics who push back." (home, index.html) and its lede "argues it out with critics who each cite their own sources, and revises until its checks hold". The idea is the position: DADA is the agent that argues back, not one that ships a first pass.
+- Observed: home hero at 1280 and 375 (r13-home-1280.png, r13-home-375.png); lede and "What you get / Range / Install" nav; /what/ footer link "Panel R16 verdict" (what/index.html:48); install page names Claude Code, Codex and Cursor as the agent hosts (install/index.html:53, r13-install-1280.png). A grep of the HTML for rival or comparison terms (vs, unlike, instead of, other tools, Midjourney, ChatGPT, Copilot) found none on the live pages.
+- Findings:
+  - F1 [defect] The home position is never set against anything. Hero, lede and range page name no rival, category or unaided-agent baseline, so "push back" is a claim without a contrast in the reader's mind. The evidence's own R12 table overrules this (Trout F1), and the criterion it gives (a sourced comparison first) is reasonable, but the page states no in-house contrast either.
+  - F2 [defect] The /what/ link labelled "Panel R16 verdict" points to R16/crit_formal_arnheim.md, and evidence-r13.md lists no R16 round. A proof link naming a later round than the record covers is unsupported. I did not check whether that target exists.
+  - F3 [claim] The install page, where the reader decides, places DADA inside Claude Code, Codex or Cursor as an add-on. The reader's ladder is "my agent, plus a skill". The critic-versus-no-critic contrast is never stated there.
+  - F4 [premise] The one measured objection on /what/ (Cairo, poster width at 1280) is a fix to the page's own figures. It shows rigour, not a differentiator, and it does not place the work against anything outside.
+- Verdict: OBJECT
+- Requested change: F1: add one sentence on home under the lede that names the default being refused (for example, a single pass with no critic that checks it), marked as this house's contrast, not a sourced comparison. F2: remove the "R16" label or link to a round the record holds, or confirm the file. F3: on install, add the same contrast in one line beside the command. F4: none.

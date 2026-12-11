@@ -1,0 +1,21 @@
+# Critic: Rupture (Shklovsky), R12
+
+- Anchor used: the what page H1 second line and EDGES graph fragment (web/what/index.html), against the home hero plate (web/index.html) as a device gone automatic.
+- Observed: r12-what-1280.png, r12-range-1280.png and r12-install-1280.png show the same indented, tilted second heading line. r12-home-1280.png shows a split hero with one red plane. r12-what-375.png shows the nav cut to "What" and "Range". The style.css diff adds only a mobile nav clip and mobile animation rules.
+- Findings:
+  - F1 [defect]: r12-forced-what-1280.png (16:08) predates what/index.html (16:09:47) and still shows "R20c" and "round R21" in the Cairo callout.
+  - F2 [claim]: every R12 change is copy, aria or a 375 nav clip; no new roughening was made.
+  - F3 [claim]: the tilted second heading line recurs identically on what, range and install, so it no longer estranges any one page.
+  - F4 [defect]: the home hero is a conventional split layout around a finished photographic plate.
+  - F5 [defect]: the range poster is outside every R12 capture, so its crop and alt text are unjudged.
+  - F6 [defect]: at 375 the nav reads "What" and "Range", a truncated label, not a roughened one.
+  - F7 [premise]: the EDGES fragment on /what/ is the one place the form resists, by requiring decoding of boxes and arrows.
+- Verdict: OBJECT
+- Requested change:
+  - F1: recapture the forced-colour what shot after the final edit.
+  - F2: add a formal roughening to a page other than what.
+  - F3: vary the second-line treatment per page.
+  - F4: break hero recognition with a formal change to the plate or frame.
+  - F5: capture the poster at 1280 and 375.
+  - F6: give the 375 nav a full label or another device.
+  - F7: none.
