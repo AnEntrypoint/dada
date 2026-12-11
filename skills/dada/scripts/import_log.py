@@ -64,7 +64,7 @@ def map_seat(text, index, mode):
     return prefer.get(surname)
 
 
-ROUND_TOKEN = re.compile(r"\b(R\d+)\b")
+ROUND_TOKEN = re.compile(r"\b(R\d+[a-z]?)\b")
 VERDICT = re.compile(r"\b(PASS|OBJECT|NOT REPORTED)\b")
 RESOLUTION = re.compile(r"\b(ADAPT|ADOPT|OVERRULE|SCRAP|DEFERRED)\b")
 REFUTED = re.compile(r"premise (?:refused|refuted)|refutes? the premise|measurement refuse", re.I)

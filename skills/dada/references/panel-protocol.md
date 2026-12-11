@@ -164,3 +164,9 @@ Witness: the R22 launch results, four `async_launched` records between 11:44:27 
 The round R22c evidence named the 900 px capture before it had been taken. The Krug seat, launched first, reported the capture missing, and the file was there ten seconds after its launch. Captures are taken, opened and listed in the evidence before any seat is launched, and each evidence path is checked on disk first.
 
 Witness: panel/tablet-R22c/crit_use_krug.md, finding F4 (the missing capture); runs/dada-gh-pages-max/r22c-900.png, taken after the launch.
+
+## A round label with a letter suffix is read by the ledger importer and the seat rater
+
+The importer matched round labels with a pattern that cannot see a letter after the digits, so rounds labelled R22b and R22c were read as no rounds at all, and the seat rater failed on the label "22B" when it sorted rounds by their digits. Both now read a suffixed label as its digits and then its suffix. A full run that uses sub-rounds (R22, R22b, R22c) is recorded only after the importer reports its seat-rounds.
+
+Witness: the R22 log before the fix, `import_log.py` reported "0 seat-rounds over 0 rounds" and `rate_seats.py` raised ValueError on "22B"; after the fix, the same log reports "12 seat-rounds over 3 rounds, 35 outcomes" and the rating prints.

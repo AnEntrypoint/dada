@@ -63,7 +63,7 @@ def rate(runs, seats):
             st = stats[sid]
             st["runs"].add(r["id"])
             st["last"] = max(st["last"] or "", r["date"])
-            rows.sort(key=lambda x: int(x["round"][1:]))
+            rows.sort(key=lambda x: (int("".join(c for c in x["round"] if c.isdigit())), x["round"]))
             for i, row in enumerate(rows):
                 st["rounds"] += 1
                 if row["verdict"] == "OBJECT":
