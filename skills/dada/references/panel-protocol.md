@@ -114,3 +114,29 @@ Witness (max-R18, 2026-12-11): the first Arnheim launch returned `async_launched
 A seat sees only the prompt it is given, so a finding a seat already raised, and that the panel has since declined or deferred, comes back as new. The conductor lists every earlier finding for the artifact with its status in each seat prompt: ADAPTED (with the measurement that shows it), DECLINED-WITH-MEASUREMENT (with the figure), DEFERRED (with its trigger, and whether the trigger has fired). A seat repeats a finding only with the measurement that refutes its decline. A DEFERRED item whose trigger has fired is listed as due.
 
 Witness (max-R19c, 2026-12-11, live 7fb286d): Debord wrote "deferred in b, not measured-and-declined" for the 900 band, which round b had declined by arithmetic; Arnheim wrote "the deferral's trigger has fired" for the stacked hero rules, which round a had deferred to the next edit to the hero rules. Neither seat had the earlier status in its prompt. The double-loop analysis is in runs/dada-gh-pages-max and the DESIGN-LOG for run R20.
+
+## A quote on a page is verbatim from the verdict it cites
+
+A block that quotes a critic must quote the file it links, word for word. "The range poster was a 720px image stretched to about 1,100px" and "Shklovsky calls the fix eleven pixels" were on the live `what/` page, and neither line is in the two verdict files the block links (panel/R1/crit_evid_cairo.md and panel/max2-R1/crit_prov_shklovsky.md). A paraphrase is labelled as a paraphrase, or it is cut.
+
+Witness: Debord, round 3, F1. The block now quotes only the R1 line it can cite ("decoration") and states the range measurement with its round (1107 CSS px at 1280 and 1245 at 1440, on range/).
+
+## A seat is relaunched only after its verdict is copied
+
+A second run of the same seat writes to the same file and overwrites the first verdict. The Krug seat ran twice in round 2 (one run had a broken prompt, the other the corrected one). Both verdicts were kept as crit_use_krug.run1.md and crit_use_krug.run2.md before the second run finished. They agreed on three of five findings and differed on the nav nouns, the caption size and the summary size; each finding was then judged on its own measurement.
+
+Check the seat id before launch: a prompt built from a tuple in the wrong order names the report with the focus text, and the write fails with ENAMETOOLONG.
+
+## A finding that needs a frozen element is an owner decision, not a fix
+
+Under Polish, the layout system and the artwork are frozen. Two round 3 findings needed one of them changed: Mace's tablet order (style.css:324, the picture displays before the detail between 651 and 1000 px, but the DOM order is the reverse, so the focus order differs from the visual order), and Krug's eyebrow triad and the tape covering the K of BREAK at 231 px.
+
+The run logs each one as DEFERRED, out of run type, with the cost it measured and the owner who decides, and offers it as a Full-run move. Changing it would break the freeze the run type states, and a Polish run cannot make that call.
+
+Witness: runs/dada-gh-pages-max/evidence-r20c.md (status list) and the DESIGN-LOG Frontier rows for the tablet band, the eyebrow and the artwork.
+
+## The status list stops repeats across rounds
+
+Each seat prompt carries every earlier finding with its status and its measurement. A seat then repeats a finding only with a measurement that refutes its status.
+
+Witness: round 3 (max-R20c). Krug wrote "Round 2 statuses hold … No repeat"; Mace wrote "The 651 to 1000 band is DEFERRED and not repeated"; Debord's F3 restated the 1px box as refuted, not as a new objection. The 900 band, raised in every round before R20, was not raised.

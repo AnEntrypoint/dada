@@ -118,3 +118,49 @@ The Mobile Floor rule `.masthead nav a{padding-block:6px}` matched the Install p
 A rule inside `@media (prefers-color-scheme: dark)` does not render in a light browser, so a flagged pair in such a rule is measured as rendered in both schemes. To simulate the dark scheme, rewrite every spelling of the condition (spaced and unspaced, and in `and` clauses), then measure the minimum text contrast over every text element.
 
 Witness (R20, live 14f9a00): the first dark simulation rewrote only the spaced form and reported the hero CTA at 3.03:1. Three unspaced rules at style.css lines 320, 329 and 356 had not been applied. With every spelling rewritten, the minimum is 6.39:1 at 375 and 1280, and the contrast preset reports 0 fails in both schemes. The false failure was in the simulation, not the page. Evidence: runs/dada-gh-pages-max/evidence-r20.md, "Correction on the way".
+
+## An instrument's frame declares its scrollbar
+
+A probe that renders the page in an iframe inherits the frame's scrollbar. A page taller than the frame draws a 15px classic track, so `clientWidth` is 15px narrower than the width the probe was asked for, and every figure at that width is taken at the wrong width. The probe's frame now has scrolling off by default, and `--scrollbar` gives a classic desktop track on request.
+
+Witness: round 1 read `clientW` 360 at a requested 375 and 1265 at 1280. With the frame fixed, the same probe reads 375 and 1280, and the phone figures at true width are 251 px picture, caption bottom 645 at 375 (the earlier figures were taken at 360). Evidence: runs/dada-gh-pages-max/evidence-r20b.md.
+
+## A screenshot is taken at the layout width
+
+A headless screenshot of a page taller than its window draws the window's own classic scrollbar, so a 375 px shot has about 360 px of page in it. The shot now passes `--hide-scrollbars`.
+
+Witness: the round 2 shot runs/dada-gh-pages-max/r20b-375.png drew a 15px vertical track at the right edge; the probe at the same width reported `sbH 0` and `clientWidth 375`. Debord (round 2, F2) caught it and the re-shot draws the full width.
+
+## An animated box is measured settled
+
+A box with a running entrance animation reads a different position on each run. The sink animation at 1001 px read `top` 262 in one run and 24 in another, with transform `matrix(1,0,0,1,0,-238.08)`. With `--force-prefers-reduced-motion` the same box reads 262 on every run.
+
+Witness: the 10-width comparison of the collapsed image rules (evidence-r20b.md, "Witness of the collapse") is identical only with the flag. Without it, one width differed by 238 px and the difference was the animation's timing, not the CSS.
+
+## A probe's count says what it counts, and it has a fixture that fails
+
+The contrast preset's `n` is the number of failing elements, not the number checked. A zero from it is a result only if the probe can fail. The fixture for this run injects `#9a9a9a` on `.hero-detail`: the probe reports 2 failures at 2.45:1, so the zero counts mean something.
+
+The same probe reads each element's `backgroundColor` only. The `.hero` background is a `radial-gradient` (style.css:176), which it never samples, so its zeros cover flat backgrounds only. A probe states what it does not read in the evidence file.
+
+Witness: evidence-r20b.md, "Gates" and the fixture line; Cairo round 2, F5.
+
+## A copy edit re-measures the layout it sits in
+
+A sentence that wraps one line more moves everything below it. The detail sentence "…and its walk certificate hold, or reports the run incomplete" wrapped to a third line at 375 and moved the caption from 805 to 829 (void +7 to -17). The fold figure had been measured before the copy edit.
+
+A decline also keeps the state it was measured in. The R19 decline of the 375 void (caption 887) was measured on a three-line summary; after the summary shortened in R20 the caption measured 645, so the decline no longer held. A copy edit reopens every measured decline on that layout.
+
+Witness: the fold table in runs/dada-gh-pages-max/evidence-r20b.md (805 then 829 then 805); evidence-r20.md (the R19 decline and the shortened summary).
+
+## A figure printed on the page is measured at the final state
+
+A number typed into a page is a claim that nothing checks. `what/index.html` said the caption "sits 216px above the fold at 375×812 (caption bottom 596)". No script wrote it, and the measured caption bottom at the final state was 805, 7px inside the fold.
+
+Witness: Debord, round 2, F1. Fixed to "7px inside the fold… caption bottom 805". A printed figure is generated from the probe or re-measured at the final state, and the sentence names the procedure.
+
+## A declaration no value depends on is removed with a witness
+
+Stacked rules that a later rule always overrides change nothing when removed, but they make the cascade unreadable. Round 2 collapsed the hero's `.hero-art img` rules from 24 to 7 and round 3 removed 17 dead picture declarations (15 width and 2 margin rules at 650px and 1000px, overridden by a later rule).
+
+Witness: the computed picture box and image (width, margins, height, edges, overflow, position) are identical at 360, 375, 390, 430, 651, 900, 1001, 1280, 1440 and 1700 before and after, with reduced motion. Evidence: runs/dada-gh-pages-max/evidence-r20b.md (collapse) and evidence-r20c.md (change 9).
