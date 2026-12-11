@@ -329,3 +329,10 @@ Witness (R27, 2026-12-11): the four pages linking style.css (index, what/, range
 A design hook that runs on every edited file reports findings on the whole file. A finding about text the edit did not change is checked against the same text at HEAD and against the contrast preset before it is treated as a defect of the change, and no ignore is recorded without that check.
 
 Witness (R27, 2026-12-11): after the version-string edit, the post-edit hook reported 8 low-contrast findings on web/range/index.html and 5 on web/install/index.html. The contrast preset on both pages, at 651 and 1280 px, read fails [] at HEAD and in the working tree. No ignore was persisted; the findings are recorded as pre-existing and not caused by the change.
+
+
+## A deferral reason is a claim, read back against its cited lines before it is filed
+
+A reason written to defer an objection cites lines and offsets, and those are claims too. Each cited line and offset is read from the file before the reason is filed.
+
+Witness (R28, 2026-12-11): the first DEFERRED reason for a tab-order objection said that at 375 px the figure would move above the text unless the phone stacking were rebuilt. The stylesheet already sets the phone order with CSS order properties (style.css:397: hero-detail 3, hero-summary 4, hero-art 5 at 650 px and below), so the claim was false. The caption link was also quoted at offset 4587, which is the figcaption; the link sits at 4752. A verification seat read both lines and OBJECTed. Both were corrected in the evidence file before the reason stood.

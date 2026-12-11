@@ -93,6 +93,28 @@ Verification re-seats (not WHOLE rounds, not counted against the cap): Debord F2
 
 Mace F6 (forced colours on the final bytes): measured. tools/measure.py --forced-colors --page index.html at 651 and 800 px, captures runs/dada-gh-pages-max/r27-forced-651.png and r27-forced-800.png. The summary links are underlined and legible; at 651 px they sit at about y 687 and at 800 px at about y 677, inside the fold. Result: PASS.
 
-Mace F4 (Tab order: the summary links are reached before the figure caption link, whose visual position is above them at 651 to 1000 px): DEFERRED at the Polish cap, logged and not chased. Reason: the DOM order is text block, then summary, then figure and caption (summary at offset 2926, figure 3215, caption link 4587, in web/index.html). It predates R26 and is not changed by R27 or R28. Moving the figure ahead of the summary in the markup changes the screen-reader sequence at every width (the page's reading order), and at 375 px it would move the figure above the text unless the mobile stacking is rebuilt too. WCAG 2.4.3 asks that focus order preserve meaning and operability; the summary links and the caption link are independent, so the order does not change what a keyboard user can reach or understand. Trigger for resuming it: the next Full run on the hero, or an owner decision on reading order.
+Mace F4 (Tab order: the summary links are reached before the figure caption link, whose visual position is above them at 651 to 1000 px): DEFERRED at the Polish cap, logged and not chased. Reason: the DOM order is text block, then summary, then figure and caption (summary at offset 2926, figure 3215, figcaption 4587 and its caption link 4752, in web/index.html). It predates R26 and is not changed by R27 or R28. Moving the figure ahead of the summary in the markup changes the screen-reader sequence at every width (the page's reading order), and the phone order does not depend on it: at 650 px and below the stacking is set by CSS order (style.css:397, hero-detail 3, hero-summary 4, hero-art 5). WCAG 2.4.3 asks that focus order preserve meaning and operability; the summary links and the caption link are independent, so the order does not change what a keyboard user can reach or understand. Trigger for resuming it: the next Full run on the hero, or an owner decision on reading order.
 
 Walk: this is the third post-move WHOLE round (R26, R27, R28). The Polish run's cap is three. S2 is not met while Mace's F4 stands as OBJECT; S3 is not met (no two consecutive quiet rounds).
+
+
+## Live measurement, before and after (the stylesheet deployed at 08f458b)
+
+Before: the bytes of ca49cb7 (web/ exported read-only with git archive to scratch; its style.css hash c654c1d7 is the stylesheet the live site served before the 08f458b deploy, which the first live fetch returned). After: the live site after the Pages run for 08f458b (success, 13:17:55 UTC), mirrored from the served URLs (style.css hash e41a4281, index.html links style.css?v=29).
+
+| width | void before / after | summary links bottom before / after | summary top before / after | description box after (unchanged) | CTA box after (unchanged) |
+|---|---|---|---|---|---|
+| 651 | 223 / 26 | 788 / 709 | 735 / 656 | 29,441 to 243,614 | 29,351 to 211,409 |
+| 700 | 177 / 26 | 763 / 685 | 710 / 632 | 32,441 to 261,590 | 32,351 to 214,409 |
+| 800 | 125 / 26 | 752 / 699 | 699 / 646 | 36,455 to 299,604 | 36,365 to 218,423 |
+| 900 | 88 / 26 | 735 / 682 | 682 / 629 | 41,463 to 338,587 | 41,387 to 269,431 |
+| 1000 | 44 / 26 | 732 / 714 | 679 / 661 | 45,509 to 376,608 (after) | 45,421 to 273,465 (after) |
+| 1001 (desktop, not in the band) | -111 / -111 | 584 / 584 | 525 / 525 | 45,313 to 382,412 | 45,418 to 222,462 |
+
+Before 1000 px description and CTA: desc 45,485 to 376,584; CTA 45,409 to 273,453. The summary moves to row 4 under the bottom-aligned picture in the band; the description moves 24 px at 1000 px and the CTA 12 px, both from the figure's own row change, and both stay within the fold.
+
+Tab probe (tools/tab_probe.py, focus-early, 800 px fold; target .hero-cta):
+- 651 px before (ca49cb7 bytes): focused, focus-visible, opacity 1, animation beat-settled running, cssReady true.
+- 651 px after (live): the same reading, cssReady true.
+- 375 px before and after: the same reading on both.
+- Blur after (live, 651 px): focus-visible false, opacity 1, animation beat-settled finished (currentTime 680 ms). The animation is not restarted on blur.
