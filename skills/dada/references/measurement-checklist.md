@@ -336,3 +336,10 @@ Witness (R27, 2026-12-11): after the version-string edit, the post-edit hook rep
 A reason written to defer an objection cites lines and offsets, and those are claims too. Each cited line and offset is read from the file before the reason is filed.
 
 Witness (R28, 2026-12-11): the first DEFERRED reason for a tab-order objection said that at 375 px the figure would move above the text unless the phone stacking were rebuilt. The stylesheet already sets the phone order with CSS order properties (style.css:397: hero-detail 3, hero-summary 4, hero-art 5 at 650 px and below), so the claim was false. The caption link was also quoted at offset 4587, which is the figcaption; the link sits at 4752. A verification seat read both lines and OBJECTed. Both were corrected in the evidence file before the reason stood.
+
+
+## A detector's contrast finding is checked against rendered text before it is treated as a defect
+
+A static detector reads colours from the source and can report text that never renders. The finding is checked against the rendered page's computed colours before it is acted on or suppressed.
+
+Witness (2026-12-11): the impeccable detector reported eight low-contrast findings on web/range/index.html (for example black text on #0d1322). The rendered page, walked for every text node with computed colour and its nearest opaque background at 1280 and 651 px, has no text in those colours. The only text below 4.5:1 is the red identity chip, "DADA*" at 30 px semibold (20 px on phones), a logotype specimen with a 13 px asterisk at 3.5:1; the wordmark passes the large-text 3:1 and logotypes are exempt. The findings were recorded as source-only and not as defects.
