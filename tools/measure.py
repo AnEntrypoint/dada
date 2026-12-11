@@ -255,7 +255,7 @@ function bgOf(el){
   return [255,255,255];
 }
 const rows=[];
-[...doc.querySelectorAll('p,h1,h2,h3,h4,li,a,span,button,em,strong,code,figcaption,small')].forEach(el=>{
+[...doc.querySelectorAll('p,h1,h2,h3,h4,li,a,span,button,em,strong,b,code,figcaption,small')].forEach(el=>{
   const t=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');
   if(!t) return;
   const r=el.getBoundingClientRect();
