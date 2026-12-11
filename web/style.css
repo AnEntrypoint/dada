@@ -320,7 +320,7 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 .specimen--poster{margin-top:52px}
 @media(max-width:650px){.hero-content{gap:10px}.hero h1{font-size:calc(var(--step)*0.92)}.masthead{padding:10px 6%}}
 .nav-long{display:inline}
-@media(max-width:650px){.nav-long{display:none}.masthead nav{gap:16px}.masthead nav a,.masthead nav>span{min-height:44px;display:inline-flex;align-items:center;padding-block:6px}}
+@media(max-width:650px){.nav-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.masthead nav{gap:16px}.masthead nav a,.masthead nav>span{min-height:44px;display:inline-flex;align-items:center;padding-block:6px}}
 @media print{body,.showcase-section,.install-section,.install-steps,.install-steps p,.install-steps .install-small,.install-invitation,.install-invitation>p:not(.eyebrow){color:#111!important;background:transparent!important}.install-section.install-section{background:#fff!important}a{color:#000!important;text-decoration:underline!important}}
 @media(forced-colors:active){.showcase-section :focus-visible,.install-section :focus-visible{outline:3px solid Highlight}}
 .hero-type{z-index:2}
@@ -394,3 +394,9 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 .hero-summary:focus-within,.hero-detail:focus-within{opacity:1!important}
 .hero-summary .verdict-band{flex-basis:100%}@media(max-width:650px){.hero-summary .verdict-band{display:none}}
 @media (prefers-color-scheme: dark){.hero .hero-cta:hover{background:#f2efe6;color:#101623}}
+@media(max-width:650px){.hero-description,.hero-summary,.hero .hero-detail{animation:beat-end var(--fall) step-end both}}
+@keyframes beat-end{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){.hero-art{justify-self:start}.hero-art picture{margin-left:0}}
+@media(max-width:650px){.hero-art img{margin-left:0;margin-right:auto}}
+@media(max-width:650px){.install-steps pre{transform:rotate(-1.2deg)}}
+@media(max-width:650px){.install-steps pre{white-space:nowrap;overflow-x:auto}}
