@@ -10,6 +10,9 @@ def find_chrome():
     return shutil.which('chromium') or shutil.which('google-chrome') or '/usr/bin/chromium'
 
 
+CSS_READY = """[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.includes('hero-cta')); } catch (e) { return false; } })"""
+
+
 READ = """(() => {
   const e = document.querySelector(%(target)s);
   const c = getComputedStyle(e);
@@ -35,6 +38,7 @@ def main():
     ap.add_argument('--target', default='.hero-cta', help='CSS selector of the focus target')
     ap.add_argument('--mode', choices=['focus-early', 'blur-after'], default='focus-early')
     ap.add_argument('--presses', type=int, default=16)
+    ap.add_argument('--no-wait-css', action='store_true', help='press Tab before the stylesheet has applied')
     a = ap.parse_args()
     url = a.src if a.src.startswith('http') else 'file://' + os.path.abspath(a.src)
     sock = socket.socket()
@@ -79,6 +83,12 @@ def main():
             if ev('document.readyState') in ('interactive', 'complete'):
                 break
             time.sleep(0.002)
+        if not a.no_wait_css:
+            for _ in range(1000):
+                if ev(CSS_READY):
+                    break
+                time.sleep(0.005)
+        css_ready = ev(CSS_READY)
         if a.mode == 'blur-after':
             for _ in range(800):
                 if ev('(() => { const as = document.getAnimations(); return as.length > 0 && as.every(x => x.playState === "finished"); })()'):
@@ -93,7 +103,7 @@ def main():
             press()
             time.sleep(0.05)
         out = json.loads(ev(READ % {'target': target}))
-        print(json.dumps({'width': a.width, 'target': a.target, 'mode': a.mode, 'read': out}))
+        print(json.dumps({'width': a.width, 'target': a.target, 'mode': a.mode, 'cssReady': css_ready, 'read': out}))
         ws.close()
     finally:
         proc.kill()

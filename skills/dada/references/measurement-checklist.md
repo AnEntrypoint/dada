@@ -299,3 +299,33 @@ Witness (R26, 2026-12-11): the first blur wait returned on the missing object an
 When a rule moves a block and adds a margin, the two shares are measured separately: the same rule without the margin, then with it. A share read from arithmetic on the source (or from a remembered measurement) is not a share.
 
 Witness (R26, 2026-12-11): Cairo's round-2 seat computed the links at 750 to 794 px without the margin. Removing the margin in a scratch copy gave 760 to 804 px (4 px past the 800 px fold); with it, 744 to 788 px. The placement moved the links 46 px (806 to 760) and the margin 16 px; the total is 62 px. The evidence file had written the placement as 62 px, and it is corrected in evidence-r26.md.
+
+## A layout move is judged on every text block in its column, not only on the criterion it targets
+
+A candidate that meets the criterion it was written for can still move the blocks it does not name. Each block in the column is read before and after the move, and a block that leaves the fold or moves more than the criterion allows is an objection, whatever the target criterion says.
+
+Witness (R27, 2026-12-11): five band placements were measured against two conditions (summary inside the fold, void under 60 px at 651, 800 and 900 px). Candidate C met both: the void was 16 px at every width. Its figure rows 1 to 2 pushed the description down 103 px, and the detail box moved to 754 to 828 px at 651 px (partly below the 800 px fold). Candidate E met both conditions with the text column unchanged (detail 650 to 725 px). The check now records every text block's box per candidate.
+
+## A probe that reads a page waits for the page's stylesheet
+
+A keyboard or style probe that fires when the DOM is ready can read a page before its stylesheet has applied. The reading is then the browser's default (no animation, opacity 1), which looks like a fault in the page.
+
+Witness (R27, 2026-12-11): the live Tab reading at 651 px showed animation none, opacity 1, no currentTime, which was unexplained. With the stylesheet held back by 1.5 s, the probe with no wait reproduced it (cssReady false, animation none, opacity 1; 2 of 2 runs). With the wait, the stylesheet applied and the animation ran (currentTime 150 and 67 ms). tools/tab_probe.py now waits for the stylesheet by default and records cssReady; --no-wait-css reproduces the early read.
+
+## A measure applies only to the layout it describes
+
+A gap measured between two boxes is meaningful only where both boxes sit in the layout the measure was written for. Applied outside that band, the same expression returns a number with no meaning.
+
+Witness (R27, 2026-12-11): the void (summary top minus caption bottom) was measured at 1001 px as -111 px, because at 1001 px and above the summary sits in the first column and the figure stays where it is. The band result (26 px at 651 to 1000 px) is the figure printed in the evidence; the 1001 px row is reported as n/a.
+
+## A stylesheet change bumps the version in every page that links it
+
+A cached stylesheet is served for its cache window whatever the page's markup says. Each page that links the stylesheet is bumped together, so no page can keep the old layout under the new markup.
+
+Witness (R27, 2026-12-11): the four pages linking style.css (index, what/, range/, install/) all carried ?v=28. Each was bumped to ?v=29 in the same change. The host sends cache-control max-age=600 for the stylesheet (measured in R26), so an unbumped link would keep the old sheet for up to ten minutes after a deploy.
+
+## Post-edit hook findings on text the change did not touch are measured at HEAD before they block
+
+A design hook that runs on every edited file reports findings on the whole file. A finding about text the edit did not change is checked against the same text at HEAD and against the contrast preset before it is treated as a defect of the change, and no ignore is recorded without that check.
+
+Witness (R27, 2026-12-11): after the version-string edit, the post-edit hook reported 8 low-contrast findings on web/range/index.html and 5 on web/install/index.html. The contrast preset on both pages, at 651 and 1280 px, read fails [] at HEAD and in the working tree. No ignore was persisted; the findings are recorded as pre-existing and not caused by the change.
