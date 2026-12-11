@@ -99,3 +99,27 @@ Resolution of each R2 objection:
 - Mace F3 (captures run with reduced motion, so the opacity entrance is never shown): ADAPT (caveat). Every capture in this round used reduced motion (RM); the entrance animation (style.css lines 157 and 158) is not in any capture. Focus is covered by focus-within (line 394) and the Tab captures.
 
 Measured figures from the R1 evidence that are retired: the 200 to 230 px void at 900 px (dates from R22, before the 17% picture enlargement in R23). At 900 px now the figure is 607 bottom, the summary top is 633, so the space under the picture is 26 px, and 16 px separates the summary bottom (732) from the section bottom (748).
+
+
+## Merged state, after the rebase onto origin/main e576092 (applied, not seated)
+
+Upstream (two lanmower commits, 0e17861 and e576092, another session) changed the same page before this push. The shipped page is that upstream state plus this round's changes. The four seats judged the state before the merge; this section records the merged state, which no seat has judged.
+
+- index.html line 42 (description): upstream removed "or says plainly they do not". It now reads "...and revises until its checks hold." The "claim it repeats" statement above is therefore no longer true of the merged page. The description keeps the claim; line 44 is the pointer sentence of this round.
+- install, range and what/ copy and the style.css rules (nav-long at 650 px, the phone animations on the hero, the install pre rules) are upstream's; this round does not change them.
+- Cache version: v=32 on all four pages (upstream was v=30).
+
+Merged measurements (measure.py, reduced motion, index.html; px):
+
+| width | description (box) | detail (box) | summary bottom | figure bottom | summary link height | H1 lines |
+|---|---|---|---|---|---|---|
+| 390 | 23,192,367,285 | 23,365,367,411 | 522 | 765 | 44 | 2 |
+| 651 | 29,451,243,600 | 29,636,243,710 | 787 | 616 | 44 | 3 |
+| 900 | 41,467,338,566 | 41,602,338,651 | 707 | 582 | 44 | 3 |
+| 1001 | 45,296,382,395 | 45,453,382,503 | 598 | 633 | 24 | 2 |
+| 1050 | 47,307,401,406 | 47,464,401,514 | 609 | 651 | 24 | 2 |
+| 1280 | 58,386,489,460 | 58,518,489,568 | 637 | 732 | 24 | 2 |
+
+The summary bottom at 651 is 787 px (before the merge, 765), and at 900 it is 707 px (before, 732). Both are inside the 800 px fold. The cause is the merged stylesheet; it has not been isolated in this round.
+
+Mobile Floor after the merge: check_floor 12/12 at 360, 390 and 430 px. Skill validator: the seat ratings had gone stale again after the upstream ledger rows; they are regenerated in their own commit, and rate_seats --check reports "ratings current".
