@@ -51,3 +51,26 @@ Cross (no reduced motion): total 0 at 375, 390, 900, 1001. Floor: PASS at 360, 3
 web/index.html [cramped-padding]: a.pill (Install) at 375 had padding 6px 10px 6px 10px inside an outlined box, set by the masthead nav floor rule (style.css line 331, padding-block 6px). Fixed: .masthead nav .pill padding-block 12px at phone widths; measured 12 px top and bottom, box 44 px. Re-measured floor PASS.
 web/index.html p.hero-summary: 8px top padding on a rule. At the threshold (8 px). Declined.
 web/what/index.html [flat-type-hierarchy]: measured role sizes at 1280 and 375: h1 32 px, h2 24 px, body p and span 16 px. Dominant heading h2 over body = 1.50; h1 over body = 2.00. Both are at least 1.25. Declined as a false positive; no element measures below 1.25.
+
+
+## Round b (re-judging live 03a8301) and changes after it
+Seats: Arnheim, Cairo, Krug and Debord each OBJECT (panel/max-R19b/*.md).
+Changes made after round b, all measured on the rendered page and gated (validator 0, cross total 0 at 375, 390, 900, 1001, floor PASS):
+- index.html:44 description: the two negations rewritten as one positive sentence (Krug F4).
+- index.html:46 detail: "five checks before finishing" removed; S1 to S5 are the stop conditions (Cairo F3).
+- index.html:48 summary: "Anchor graph" -> "How the critics connect" (Krug F2).
+- index.html:51 caption: "PANEL R16 VERDICT" -> "A REAL VERDICT FROM ROUND 16" (Krug F2).
+- style.css: phone .hero-detail margin-top 10px (was 236px); .hero-detail top at 375 now 654, bottom 701, inside the 812 fold (was 880); summary top 715 (below fold, not required by the rule).
+- style.css .artifact-set h2 18px -> 22px. Measured on the styled page what/index.html (--page what/index.html): h2 22 px over body 15 px = 1.47 (was 18/15 = 1.20). Titles stay on one line; no overflow at 375 or 1280.
+Side effect measured, not hidden: the shorter description moves the centred picture up at 1001 (bottom 618 -> 569, void 162 -> 211) and at 900 (bottom 1131 -> 1106). The 1001 void is larger after the copy change; not judged by any seat.
+
+## Declined or overruled after round b
+- Debord (revert 1280 and 375 to be705fb sizes): OVERRULED. The First screen rule says the graphic must be "large enough to read as the page's subject"; the be705fb picture is the 177 px thumbnail Arnheim called a thumbnail. The width restore is kept.
+- Debord and Cairo (900: picture bottom inside the fold, or cap at 524 px): DEFERRED. At 900 the text column sits above the picture, so the picture top is at 594; the fold holds 206 px of it at any width at or above 309 px. The rule names 1280 and 375 only. Resume trigger: a Full or Polish run that re-lays out the 651 to 1000 band.
+- Arnheim (collapse the stacked .hero-art img rules, 24 declarations): DEFERRED. Resume trigger: the next edit to the hero rules; witness is the computed width at 375, 390, 651, 900, 1001, 1280, 1440 and 1700 before and after the collapse.
+- Arnheim, Cairo (judged void 71 at 1280 and 33 at 375): NOT REPRODUCED. The judged vertical position came from the phone order (summary above the picture). Reordering was measured (caption at 887, below the fold at 375) and not applied; no judge asked for it.
+
+## Hook findings, final
+- web/index.html [cramped-padding]: fixed (a.pill, 6 to 12 px, 44 px box).
+- web/what/index.html [flat-type-hierarchy]: fixed (h2 18 to 22 px). The first measurement that said 1.50 was of the unstyled page (measure.py --web web/what served the page without ../style.css); the correct figure is 1.20 before and 1.47 after.
+- web/index.html and web/what/index.html [low-contrast, #000 on #0d1322]: the source values come from .masthead (style.css:180) and .deliverable-section (line 182). On the styled pages the contrast preset is 0 fails and no near-black text renders over a dark ground (index n=0; what n=0 at 1280 and 390). Declined as not rendered; the hook's own ignore-value refuses this rule.

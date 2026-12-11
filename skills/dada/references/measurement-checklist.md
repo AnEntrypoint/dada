@@ -109,3 +109,6 @@ A report column that does not name its formula is read as the wrong one. max-R19
 
 ## A floor rule on a shared selector overrides the component's own padding
 The Mobile Floor rule `.masthead nav a{padding-block:6px}` matched the Install pill, which is also a nav link. The pill's own `padding:12px` lost, and a 6 px vertical padding in an outlined box was measured at 375 (web/style.css line 331). The fix is a higher-specificity rule on the component, `.masthead nav .pill`. Witness: the computed padding of a.pill at 375 was 6px before the fix and 12px after, with the box still 44px tall. Read the computed value after every floor edit, not only the source.
+
+## Measure a page with its own stylesheet loaded
+`measure.py --web web/what` served the what/ page from a root that has no ../style.css, so the page rendered as browser defaults (h1 32 px, h2 24 px, body 16 px). A 1.50 ratio was reported from that. Measured with `--web web --page what/index.html` (the stylesheet resolves), the same page gave h1 73.7 px, h2 18 px, body 15 px, a 1.20 ratio. Witness: runs/dada-gh-pages-max/evidence-r19.md, round b section. Check computed style values against the source rule before any finding is declined on them.
