@@ -372,5 +372,12 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 .install-section .install-steps article{padding:16px 0 20px}
 @media(max-width:1000px){.install-section{padding-top:32px}.install-section .install-steps article{padding:12px 0 16px}.install-section .install-steps pre{padding:12px;margin:12px 0}.install-section .install-invitation h2{margin:16px 0 12px -.04em}.install-section .install-invitation>p:not(.eyebrow){margin:8px 0}.install-section .install-invitation .text-action{margin-top:10px}.install-section .install-invitation>p.install-forwhom{margin-bottom:12px}}
 @media print{.showcase-section *,.install-section *{color:#111!important}}
+.graph-fragment{color:var(--ink)}
+.showcase-section .how-to-read{color:#cfc8b4}
+@media print{.install-steps pre{background:transparent!important;color:#111!important;transform:none;box-shadow:none}.specimen--motion{order:0!important}.specimen--identity{order:-1!important}}
+@media(max-width:650px){.mark-chip--red{background:var(--red-deep)}}
+@media(min-width:651px){.masthead nav a:not(.pill),.masthead nav a.pill,.masthead nav>span{display:inline}}
+.graph-fragment b{color:var(--red-deep)}
+@media(max-width:650px){.hero-detail{margin-top:236px}.install-steps pre{font-size:12px;margin:8px 0;padding:10px}.install-steps article{padding-top:8px}.install-section .install-steps pre{line-height:1.25;padding:6px 10px 0;margin:4px 0 8px}}
 @media(max-width:650px){.install-section.install-section{padding-top:24px}.install-section .install-invitation h1{font-size:38px;margin:14px 0 10px -.04em}.install-section .install-pre{font-size:12.5px;line-height:1.5}}
 @media(max-width:650px){.install-section .install-invitation h1{margin-top:8px}.install-section .install-steps article{padding-top:8px}.install-section .install-steps pre{margin-top:8px;padding:9px 12px}.install-section .install-invitation>p.install-forwhom{margin-bottom:8px}}
