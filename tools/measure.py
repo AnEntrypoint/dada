@@ -472,7 +472,7 @@ def serve(root):
     raise RuntimeError('local server did not start')
 
 
-def shot_cdp(src, out, w, h, reduce_motion):
+def shot_cdp(src, out, w, h, reduce_motion, forced_colors=False):
     import base64, json, shutil, socket, tempfile, time, urllib.request
     from websockets.sync.client import connect
     sock = socket.socket()
@@ -514,6 +514,8 @@ def shot_cdp(src, out, w, h, reduce_motion):
         call('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': False})
         if reduce_motion:
             call('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': 'reduce'}]})
+        if forced_colors:
+            call('Emulation.setEmulatedMedia', {'features': [{'name': 'forced-colors', 'value': 'active'}]})
         call('Page.navigate', {'url': 'file://' + os.path.abspath(src)})
         for _ in range(300):
             if call('Runtime.evaluate', {'expression': 'document.readyState', 'returnByValue': True})['result']['value'] == 'complete':
@@ -602,6 +604,7 @@ def main():
     ap.add_argument('--web', help='measure this site directory instead of web/ (any site: the preset is the standard, not the page)')
     ap.add_argument('--page', default='index.html', help='the page inside --web to measure')
     ap.add_argument('--shot', metavar='OUT.png', help='screenshot at the first width instead of measuring')
+    ap.add_argument('--forced-colors', action='store_true', help='with --shot: emulate forced-colors: active (the forced-colours capture)')
     ap.add_argument('--raw', action='store_true', help='print raw strings, not JSON')
     ap.add_argument('--tab', metavar='STEP',
                     help='click this case-study tab before measuring (brief, ideas, make, '
@@ -643,7 +646,7 @@ def main():
             out = a.shot if os.path.isabs(a.shot) else os.path.join(os.getcwd(), a.shot)
             flags = os.environ.get('CHROME_ARGS', '').split()
             try:
-                shot_cdp(os.path.join(site, a.page), out, w, height, '--force-prefers-reduced-motion' in flags)
+                shot_cdp(os.path.join(site, a.page), out, w, height, '--force-prefers-reduced-motion' in flags, a.forced_colors)
             except Exception as e:
                 print('ERR screenshot failed (%s)' % e)
                 return 1

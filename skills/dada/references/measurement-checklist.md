@@ -171,6 +171,7 @@ A `--screenshot` capture fires on page load, not on paint. The hero artwork came
 
 Witness: tools/measure.py (shot_cdp); evidence-r21b.md change 1 and evidence-r21c.md change 1; the artwork region of each capture reads dark fraction 0.379 when painted and 0.0 when blank.
 
+Second witness (R25, 2026-12-11): the first Tab-press capture at 651 px was taken right after the page opened, and it showed no CTA. The CTA is painted by its load animation (beat-brief), so the capture waited 5 seconds and the same six Tab presses then showed the focus ring (solid 3px, 5px offset, focus-visible true). The capture waits for the paint it cites.
 ## A figure cited for a decision is measured in the state it decides
 
 A decision that rests on a printed figure is only as sound as the state the figure was taken in. The 375 picture size was kept on the premise that the 191 px option "pushes the caption below the fold". Measured in the state the decision was made in, 191 px put the caption at 752, inside the 812 fold, with a void of +60. The judged +33 had been measured before the eyebrow triad was removed, and that removal had moved the caption up 27 px. The decision stood on corrected reasons.
@@ -256,3 +257,15 @@ Witness (R24, 2026-12-11): the R24 evidence said the caption moves "22 to 53 px"
 A layout constraint written to hold a box inside its column is read back from the rendered box after it is applied. A relative cap (max-width: 100%) is not assumed to bind a flex item whose column is wider than its text.
 
 Witness (R24, 2026-12-11): a band button was given max-width: 100% to keep it inside its column. The rendered box stayed at 213 px wide at 651 px, and its right edge reached 243 px, into the focused picture at 219 px. The cap that bound was an absolute 182 px from 651 to 800 px (measured right edge 211 px, no overlap at 651, 700, 760, 790, 800, 801, 820, 900 or 1000 px).
+
+## A flex container's justification does not centre a text run in an anonymous item
+
+A text run inside a flex container with an element sibling becomes an anonymous flex item. That item takes the full content width, so justify-content on the container moves nothing inside it. The position of the run and of its sibling is read from the rendered boxes before a centring rule is kept, and a fix that changes the item's display (block, with text-align) is measured again.
+
+Witness (R25, 2026-12-11): the band button (a flex container with a text run and an arrow element) was given justify-content: center at 800 px and below. The arrow stayed at 181 to 192 px, and the label at 52 to 189 px, so the rule moved nothing. Switching the button to display: block with text-align: center put the arrow at 131 to 143 px, on the second line after "gets" (651 px, measured). The first rule is kept in the log as the inert attempt.
+
+## A state claim is measured in that state
+
+A claim about how a state looks (focused, forced colours, hovered) is measured in that state. A capture taken without the state shows the resting style, and a CSS rule that would apply in the state is not a capture of it.
+
+Witness (R25, 2026-12-11): the R25 evidence said the caption link "keeps its outline" in forced colours. The forced-colours capture was taken with no focus, and it shows the link underlined, with the figcaption span boxed by the forced-colours rule at style.css line 321. The outline appears on :focus-visible only, and no focused forced-colours capture exists. The claim is withdrawn in evidence-r25.md, and the focus outline is recorded as witnessed by the CSS rule only.
