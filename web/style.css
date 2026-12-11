@@ -102,9 +102,9 @@ footer p{font-size:15px!important}
 .mark-link{padding-inline:6px}
 .hero-summary{margin-top:10px}@media(min-width:1001px){.hero-art{align-self:center}}@media(max-width:650px){.hero-art picture{width:64%}.hero-art figcaption{margin-top:2px}.masthead{gap:10px}.masthead nav{gap:10px}.pill{padding:12px 12px;gap:8px;white-space:nowrap}.hero-summary{margin-top:6px;padding-top:4px}}@media(max-width:420px){.wordmark{font-size:24px}}
 @keyframes beat40{from{opacity:0}42.5%{opacity:1}to{opacity:1}}
+@keyframes beat-settled{from{opacity:0}to{opacity:1}}
 @media(max-width:1000px){.hero-description{animation:beat40 var(--fall) step-end both}.hero-summary{animation:beat40 var(--fall) step-end both}}
-@media(max-width:650px){.hero .text-action{animation:beat40 var(--fall) step-end both}}
-@media(max-width:1000px){.hero .text-action{animation:beat40 var(--fall) step-end both}}
+@media(max-width:1000px){.hero .text-action{animation:beat-settled var(--fall) step-end both}}
 .hero .text-action{border-bottom:none;padding-bottom:2px}
 .hero-art figcaption span{background:transparent;color:var(--band);padding:0;margin:0;box-decoration-break:initial}
 @media(min-width:1001px){.hero h1{font-size:calc(var(--step)*.88)}.hero .eyebrow{margin-bottom:16px}.hero-description{margin-top:10px;margin-bottom:10px}.hero-art img{margin-left:32%}}
