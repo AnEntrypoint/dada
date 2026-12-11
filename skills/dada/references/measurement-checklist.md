@@ -244,3 +244,15 @@ Witness: evidence-r22.md, the 700 px row and its note; the corrected row in evid
 A selector that matches is not a winner. Before a decision cites the rule that overrides a declaration, read the winner from the rendered page: for each property, the last matching declaration in source order (with the media rules that apply) is the one that sets the computed value. A band fix is then written at a specificity above that list, and the list is read again after the fix.
 
 Witness (R23, 2026-12-11): the R23 evidence cited style.css lines 153, 167 and 246 as the rules overriding the band button. The cascade read on the shipped page at 900 px gave a different answer: line 246 is the only winner for border-bottom-width (0px); line 327 wins font-size (13px), background (transparent), border-radius (0) and padding-bottom (8px); line 355 wins font-weight (600) and colour (red-deep); lines 153 and 167 lose on every property they set. The band button (a selector of specificity 0,3,0 in the band block) beat all three. The corrected citation is in evidence-r23.md.
+
+## A range or extreme quoted in evidence is computed from the rows it summarises
+
+A sentence that gives a range ("22 to 53 px") or an extreme ("closest at 801 px") is computed from the table it summarises, not typed from memory. Each bound is a row of the table, the extreme is the minimum over every row, and the sentence is checked against the table before the seats read it.
+
+Witness (R24, 2026-12-11): the R24 evidence said the caption moves "22 to 53 px"; every row of its own table gives 23 px (489 to 512, 551 to 574, 571 to 594, 612 to 635). It also named 801 px as the closest focus gap at 10 px, while the 651 px row gives 8 px. Cairo R24 F1 and F2 caught both; the corrections are in evidence-r24.md.
+
+## A cap that is assumed to bind is measured after it is applied
+
+A layout constraint written to hold a box inside its column is read back from the rendered box after it is applied. A relative cap (max-width: 100%) is not assumed to bind a flex item whose column is wider than its text.
+
+Witness (R24, 2026-12-11): a band button was given max-width: 100% to keep it inside its column. The rendered box stayed at 213 px wide at 651 px, and its right edge reached 243 px, into the focused picture at 219 px. The cap that bound was an absolute 182 px from 651 to 800 px (measured right edge 211 px, no overlap at 651, 700, 760, 790, 800, 801, 820, 900 or 1000 px).
