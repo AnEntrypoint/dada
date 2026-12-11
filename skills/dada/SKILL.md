@@ -17,6 +17,8 @@ Loading this skill means performing the workflow below, not borrowing its vocabu
 
 **There is no move quota.** The run ends when the stop conditions in Step 4 hold, however many moves, rounds or revisits that takes. A move count is an outcome, never a target: do not stop because you reached some number, and do not pad to reach one. Lite mode (one move, one panel round) only if the person explicitly asks. A Lite run follows [references/lite-playbook.md](references/lite-playbook.md): cheaper, never looser. If an external limit forces you to stop before the stop conditions hold, write the Open frontier in the log, say the run is incomplete, and give the resume point. If `DESIGN-LOG.md` already exists with an Open frontier, resume from it instead of starting over.
 
+**A finish must be countersigned by the graph.** Before Step 4 closes a run, `python3 skills/dada/scripts/walk_certificate.py --log DESIGN-LOG.md` recomputes the Frontier from the anchor graph and the anchors this log used, and exits non-zero while any candidate is OPEN, any DEFERRED reason is too thin to resume from, any TAKEN candidate lacks its Decision Record, or any anchor one hop from a used anchor was never dispositioned in the log (Frontier row or Anchor Ledger row). A non-zero exit is not a warning: however settled the artifact feels, the run is not complete and Step 2 continues. The full protocol — harness capability probing, parallel spending, wait discipline, resume — is [references/graph-walking.md](references/graph-walking.md).
+
 In your final reply state the mode you ran, the tools you used, the stop conditions as met or not met, and every step you skipped. Never describe the process as followed if it was not.
 
 ## Mode (choose once, state it in the Traversal Plan)
@@ -124,7 +126,7 @@ Agents cost credits. State the **cost setting** in the Traversal Plan next to th
 Rules for every setting:
 - **Measure with a script, not an agent**, for anything checkable: bounding boxes, scroll width, contrast, figure drift, link checks. Spend agents only on judgment.
 - **One agent per file.** No agent reads the whole repository; give each the evidence file and the paths it needs.
-- **Cheap does not mean skipped.** A `lean` run still files every seat's verdict to the panel directory, still resolves each objection (ADAPT, RESIST or DEFER with a reason), and still measures the fixes. It is a Bounded run (see Bounded runs): fixes after the round are logged "applied, not re-judged", S3 is met by a measurement rather than a second round, and the Open frontier names the resume point and the setting that would close it (`full`).
+- **Cheap does not mean skipped.** A `lean` run still files every seat's verdict to the panel directory, still resolves each objection (ADAPT, RESIST or DEFER with a reason), and still measures the fixes. It is a Bounded run (see Bounded runs): fixes after the round are logged "applied, not re-judged", S3's second quiet round is replaced by a measurement, recorded in the log as a bounded substitute for S3, never as S3 itself, and the Open frontier names the resume point and the setting that would close it (`full`).
 - **Log the spend** in the Compliance Check: setting, seats, model per seat, rounds, and every contract item the setting relaxed. Never report a `lean` run as a `full` one.
 - An explicit request from the person for more agents or a thorough panel always overrides the default; a request to save credits never lowers a setting the person raised.
 
@@ -137,8 +139,9 @@ You do not walk a list from top to bottom. You keep a **Frontier**: the set of c
 - **Branch**: when two or more Breaker candidates are plausible, make each a branch. Write a Decision Record per branch, render each as a spike, run the panel on each, compare them in a Pugh-Matrix in the log, and SCRAP the losers (their records stay, marked superseded).
 - **Reopen**: every move records what it depends on. When a move is ADAPTed or SCRAPped, mark every dependent move REOPENED and put it on the Frontier. Settled moves are never final until the stop conditions hold.
 - **Merge**: when two moves interact (type against grid, color against scale), the interaction is itself a candidate; add it to the Frontier.
+- **Pipeline independent candidates.** The priority order above decides what is *judged* next; it does not serialise preparation. Spikes, renders, measurements and evidence files for candidates with no dependency between them may be produced in parallel — parallel calls, sub-agents, background jobs — while the Decision Record, the move and its panel judgement still land one at a time at merge, in priority order. A run that serialises work the harness could run concurrently has not been more rigorous, only slower; a run that lets parallel preparation blur the judgement order has skipped. Panel seats keep their at-most-three-in-flight bound (Step 2c), with the slot refilled as each verdict files: a pipeline, not a barrier, and never one giant batch.
 
-Frontier format, updated after every panel round:
+Frontier format, updated after every move and every panel round. The **last** Frontier table in the log is the live one (the walk certificate reads that one, plus the Anchor Ledger); when a candidate is an anchor, write its node id in backticks in the Candidate cell (e.g. `maya`) so the certificate can match it against the graph without guessing:
 
 ```
 ## Frontier
@@ -151,11 +154,15 @@ Frontier format, updated after every panel round:
 
 Check your tool list, and any tool-search or registry facility you have, for tooling that handles graphs, workflows, diagrams, task orchestration or knowledge graphs (names or descriptions mentioning graph, workflow, diagram, mermaid, DAG, plan, task, orchestrate, knowledge graph). Use what exists before falling back to plain files. For example, depending on your environment:
 
+**Step 0a. Probe the harness, then commit to what it actually has.** Before the Traversal Plan, inventory this session's native primitives — parallel calls, sub-agents, background jobs, todo/task tracking, workflow engines, lifecycle hooks, scheduled wakes, MCP tools and resources, deferred-tool search itself — by searching the tool list/registry, and record in the plan, per job below, the strongest primitive *actually present* (or the empty search that proved it absent). Operate at the highest tier the probe finds; the stop conditions never scale down to match a weak harness, they are only ever declared unmet or bounded honestly. [references/graph-walking.md](references/graph-walking.md) carries the probe protocol, the per-harness primitive names, and the fallback ladder.
+
 | Job | Use, if available | Fallback |
 |---|---|---|
 | Render and navigate the anchor graph | A Mermaid or diagram renderer, visualizer, graph database or knowledge-graph tool; a Mermaid parser to validate | Mermaid text in `DESIGN-LOG.md` |
-| Compute the Frontier | A graph query for unvisited in- and out-neighbours of visited nodes | `scripts/frontier.py --visited <ids>` in this skill (stdlib, parses the graph's mermaid edges); failing that, read the edge lines and list them by hand |
-| Track workflow state | A todo, plan, task-list or workflow-engine tool: one task per Frontier candidate taken and per panel round | A checklist in `DESIGN-LOG.md` |
+| Compute the Frontier | A graph query for unvisited in- and out-neighbours of visited nodes | `scripts/frontier.py --visited <ids>` in this skill (stdlib, parses the graph's mermaid edges; `--check` exits 1 while candidates remain); failing that, read the edge lines and list them by hand and say so — the walk certificate at Step 4 re-derives the frontier from the graph either way |
+| Prove the walk closed | `scripts/walk_certificate.py --log DESIGN-LOG.md`: recomputes the frontier from the graph against the log's last Frontier table and Anchor Ledger; exit 1 while anything is OPEN, undispositioned, DEFERRED without a resumable reason, or TAKEN without its Decision Record (`--resume` prints the next candidates for a successor session) | The manual equivalent in [references/graph-walking.md](references/graph-walking.md), performed step by step and labelled manual in the Compliance Check |
+| Track workflow state | A todo, plan, task-list or workflow-engine tool: one task per Frontier candidate taken and per panel round, status synced with the log's Frontier table whenever it changes | The Frontier table in `DESIGN-LOG.md` alone, updated after every move (Step 2e) |
+| Spend independent candidates in parallel | Parallel tool calls in one block, sub-agents, or background jobs for spikes, renders, measurements and evidence files that no other pending candidate depends on — waited on and collected in the turn that launched them | One candidate per pass, strictly sequential |
 | Run the panel | A sub-agent, task or parallel-agent tool: one agent per literary reference (see Step 2c), **launched at most three at a time, each filing its verdict to a panel directory** | Sequential, written one reference at a time |
 | Collect panel reports | A panel directory on disk plus `scripts/collect_panel.py`, listing which seats reported | List the panel directory by hand |
 | Choose the panel | `scripts/pick_panel.py` (required seats by mode, run type and context; the rest by rating, plus one rotation seat) | The mode's required critics plus seats chosen by hand, each with a written reason |
@@ -237,7 +244,7 @@ Record the resolutions of a round as a table the ledger can read, one row per fi
 
 Then mark every dependent move REOPENED. If 3 or more critics object to the same move or the same anchor region, stop and perform a frame swap: replace that region with a sibling anchor reached by an existing edge (dotted edges allowed) and log it as a frame swap.
 
-**2e. Update the Anchor Ledger, the Frontier and the live graph** after every panel round:
+**2e. Update the Anchor Ledger, the Frontier and the live graph** after every move — mark the spent candidate TAKEN (its Mn) and enter the move's declared Frontier effect when the move *starts*, and add newly reached anchors to the Ledger when they are first used — and again after every panel round:
 
 ```
 | Anchor | Role | Status KEEP / ADAPT / SCRAP | Evidence | Replacement or note |
@@ -258,6 +265,8 @@ Moves that pass alone can fail together. Run a **WHOLE** panel round on the enti
 ### Step 4. Stop test and close
 
 Do not close until all of these hold and Step 2g has been run against the artifact in its final state. If any fails, go back to Step 2.
+
+**First, the walk certificate.** Run `python3 skills/dada/scripts/walk_certificate.py --log DESIGN-LOG.md` and paste its output in the Compliance Check. Exit 0 is required in addition to S1–S5: it is the mechanical form of S1 and S5 (no OPEN candidate, no undispositioned dotted edge, every one-hop neighbour of a used anchor dispositioned in the Frontier or the Anchor Ledger, every DEFERRED reason resumable, every TAKEN candidate backed by its Decision Record). It certifies graph closure only — S2 and S3 still cite `collect_panel.py` over the last WHOLE rounds, and S4 its measured delta, in the log. Where no script can run, perform the certificate's checks by hand from [references/graph-walking.md](references/graph-walking.md), paste the equivalent accounting, and label it manual; an unrun certificate is a stop condition unmet, whatever the panel said.
 
 - **S1.** The Frontier has no OPEN items; each is TAKEN or DEFERRED with a recorded reason.
 - **S2.** A WHOLE panel round returned PASS from every required critic with no Andon.
@@ -283,6 +292,7 @@ Then close:
    - [ ] A Panel Report per round from a panel meeting the mode's composition rule, each critic citing something observable
    - [ ] Every OBJECT resolved as ADAPT, SCRAP or OVERRULE, with dependents reopened
    - [ ] WHOLE rounds run; S1 to S5 each shown as met, with where
+   - [ ] Walk certificate exit 0 against the graph (output pasted here), or the manual equivalent labelled manual with why no script could run; a bounded or interrupted run pastes the certificate's failure output instead and names the resume point from `--resume`
    - [ ] Every figure the artifact displays re-measured at the final state, with the procedure that reproduces it
    - [ ] Anchor Ledger complete and the live graph updated
    - [ ] Double-loop paragraph written
@@ -310,6 +320,10 @@ Then close:
 - Short on effort is not an exemption. If an external limit forces a stop, write the Open frontier and say the run is incomplete; do not claim the stop conditions held.
 - A screenshot you did not open is not evidence, and a probe that has never failed has not been tested.
 - A seat chosen because it is familiar is not a seat chosen from the record: run the picker, or write the reason.
+- Finishing because the panel passed, because the first pass felt complete, because a sub-agent or background job returned, or because the turn felt long is a skip: the walk certificate countersigning the graph is what closes a run, and panel PASS on a frontier with undispositioned neighbours is a PASS on an unfinished walk.
+- A Frontier updated only after panel rounds, or listed by hand and never re-derived from the graph, is not a living frontier: a mid-move cutoff then loses exactly the state the resume point needs.
+- DEFERRED without a resume trigger — what event, whose return, which run type reopens it — is a refusal wearing patience: name the trigger, or decline it in the open with its reason.
+- Serialising preparations the harness could run in parallel, or ending a turn with launched sub-agents/background jobs uncollected and unowned, wastes the walk's capacity: pipeline independent candidates, refill seat slots as verdicts file, and collect or explicitly hand off every running job before any final reply.
 
 ## Reading the graph
 

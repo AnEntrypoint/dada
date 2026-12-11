@@ -58,7 +58,7 @@ edit that could change it. See [references/claims-check.md](references/claims-ch
 ### Close
 Write the five DADA artifacts in `DESIGN-LOG.md`, the facts about the medium in `CARRY-FORWARD.md`, and state what
 the run did **not** cover (no screen reader, no real phone, harnesses not run). A run that ends at the round cap with
-S2 or S3 unmet says so and names the resume point.
+S2 or S3 unmet says so and names the resume point. Closure follows the dada skill: the walk certificate (`walk_certificate.py` in the dada skill) countersigns the graph before any run is called complete; a bounded app run pastes its failure output with the resume point instead.
 
 ## Not covered by this skill
 Backends, data pipelines and performance beyond the first-screen bytes; those are findings to log as DEFERRED (out of

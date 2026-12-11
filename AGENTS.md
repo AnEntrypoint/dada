@@ -84,3 +84,5 @@ From uTCP and 3dada (field-note 61): the eighty-second, **default the validator 
 
 
 **Find gaming theme (30 Nov 2026).** `skills/gdada-find-gaming-theme/` is a gdada derivative: design docs and concept art in, THEME.md and theme.json out. Scripts `theme_from_art.py` and `check_theme.py` stay standard-library only. Lessons live in its `references/lessons.md`; art styles it files go in `skills/gdada/references/art-styles.md`.
+
+**Graph walking (11 Dec 2026).** Held amendment `graph-walking`: a finish is countersigned by the graph. `walk_certificate.py` recomputes the Frontier from the anchor graph against the log's last Frontier table and Anchor Ledger and refuses closure (S1/S5 mechanical) while anything is OPEN, undispositioned, thinly DEFERRED or recordless; `frontier.py --check` exits 1 while candidates remain. Frontier state updates at move start, independent candidates pipeline in parallel, Step 0a probes the harness's native primitives (dada references/graph-walking.md). Re-apply if a gdaw resync drops it.

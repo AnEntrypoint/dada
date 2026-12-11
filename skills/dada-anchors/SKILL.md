@@ -5,6 +5,8 @@ description: "The DADA workflow expressed as a single nonlinear, backreferencing
 
 # DADA Anchors
 
+This file is the graph alone; performing the workflow (seeding, frontier, panel, stop test) is the dada skill's job, and its walk certificate countersigns closure. Use this file to find the anchor a move should cite, then run the dada skill to walk.
+
 ## Anchor graph
 
 ```mermaid

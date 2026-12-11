@@ -59,6 +59,11 @@
    "amendment": "2f",
    "phrase": "residual diff",
    "note": "Step 2f deletion review plus the residual diff"
+  },
+  {
+   "amendment": "graph-walking",
+   "phrase": "countersigned by the graph",
+   "note": "walk certificate gates closure (S1/S5 mechanical); harness probe and pipeline spending in references/graph-walking.md"
   }
  ],
  "note": "Amendments held in this repo pending an upstream (gdaw) resync. scripts/validate_skills.py fails if any marker phrase disappears from skills/dada/SKILL.md, so a resync that drops one fails loudly instead of silently. When upstream carries an amendment, remove its row here."

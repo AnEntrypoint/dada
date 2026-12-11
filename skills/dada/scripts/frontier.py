@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""Compute the DADA Frontier from the anchor graph (no more counting by hand).
-
-Parses skills/dada/references/anchor-graph.md (mermaid flowchart): node labels
-(id["..."]:::class) and edges (a -->|label| b, a -.->|label| b, unlabeled forms).
-Given the visited node ids, prints every unvisited neighbour - outgoing, incoming
-and dotted - with the edge label and direction: the Frontier candidates of
-SKILL.md Step 1/2e.
-
-Usage:
-  python3 skills/dada/scripts/frontier.py --visited kandinsky,maya,arnheim
-  python3 skills/dada/scripts/frontier.py --visited kandinsky --format table
-Exit 1 if a visited id is not in the graph (typos fail loud, not silent-empty).
-"""
 import argparse, re, sys
 
 EDGE = re.compile(r'(\w+)\s*(-->|-\.->)\s*(?:\|([^|]{0,120})\|\s*)?(\w+)')
@@ -32,10 +19,11 @@ def parse(path):
     return nodes, edges
 
 def main():
-    ap = argparse.ArgumentParser(description='Compute the Frontier from the anchor graph.')
+    ap = argparse.ArgumentParser(description='Compute the Frontier from the anchor graph: unvisited neighbours of the visited anchors, both directions, dotted included. Exit 1 on an unknown visited id; with --check also exit 1 while any candidate remains.')
     ap.add_argument('--graph', default='skills/dada/references/anchor-graph.md')
     ap.add_argument('--visited', required=True, help='comma-separated node ids already visited')
     ap.add_argument('--format', choices=['plain', 'table'], default='plain')
+    ap.add_argument('--check', action='store_true', help='exit 1 while the frontier is non-empty')
     a = ap.parse_args()
     nodes, edges = parse(a.graph)
     visited = [v.strip() for v in a.visited.split(',') if v.strip()]
@@ -63,12 +51,12 @@ def main():
         print('| Candidate | Reached via (edge label, direction) | From anchor |')
         print('|---|---|---|')
         for nid, label, cls, n, via in rows:
-            print('| ' + label + ' (`' + nid + '`) | ' + via + ' | seed |')
+            print('| ' + label + ' (`' + nid + '`) | ' + via + ' | ' + via.split(';')[0].rsplit('|', 1)[-1].strip() + ' |')
     else:
         for nid, label, cls, n, via in rows:
             print(nid + chr(9) + label + chr(9) + cls + chr(9) + 'via ' + via + ' (' + str(n) + ' edge(s))')
     print('# ' + str(len(rows)) + ' frontier candidates from ' + str(len(visited)) + ' visited anchors (' + str(len(nodes)) + ' nodes, ' + str(len(edges)) + ' edges in graph)', file=sys.stderr)
-    return 0
+    return 1 if a.check and rows else 0
 
 if __name__ == '__main__':
     sys.exit(main())
