@@ -29,7 +29,7 @@
 <header class="masthead"><a class="wordmark" href="../">DADA<span>*</span></a>
 <p class="masthead-caption">DIRECTED AMBITION<br>DESIGN AGENT
 </p>
-<nav aria-label="Main navigation"><a href="../what/">What you get</a><a href="../range/">Where it applies</a><span class="pill" aria-current="page">Install the skill <span aria-hidden="true">↓</span></span>
+<nav aria-label="Main navigation"><a href="../what/">What<span class="nav-long"> you get</span></a><a href="../range/">Range<span class="nav-long">, where it applies</span></a><span aria-current="page">Install<span class="nav-long"> the skill</span></span>
 </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -40,7 +40,7 @@
 <h1 id="install-title">Bring your<br><em>own ambition.</em>
 </h1>
 <p>Give your agent a point of view.<br>Give the work room to surprise you.
-</p><a class="text-action" href="#install-command">Go to the install command <span aria-hidden="true">↓</span></a>
+</p><p class="install-forwhom">For designers who run agents from a terminal.</p><a class="text-action" href="#install-command">Go to the install command <span aria-hidden="true">↓</span></a>
 </div>
 <div class="install-steps">
 <article>
@@ -48,11 +48,11 @@
 <h2><span>01</span> Add the skill.
 </h2><button type="button" data-copy="install-command" hidden>Copy setup</button>
 </div>
-<p class="install-pre">Before you start: Node.js for <code>npx</code>, a terminal, and an agent the skills CLI supports. Run from your project folder.
+<p class="install-pre">Already run agents from a terminal? This is the one command. Before you start: a terminal (the app where you type commands — Terminal on macOS, PowerShell on Windows), Node.js, free from nodejs.org (it provides <code>npx</code>, the command below), and an AI agent that can load skills, such as Claude Code, Codex or Cursor. Run the command from the folder holding your project.
 </p>
 <pre><code id="install-command">npx skills add AnEntrypoint/dada -s dada</code>
 </pre><noscript><p class="install-small">Without JavaScript: select the command above and copy it with your browser’s copy command.</p></noscript>
-<p class="install-small">Installs DADA into your agent’s skills folder and records it in <code>skills-lock.json</code>. Prefer a manual copy? Copy <code>skills/dada</code> yourself. <a href="https://github.com/AnEntrypoint/dada#install">Read setup instructions ↗</a>
+<p class="install-small">Installs DADA into your agent’s skills folder and records the install in <code>skills-lock.json</code>, a lock file: a plain list of exactly what was installed, so it can be removed cleanly later. No terminal at all? Copy the <code>skills/dada</code> folder into your agent’s skills folder yourself — the linked README spells out each agent’s folder. <a href="https://github.com/AnEntrypoint/dada#install">Read setup instructions ↗</a>
 </p>
 </article>
 <article>
@@ -62,7 +62,7 @@
 </div>
 <p>Start a fresh agent turn and invoke the skill. <code>$dada</code> is the token your agent recognises. Keep it at the front of the prompt, then state your brief.
 </p>
-<p class="install-small">Sample brief: copy it whole.</p><div class="starter-prompt" id="starter-prompt">$dada Create an extraordinary artistic webpage for my project. Follow the anchor graph, render the work, invite independent critics and keep refining until the whole composition converges, or say plainly that it has not. Make every decision earn its place.
+<p class="install-small">Sample brief: copy it whole. Converged means the five stop conditions (five checks before it may finish, linked from the home page) hold, or the agent reports the run incomplete and names its open frontier (the work not yet reached). Ask it which one happened.</p><div class="starter-prompt" id="starter-prompt">$dada Create an extraordinary artistic webpage for my project. Follow the anchor graph, render the work, invite independent critics and keep refining until the whole composition converges, or say plainly that it has not. Make every decision earn its place.
 </div><noscript><p class="install-small">Without JavaScript: select the brief above and copy it with your browser’s copy command.</p></noscript>
 </article>
 <p id="copy-status" role="status" aria-live="polite">

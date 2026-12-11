@@ -1,74 +1,12 @@
 :root{--grain2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");--paper:#f2efe6;--ink:#191915;--muted:#52524a;--red:#e94127;--red-deep:#b83220;--rule:#191915;--band:#081831;--measure:46ch;--step:clamp(47px,6.4vw,84px);--over:8vw;--cross:158px;--fall:.9s;--foot:calc(2.3 * clamp(16px,2.2vw,32px) + 66px);--bleed:calc(var(--over) + var(--cross));--sans:'DM Sans',Arial,sans-serif;--display:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',serif;--mono:ui-monospace,'Courier New',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}a,button{touch-action:manipulation}button{cursor:pointer}[hidden]{display:none!important}a:focus-visible,button:focus-visible{outline:3px solid var(--red-deep);outline-offset:5px}::selection{background:var(--ink);color:var(--paper)}.skip-link{position:absolute;top:-80px;left:20px;background:var(--ink);color:white;padding:12px;z-index:100}.skip-link:focus{top:10px}
-.masthead{position:sticky;top:0;z-index:5;background:#f7f4ee;display:flex;align-items:center;justify-content:space-between;padding:23px 4.5%;border-bottom:1px solid var(--rule);gap:24px}.wordmark{font:600 35px/.9 var(--display);letter-spacing:-2px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}.wordmark span{font:11px var(--sans);vertical-align:top;display:inline-block;padding:3px 0 0 6px;letter-spacing:0}.masthead-caption,.eyebrow,.hero-top,.hero-bottom,figcaption,.build-chip{font:11px/1.6 var(--mono);letter-spacing:.035em}.masthead-caption{margin:0;position:absolute;left:50%;transform:translateX(-50%)}nav{display:flex;gap:30px;align-items:center;font-size:13px}nav>a:first-child{display:inline-flex;align-items:center;min-height:44px}.pill{display:inline-flex;align-items:center;gap:25px;border-radius:50px;padding:14px 22px;min-height:44px;background:var(--ink);color:var(--paper)}.pill:hover{background:var(--red-deep)}.hero{padding:0 4.5%;overflow-x:clip;background:linear-gradient(180deg,#f7f4ee 0%,#eee9dc 100%)}.hero-top{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:20px}.build-chip{border:0;padding:7px 0;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.hero-content{display:grid;grid-template-columns:.68fr 1.32fr;position:relative;padding:44px 0 16px;gap:0}.hero-type,.hero-art{margin:0;align-self:center;position:relative}.eyebrow{margin:0 0 28px}.hero h1{font:400 calc(var(--step)*1.25)/.94 var(--display);letter-spacing:-.065em;margin:0 0 26px -.04em;position:relative;z-index:1}.hero h1 em{font-family:var(--display);font-weight:600;font-style:italic;color:var(--red);font-size:.8em}.hero-description{max-width:var(--measure);font-size:15px;line-height:1.65;margin:24px 0}.text-action{display:inline-flex;align-items:flex-end;justify-content:space-between;gap:25px;border-bottom:1px solid;padding:0 0 8px;min-height:44px;font-size:13px}.text-action:hover{color:var(--red-deep)}.hero-art{margin:0 0 calc(-1 * var(--bleed)) -12%;align-self:end;position:relative}.hero-art picture{display:block;margin-right:-4.5vw}.hero-art img{display:block;width:131%;margin-left:-1%;height:auto}.hero-art figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;margin-top:12px;margin-right:calc(-20px - 6.69%);padding-right:23px;position:relative;z-index:1}
+.masthead{position:sticky;top:0;z-index:5;background:#f7f4ee;display:flex;align-items:center;justify-content:space-between;padding:23px 4.5%;border-bottom:1px solid var(--rule);gap:24px}.wordmark{font:600 35px/.9 var(--display);letter-spacing:-2px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}.wordmark span{font:11px var(--sans);vertical-align:top;display:inline-block;padding:3px 0 0 6px;letter-spacing:0}.masthead-caption,.eyebrow,.hero-top,.hero-bottom,figcaption,.build-chip{font:11px/1.6 var(--mono);letter-spacing:.035em}.masthead-caption{margin:0;position:absolute;left:50%;transform:translateX(-50%)}nav{display:flex;gap:30px;align-items:center;font-size:13px}nav>a:first-child{display:inline-flex;align-items:center;min-height:44px}.pill{display:inline-flex;align-items:center;gap:25px;border-radius:50px;padding:14px 22px;min-height:44px;background:var(--ink);color:var(--paper)}.pill:hover{background:var(--red-deep)}.hero{padding:0 4.5%;overflow-x:clip;background:linear-gradient(180deg,#f7f4ee 0%,#eee9dc 100%)}.hero-top{display:flex;justify-content:space-between;align-items:center;margin-top:0;gap:20px}.build-chip{border:0;padding:7px 0;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.hero-content{display:grid;grid-template-columns:.74fr 1.26fr;position:relative;padding:8px 0 16px;gap:0}.hero-type,.hero-art{margin:0;align-self:center;position:relative}.eyebrow{margin:0 0 28px}.hero h1{font:400 calc(var(--step)*1.2)/.94 var(--display);letter-spacing:-.065em;margin:0 0 2px -.04em;position:relative;z-index:1}.hero h1 em{font-family:var(--display);font-weight:600;font-style:italic;color:var(--red);font-size:.8em}.hero-description{max-width:var(--measure);font-size:15px;line-height:1.65;margin:16px 0}.text-action{display:inline-flex;align-items:flex-end;justify-content:space-between;gap:25px;border-bottom:1px solid;padding:0 0 8px;min-height:44px;font-size:13px}.text-action:hover{color:var(--red-deep)}.hero-art{margin:0 0 calc(-1 * var(--bleed)) -12%;align-self:end;position:relative}.hero-art picture{display:block;margin-right:-4.5vw}.hero-art img{display:block;width:118%;margin-left:-1%;height:auto}.hero-art figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;margin-top:12px;margin-right:calc(-20px - 6.69%);padding-right:23px;position:relative;z-index:1}
 .hero-bottom{grid-column:1;grid-row:2;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;border-top:1px solid var(--rule);padding:12px 0 24px;font:400 clamp(16px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.03em}
-/* One gesture, one cost, and the cost is carried by the movement alone. The
-   object hangs past its figure into the band; at ≤1000 the closing strip stands
-   above it, so for the length of the descent the sculpture rises past those two
-   sentences — measured 0.27% of its ink at 1000 rising to 4.07% at 320 at the
-   top of the descent, against 0.00% at rest at every width. Above 1000px the
-   record once printed the same 0.00% in motion, and that was false: the object
-   crosses the description there (2,305-4,451 px of its ink at 1001-1699,
-   1.00-1.45:1), the edition chip at every width above 1000 (2,525-5,384 px,
-   1.00-1.05:1) and the strip's second sentence on the way down (59-295 px,
-   1.41-1.61:1) — three crossings, none of them ever plated, and 0.00% at rest
-   at all of them.
-   A veil of paper at 54% stood there once for the whole life of the page, and it
-   is gone. What it cost is stated in the space this page states contrast in,
-   because the two spaces disagree: on the artwork's own row 500 the plates kept
-   0.795 of its p1-p99 spread in WCAG relative luminance and 0.460 of it in
-   gamma-encoded luma, and a ratio of spreads hides a floor — every pixel darker
-   than L 0.048 was lifted to L ≥ 0.2198, and 352 of that row's 1,062 opaque
-   pixels — 33.1% — sat beneath that floor unveiled, so a third of those shadows
-   were gone while the mean reported a retention. The artwork those words cross
-   spans L 0.000000 to 0.8446 in the file's own row 500 — 17.89:1 — so no ink
-   reads unveiled at both ends. What it bought was smaller than what it cost:
-   the veil was needed for the 45-75ms of a 500-600ms fall in which the object's
-   ink is actually under the sentences — 50-62ms at 320, 62-75ms at 390, 45-60ms
-   at 650 — and for 0ms at 768, 900 and 1000, where the object's own transparent
-   head is what crosses and the worst pixel those sentences ever read is already
-   ≥ 4.5:1. What takes its place costs the sculpture nothing: the word takes the
-   later beat (below), so 0 of the artwork's pixels is lightened at any width,
-   and the sentence is read on paper instead of on the object at 1.03-3.66:1.
-   The caption needs no plate and never did: it hangs off the object's painted
-   bottom edge, inside the band, and is set in paper there — 15.41:1 for
-   #f2efe6 on #081831 against the 5.20:1 a plate gave it over the same ground. A
-   veil on a word that stands on no ink is not a cost paid, it is a decoration.
-   The right-hand caption is pushed to the clip, so the edge that arrests the
-   image arrests the box that names it while the words stay whole: a figure the
-   reader cannot finish is not a figure. The cut stays where it can be measured
-   — on the image, 23% of whose width lies outside the viewport. */
-/* The one gesture the page cannot state, only perform: the sculpture descending
-   into the band that follows it. It is the same --bleed the layout uses, played
-   as a movement once, from the height where the art stops at the band to the
-   depth where it settles — so the reader sees the overrun before the caption
-   counts it. A transform, so nothing reflows. Of the words it passes, two are
-   painted above it — the headline, which reads 15.08:1 against whatever the
-   object puts behind it at every fortieth of the fall, and the closing strip,
-   which read 1.03-3.66:1 — and two are painted below it and were simply covered:
-   the description, worst 1.12:1 at 1280, and the edition chip, worst 1.01:1 at
-   1440. All four keep their place; none is carried over the object any more, and
-   the three that cannot be read while it passes now wait for it instead. */
+
+
 @keyframes sink{from{transform:translateY(calc(var(--bleed) * -1))}to{transform:none}}
 .hero-art img{animation:sink var(--fall) cubic-bezier(.22,.7,.24,1) both}
-/* What the object passes, it passes: nothing is painted over it. Where a word
-   and the sculpture want the same place, the word takes the later beat — held
-   at opacity 0 for a fraction of the fall, then stepped in. Every fraction is
-   measured, per word, from the artwork's own composited pixels under it at every
-   fortieth of the descent, and the crossings are not one crossing: the strip's
-   first sentence is crossed for the first 7.5-12.5% of the fall at ≤650 and its
-   second for the first 12.5-20% — 1.00-3.57:1, 186-1,432 px of it — and only
-   its second line at 768 and 1000, at 3.17-3.21:1; the CTA for one frame at 390,
-   at 3.29:1 and 59 px. Above 1000 the order turns over: the object reaches the
-   strip from below, so that second line is crossed at the END of the fall —
-   20-35% at 1.41-1.61:1 — while the description (1.00-1.45:1, 2,305-4,451 px)
-   and the edition chip (1.00-1.05:1, 2,525-5,384 px at every width above 1000)
-   are crossed at the start. So five beats: 5% for the CTA, 17.5% for the
-   description at 1001-1699 and the chip at 1001-1150, 22.5% for the strip below
-   1001, 30% for the chip above it, and 40% for the strip at 1001-1699, where the
-   sculpture arrives last. A reader who has asked for less motion gets neither
-   the descent nor any beat: all of it is animation, and with it off the object
-   stands where it settles and nothing crosses anything. */
+
 @keyframes beat{from{opacity:0}17.5%{opacity:1}to{opacity:1}}
 @keyframes beat-mid{from{opacity:0}22.5%{opacity:1}to{opacity:1}}
 @keyframes beat-long{from{opacity:0}30%{opacity:1}to{opacity:1}}
@@ -79,103 +17,28 @@
 @media(min-width:1001px) and (max-width:1699px){.hero-bottom span:nth-child(2){animation:beat-late var(--fall) step-end both}.hero-description{animation:beat var(--fall) step-end both}}
 @media(min-width:1001px) and (max-width:1150px){.build-chip{animation:beat var(--fall) step-end both}}
 @media(min-width:1151px){.build-chip{animation:beat-long var(--fall) step-end both}}
-/* A movement is measured in the body it moves, not in the clock: at one duration
-   the object fell 287px/s at 1700 and 144px/s at 320 — twice as fast on the
-   widest screen, half as fast on the smallest, so the same gesture arrived as
-   two gestures. --bleed is a length and CSS will not divide a length by a time,
-   so the speed is held per band instead: measured 259-350px/s at the eight bands
-   against 144-287 before. */
+
 @media(max-width:1499px){:root{--fall:.78s}}
 @media(min-width:651px) and (max-width:1000px){:root{--fall:.68s}}
 @media(max-width:650px){:root{--fall:.6s}}
 @media(max-width:420px){:root{--fall:.5s}}
-/* Asked for, and owed: smooth scrolling, the panel entrance and the descent are
-   all motion the reader did not ask for, so a reader who has said they want less
-   of it gets none of it. Measured with --force-prefers-reduced-motion: the
-   panel computes animation-name "none" and html computes scroll-behavior "auto". */
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .hero-bottom span,.hero-art figcaption span{box-decoration-break:clone;padding:.06em .24em;margin:0 -.24em}.hero-art figcaption span{color:var(--paper);background:var(--band)}
-.section-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:9%;align-items:end;margin-bottom:55px}.section-heading h2{font:400 calc(var(--step)*.9)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}.deliverable-section h2{font:400 calc(var(--step)*.8)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}.section-heading em,.deliverable-section em{font-family:var(--display);font-weight:600}.section-heading>p{font-size:15px;line-height:1.65;margin:0;max-width:var(--measure)}.deliverable-section{padding:100px 4.5%;display:grid;grid-template-columns:1.4fr 1fr;gap:20px 10%;border-top:1px solid var(--rule);background:linear-gradient(180deg,#eee9dc 0%,#e9e3d4 100%)}.deliverable-section>.eyebrow{grid-column:1/-1}.deliverable-copy{min-width:0}.deliverable-copy p{line-height:1.65;margin:0 0 20px;max-width:var(--measure)}.deliverable-copy p:nth-child(2){font-size:13px;color:var(--muted)}.deliverable-copy .text-action{margin-top:5px}footer{padding:38px 4.5%;border-top:1px solid var(--rule);background:linear-gradient(180deg,#e9e3d4 0%,#e7e1d1 100%);display:flex;justify-content:space-between;align-items:center;gap:25px}footer p{font:11px/1.6 var(--mono);margin:0}footer>a:last-child{font-size:13px;padding:12px 0;display:inline-flex;align-items:center;min-height:44px}
+.section-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:9%;align-items:end;margin-bottom:55px}.section-heading h2{font:400 calc(var(--step)*.9)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}.deliverable-section h2{font:400 calc(var(--step)*.8)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}.section-heading em,.deliverable-section em{font-family:var(--display);font-weight:600}.section-heading>p{font-size:15px;line-height:1.65;margin:0;max-width:var(--measure)}.deliverable-section{padding:20px 4.5%;display:grid;grid-template-columns:1.4fr 1fr;gap:20px 10%;border-top:1px solid var(--rule);background:linear-gradient(180deg,#eee9dc 0%,#e9e3d4 100%)}.deliverable-section>.eyebrow{grid-column:1/-1}.deliverable-copy{min-width:0}.deliverable-copy p{line-height:1.65;margin:0 0 20px;max-width:var(--measure)}.deliverable-copy p:nth-child(2){font-size:13px;color:var(--muted)}.deliverable-copy .text-action{margin-top:5px}footer{padding:38px 4.5%;border-top:1px solid var(--rule);background:linear-gradient(180deg,#e9e3d4 0%,#e7e1d1 100%);display:flex;justify-content:space-between;align-items:center;gap:25px}footer p{font:11px/1.6 var(--mono);margin:0}footer>a:last-child{font-size:13px;padding:12px 0;display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:1700px){.hero,.masthead,footer{padding-left:max(4.5%,calc((100vw - 1600px)/2));padding-right:max(4.5%,calc((100vw - 1600px)/2))}}
 @media(max-width:900px){.masthead-caption{display:none}.section-heading{gap:5%}.deliverable-section{gap:25px 5%}}
 @media(min-width:1001px) and (max-width:1339px){.hero-art figcaption{margin-right:calc(-20px - 6.7%)}}
-/* Above 1000px the whole sculpture closes inside the frame. At 90% of the figure,
-   set 8% in from its left edge, MAKE / BREAK / REMAKE reads complete at 1001,
-   1200, 1440 and 1920 with 0% of the image past the viewport, and its left edge
-   clears the headline's box at 1200, 1440 and 1920 (the motion preset finds no
-   word crossed at 1001, 1200 or 1440). At 98% and no margin the sculpture rose
-   under "Go further." at the start of the fall: 1,484 px and 1.39:1, so the
-   margin is part of the fix. The 23% bleed stays printed at 390-1000. */
-@media(min-width:1001px){.hero-art img{width:90%;margin-left:8%}}
-/* One relation at every width, and it is the one M25 found at the bottom of the
-   page: the object arrives unveiled. Above 1000px the grid is two columns — type,
-   then the object — and the closing strip is two stacked lines under the type;
-   below it the grid is one column and the strip stands above the object. In both,
-   the caption hangs off the object's painted bottom edge, so it stands inside the
-   dark band and is set in paper there: measured 15.41:1 for #f2efe6 on #081831
-   against the 5.20:1 the plate gave it over the same ground. The object passes
-   words in both arrangements on its way down — the strip's two sentences at
-   ≤650, the description and the edition chip above 1000 — and not one of them
-   is carried over it now: each is held until the object has gone past and then
-   stepped in, at a fraction of the fall measured from the artwork's own pixels
-   under it. No plated word is left on the page. */
-@media(max-width:1000px){:root{--over:max(9.3vw,42px);--cross:122px}.hero-content{grid-template-columns:1fr;padding-top:36px;gap:24px}.hero-art{width:100%;max-width:100%;margin-left:0}.hero-art picture{margin:0 -4.945%}.hero-art img{margin-left:0;width:129.7%}.hero-art figcaption{padding:0 23px 0 0;margin-right:calc(-20px - 4.945%)}}
-/* One cut, one numeral. The pull that sets the figure flush with the viewport's
-   edge was in vw while the hero's padding beside it is in %: at 320, 6vw is
-   19.2px and 6% is 18.3px, and the 0.9px that survived, with the image's own
-   -1%, opened a second cut on the left — 4.0px at 320, 7.3px at 650 — while the
-   caption below declares one edge. The fraction outside then measured
-   23.88-24.11% at those widths against 22.90-23.05% in the two-column layout,
-   so the numeral this page prints was false at the four widths it is most read
-   at. Both are now in the figure's own percentages — 6% of the hero's content
-   box is 6.818% of the figure's own width, whatever the scrollbar is doing —
-   and 129.7% puts the cut at 22.89-22.90% at 320/390/500/650 with the image
-   flush: measured with a scrollbar's 15px and without it, 22.90% either way.
-   The same figure now holds above 650px, where the hero's padding is 4.5% and
-   the figure is the whole content box: 4.5% of the hero is 4.945% of the figure,
-   so the margin and the caption's pull change with the padding they answer to —
-   measured 22.90% and a right edge 20.00px past the clip at 651-1000 too. */
-@media(max-width:650px){.masthead{padding:23px 6%;gap:12px}.masthead nav{gap:14px}.wordmark{font-size:29px}.pill{padding:12px 16px;gap:18px}.hero{padding:0 6%}.hero-top{font-size:11px;align-items:flex-start}.hero-top>span{max-width:155px}.hero-art picture{margin:0 -6.818%}.hero-art figcaption{margin-right:calc(-20px - 6.818%)}.hero-bottom{gap:5px}.section-heading{grid-template-columns:1fr;gap:24px;margin-bottom:35px}.section-heading>p{font-size:14px}.deliverable-section{padding:70px 6%;grid-template-columns:1fr;gap:28px}.deliverable-copy p{font-size:15px}footer{padding:30px 6%;display:grid;grid-template-columns:1fr auto;row-gap:20px}footer p{grid-column:1/-1;grid-row:2}footer>a:last-child{grid-column:2;grid-row:1}}
-/* The artwork's own file fades out: rows 950–1023 of 1024 carry no ink at
-   alpha ≥ 128. So the overhang that crosses the band and the overhang made of
-   sculpture differ by that tail — 64.6px of the 113.1px the box overhangs at
-   1440 is the artwork's own fade. The ink that actually crosses is the number
-   that matters, and it is positive at every width: over − 0.0723 × artH,
-   measured 37.6px at 1440 — the least of the twenty-one — and 98.5px at 768.
-   The clearance left above the band's eyebrow is *not* driven by --over at all:
-   padding-top is --bleed − --foot + 32 and the overhang is --bleed − --foot, so
-   --bleed cancels and the clearance is 32px however large the bleed grows —
-   measured 30.2–32.6px at 320→1700, the 2px being the error in --foot, which is
-   written from the strip's own two lines rather than measured. --over therefore
-   buys overrun only, never room. --foot is the block the band has to clear: at
-   ≤1000 the object is the last thing in its column, so the block is the hero's
-   own 16px and nothing else; above 1000 the strip stands under the type, so the
-   block is the strip — two lines, the gap, the padding, and the hero's 16px,
-   written as 2.3 × clamp(16px,2.2vw,32px) + 66px and measured 114.9–140.2px. */
-/* The bleed has to scale with the art, not stand still while the art shrinks:
-   at 164px it is 62.2% of the artwork's height at 320, past the 50% this
-   composition is held to, and no fixed value clears both that ceiling and the
-   8% floor on the other side — the floor needs 127.5px of bleed at 320 against
-   a 138.3px ceiling, a 40.3px window, and it closes if the caption and the strip
-   keep their 113.4px. --cross takes what is left of 40.5vw after --over, so
-   --bleed is still --over + --cross: measured 46.84% of the height and
-   20.9-27.1% of it hanging past the hero at 320/360/375/390/420, with the
-   scrollbar either way. And 46.84% is now the largest share the bleed takes of
-   the artwork's height at any of the twenty-one widths, so the 50% holds
-   everywhere: it did not while 131px of strip and padding stood between the
-   object and the band at 651-1000, where the object was 292px tall and the bleed
-   took 80.7% of it. */
+
+@media(min-width:1001px){.hero-art img{width:63%;margin-left:2%}}
+
+@media(max-width:1000px){:root{--over:max(9.3vw,42px);--cross:122px}.hero-content{grid-template-columns:1fr;padding-top:36px;gap:24px}.hero-art{width:100%;max-width:100%;margin-left:0}.hero-art picture{margin:0 -4.945%}.hero-art img{margin-left:0;width:88%}.hero-art figcaption{padding:0 23px 0 0;margin-right:calc(-20px - 4.945%)}}
+
+@media(max-width:650px){.masthead{padding:14px 6%;gap:12px}.masthead nav a:not(.pill){font-size:13px;color:var(--muted)}.masthead nav{gap:14px}.wordmark{font-size:29px}.pill{padding:12px 16px;gap:18px}.hero{padding:0 6%}.hero-top{font-size:11px;align-items:flex-start}.hero-top>span{max-width:155px}.hero-art picture{margin:0 -6.818%}.hero-art figcaption{margin-right:calc(-20px - 6.818%)}.hero-bottom{gap:5px}.section-heading{grid-template-columns:1fr;gap:24px;margin-bottom:35px}.section-heading>p{font-size:14px}.deliverable-section{padding:70px 6%;grid-template-columns:1fr;gap:28px}.deliverable-copy p{font-size:15px}footer{padding:30px 6%;display:grid;grid-template-columns:1fr auto;row-gap:20px}footer p{grid-column:1/-1;grid-row:2}footer>a:last-child{grid-column:2;grid-row:1}}
+
+
 @media(max-width:420px){:root{--cross:calc(40.5vw - var(--over))}.hero-bottom{font-size:18px;gap:3px;padding-bottom:6px}.hero-art figcaption{gap:10px;margin-top:8px;margin-bottom:0;flex-direction:column;align-items:flex-end}}
-/* M24 stood the caption above the object below 1500px; M25 measured that in
-   motion and failed it, because the sink lifts the object by --bleed through
-   whatever stands above it — at the top of the descent the plates held 8.36% of
-   the object's ink at 950, 9.99% at 850, 21.22% at 768, 21.8% at 700, 20.18% at
-   651, 12.03% at 320, against 0.00% at rest. The caption therefore hangs under the
-   object's painted bottom edge at every width, not only below 1001px: the
-   negative margin is on the figure, the caption hangs with it, and the object
-   rises away from its own caption rather than through it. The two arrangements
-   this page once ran side by side — the wide one with its words on the art and
-   the narrow one without — are now one. */
+
 .mark-gloss{display:block;color:var(--muted)}
 .deliverable-copy,.section-heading>p,footer p,.pill{overflow-wrap:anywhere}
 .hero .text-action{gap:12px;padding-bottom:6px}
@@ -196,17 +59,10 @@
 .graph-legend{font:11px/1.6 var(--mono);color:#d5ccbb;margin:35px 0 0}
 .showcase-link{font-size:13px;display:inline-block;border-bottom:1px solid;padding-bottom:8px;margin-top:18px;color:#d4c69f}
 .graph-row>div i.native{font-style:normal;display:block;font:11px/1.5 var(--mono);color:#d8dfed;margin-top:7px}
-/* The four seats printed below are opposed in pairs, and the stand-off is not
-   paid out of the type: the mark stands outside the row's module, so the two
-   authority boxes in a pair measure equal at every width. */
+
 .graph-row.counterpoint{position:relative}
 .graph-row.counterpoint::before{content:"";position:absolute;top:0;bottom:0;left:-16px;border-left:2px solid #ff997e}
-/* Five artifacts. Five does not divide by two or by three, so the set is not
-   a grid of cards: it is a ledger — a rule above, a rule between, and one row
-   per artifact, with the numeral in its own column so the five read as a count
-   and not as tiles. Measured: 1 orphan cell at 650 and 1000 under a 3- and
-   2-column card grid, and 197px cards at 1151 where five go in a row; the
-   ledger has neither, at any width. */
+
 .artifact-set{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid #546883}
 .artifact-set li{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;border-bottom:1px solid #546883;padding:16px 0}
 .artifact-set li>b{grid-column:1;font:11px/1.6 var(--mono);letter-spacing:.04em;color:#ff997e;padding-top:5px}
@@ -231,15 +87,13 @@
 @media(max-width:720px){.showcase-section{padding-bottom:75px}.graph-art{padding:24px 18px}.graph-row{grid-template-columns:1fr;gap:12px;margin:24px 0}.graph-row>div b{font-size:13px;overflow-wrap:anywhere}.graph-row>div small{font-size:11px;overflow-wrap:anywhere}}
 @media(max-width:650px){.showcase-section{padding-left:6%;padding-right:6%}}
 @media(max-width:420px){.graph-row{grid-template-columns:1fr;gap:14px}.graph-row>div{padding:16px;min-height:85px}.graph-row>span i{transform:rotate(90deg);margin-left:8px}}
-/* The ledger cards are a grid whose column must be allowed to shrink on a phone:
-   the spec labels wrap, and the card takes the width the screen has. Placed last
-   so it overrides the card rules above it at the same specificity. */
+
 @media(max-width:420px){.spec span:nth-child(odd){white-space:normal}.artifact-set li{grid-template-columns:40px minmax(0,1fr)}.spec{grid-template-columns:minmax(0,1fr);gap:0 0}.spec span{margin-bottom:0}}
 .wordmark span,.masthead-caption,.eyebrow,.hero-top,.hero-top>span,figcaption,.build-chip,footer p,.artifact-note,.artifact-note a,.art-label,.graph-legend,.graph-row small,.graph-row span,.graph-row b,.graph-row i,.dotted-edge,.native,.node-id,.install-small,.install-small a,.install-step-heading button,.install-step-heading span,.artifact-set b,.mark-gloss,small{font-size:13px!important}
 .section-heading>p,.deliverable-copy p,.artifact-set p,.install-pre,.install-steps p,.install-steps article p,footer p{font-size:15px!important}
 footer p{font-size:15px!important}
 .artifact-note,.graph-legend,.art-label,p.artifact-note{font-size:15px!important}
-.hero-summary{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:16px;border-top:1px solid var(--rule);padding-top:8px;font:13px/1.5 var(--mono)}.hero-summary a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}.mark-link{text-decoration:underline;text-underline-offset:3px}.mark-link:hover{color:var(--red-deep)}.showcase-section{padding-top:64px}@media(min-width:1001px){.hero-art{margin-bottom:0}.hero-art img{width:66%;margin-left:24%}.hero-art figcaption{margin-right:0}.hero h1{font-size:calc(var(--step)*1.02)}.hero-description{margin-top:16px;margin-bottom:16px}}@media(max-width:1000px){.hero-art{margin-bottom:0}.hero-art picture{margin:0}.hero-art img{width:100%;margin-left:0}.hero-art figcaption{margin-right:0;padding-right:0}}@media(max-width:650px){.masthead{padding-top:14px;padding-bottom:14px}.hero-top{margin-top:12px}.hero-content{padding-top:20px;gap:16px}.eyebrow{margin-bottom:16px}.hero h1{font-size:calc(var(--step)*.95)}.hero-description{margin-top:14px;margin-bottom:14px}}
+.hero-summary{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;border-top:1px solid var(--rule);padding-top:8px;font:13px/1.5 var(--mono)}.hero-summary a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}.mark-link{text-decoration:underline;text-underline-offset:3px}.mark-link:hover{color:var(--red-deep)}.showcase-section{padding-top:64px}@media(min-width:1001px){.hero-art{margin-bottom:0}.hero-art img{width:66%;margin-left:24%}.hero-art figcaption{margin-right:0}.hero h1{font-size:calc(var(--step)*1.02)}.hero-description{margin-top:16px;margin-bottom:16px}}@media(max-width:1000px){.hero-art{margin-bottom:0}.hero-art picture{margin:0}.hero-art img{width:100%;margin-left:0}.hero-art figcaption{margin-right:0;padding-right:0}}@media(max-width:650px){.masthead{padding-top:14px;padding-bottom:14px}.hero-top{margin-top:12px}.hero-content{padding-top:20px;gap:16px}.eyebrow{margin-bottom:16px}.hero h1{font-size:calc(var(--step)*.95)}.hero-description{margin-top:14px;margin-bottom:14px}}
 @media(max-width:650px){.hero h1{font-size:calc(var(--step)*.8)}.hero-top{margin-top:8px}.hero-content{padding-top:12px;gap:12px}.eyebrow{margin-bottom:10px}.hero-description{margin-top:10px;margin-bottom:10px}.hero-summary{margin-top:10px}.hero-art picture{width:78%;margin:0 auto}.hero-art figcaption{flex-direction:row;align-items:flex-start;gap:6px 14px}}
 @media(max-width:650px){.hero-art picture{width:72%}}
 @media(min-width:1001px){.hero-content{padding-bottom:8px}}
@@ -293,14 +147,12 @@ footer p{font-size:15px!important}
 @media(max-width:650px){.hero{padding-bottom:59px}}
 .cap-desktop a{text-decoration:underline;text-underline-offset:3px}.hero .text-action{text-decoration:underline;text-underline-offset:3px}@media(min-width:1001px){.hero-art img{width:74%;margin-left:24%}}@media(max-width:650px){}
 @media(min-width:1001px){.hero{padding-bottom:120px}}
-/* Follow-up maximisation run (max-R12 gates): one filled hero action, masthead pill demoted,
-   detail sentence under the CTA held to the same motion beats as the lede it left,
-   node-id underlined at rest (Cairo/Krug max-R12), graph-art cluster programme (M20). */
+
 .pill{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .pill:hover{background:var(--ink);color:var(--paper)}
 .hero .hero-cta{background:var(--red-deep);color:var(--paper);border-radius:999px;padding:14px 26px;font-size:15px;font-weight:600;min-height:48px}
 .hero .hero-cta:hover{background:var(--ink);color:var(--paper)}
-.hero-detail{font-size:15px;line-height:1.65;margin:18px 0 0;max-width:var(--measure);color:var(--ink)}
+.hero-detail{font-size:15px;line-height:1.65;margin:4px 0 0;max-width:var(--measure);color:var(--ink)}
 .hero-detail a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1000px){.hero-detail{animation:beat40 var(--fall) step-end both}}
 @media(min-width:1001px) and (max-width:1699px){.hero-detail{animation:beat var(--fall) step-end both}}
@@ -311,20 +163,16 @@ footer p{font-size:15px!important}
 .graph-art .cl-break{border-left-color:#f08fc0;background:rgba(252,231,243,.10)}
 .graph-art .cl-welcome{border-left-color:#f0a05a;background:rgba(255,237,213,.10)}
 .graph-art .cl-lens{border-left-color:#e879f9;background:rgba(250,232,255,.10)}
-/* Phone fold budget after M18 (measured: caption 803, 9px above the 812 fold):
-   tighten the new hero stack and seat the picture one step smaller on phones only. */
+
 @media(max-width:650px){.hero-detail{margin-top:10px;line-height:1.55}.hero-description{line-height:1.55}.hero .hero-cta{padding-top:10px;padding-bottom:10px;min-height:44px}.hero-art picture{width:56%}}
 @media(max-width:650px){.hero-art picture{width:60%}}
 @media(max-width:650px){.hero-art picture{width:76%}}
-/* M21 S4 push trial: desktop headline one step larger (was step*.82). */
+
 @media(min-width:1001px){.hero h1{font-size:calc(var(--step)*.9)}}
-/* max-R13 Krug F1: the last two colour-only links underlined at rest. */
+
 .artifact-note a{text-decoration:underline;text-underline-offset:3px}
 footer>a:last-child{text-decoration:underline;text-underline-offset:3px}
-/* Dark scheme (prefers-color-scheme): the navy band's ground becomes the page ground;
-   tokens invert (--ink<->--paper), red brightens for the dark ground. Every pair
-   recomputed: paper/ground 15.73, muted/ground 8.72, red/ground 6.39 (large),
-   paper on red-deep CTA 5.20, gold/peach/small unchanged on band/panel (>=6.47). */
+
 body{background-image:var(--grain);background-size:160px 160px}.hero{background-image:radial-gradient(120% 95% at 50% 38%,transparent 58%,rgba(25,25,21,.08) 100%),var(--grain2),linear-gradient(180deg,#f7f4ee 0%,#eee9dc 100%);background-size:auto,160px 160px,auto}.deliverable-section{background-image:radial-gradient(120% 90% at 50% 30%,transparent 62%,rgba(25,25,21,.06) 100%),var(--grain),linear-gradient(180deg,#eee9dc 0%,#e9e3d4 100%);background-size:auto,160px 160px,auto}footer{background-image:var(--grain),linear-gradient(180deg,#e9e3d4 0%,#e7e1d1 100%);background-size:160px 160px,auto}
 @media (prefers-color-scheme: dark){
 :root{--paper:#101623;--ink:#f2efe6;--muted:#b9b4a4;--red:#ff6a4d;--rule:#f2efe6}
@@ -348,15 +196,14 @@ main .install-steps pre{color:#f2efe6}
 main .install-step-heading button{color:#f2efe6}
 main .install-step-heading button:hover{border-color:#f2efe6}
 }
-/* Multi-page split: subpage titles are h1 (floor M9 names the page); rules mirror the
-   h2/h3 rules they replace, declarations verbatim, so rendering is unchanged. */
+
 .section-heading h1{font:400 calc(var(--step)*.9)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}
 .deliverable-section h1{font:400 calc(var(--step)*.8)/1 var(--display);letter-spacing:-.055em;margin:0 0 0 -.04em}
 .artifact-set h2{grid-column:2;font:500 18px/1.3 var(--sans);letter-spacing:-.015em;margin:0}
 .install-invitation h1{font:400 var(--step)/.97 var(--display);letter-spacing:-.055em;margin:50px 0 35px -.04em}
 .install-invitation h1 em{font-family:var(--display);font-weight:600;color:#ff997e}
 .install-step-heading h2{font-size:16px;font-weight:500;margin:0}
-/* split-R1 fixes (M25). */
+
 .masthead nav a:not(.pill),.masthead nav>span{display:inline-flex;align-items:center;min-height:44px}
 .masthead nav a:not(.pill){text-decoration:underline;text-underline-offset:3px}
 .masthead nav [aria-current="page"]{font-weight:600}
@@ -365,7 +212,7 @@ main .install-step-heading button:hover{border-color:#f2efe6}
 .graph-art .graph-row>div.cl-welcome{border-left-color:#f0a05a}
 .graph-art .graph-row>div.cl-lens{border-left-color:#e879f9}
 @media(min-width:1001px){.hero-art figcaption{margin-top:-4px}.cap-desktop a{display:inline-flex;align-items:center;min-height:24px}}
-/* install order swap reverted: floor M9 (h1 in fold) outranks it; command measured in-fold invitation-first (Krug split-R1 F2 y745 < 844 fold) */
+
 .run-excerpt{font-family:var(--sans);font-size:15px;line-height:1.65;max-width:55ch}
 .section-heading h1 em,.deliverable-section h1 em{display:block;margin-left:.35em}
 @media(min-width:1151px){.graph-art .graph-row:nth-of-type(2)>div:first-child{transform:translateX(14px)}.graph-art .graph-row:nth-of-type(2)>div:last-child{transform:translateX(-14px)}}
@@ -380,9 +227,9 @@ main .install-step-heading button:hover{border-color:#f2efe6}
 .install-invitation h1 em{font-family:var(--display)}
 .hero h1 em{font-family:var(--display);font-size:.8em}
 @media(max-width:650px){.hero h1{letter-spacing:-.03em;line-height:1.04}.section-heading h1,.section-heading h2,.deliverable-section h1,.deliverable-section h2{letter-spacing:-.021em}}
-/* Phone masthead fit with three nav items (split-R1): at 360px the middle link squeezed to 39px. */
+
 @media(max-width:650px){.masthead{padding-left:4%;padding-right:4%}.masthead nav{gap:8px}.masthead .wordmark{font-size:24px}.masthead .pill{padding-left:10px;padding-right:10px}}
-/* split-R2 fixes (M26). */
+
 span.node-id{text-decoration:none}
 @media(max-width:650px){.section-heading h1,.deliverable-section h1{line-height:1.04}.install-invitation h1{letter-spacing:-.03em;line-height:1.04}}
 .section-heading h1 em,.deliverable-section h1 em,.install-invitation h1 em{transform:rotate(-1.2deg);margin-top:-.06em}
@@ -395,7 +242,7 @@ span.node-id{text-decoration:none}
 
 .pair-note{font:15px/1.6 var(--mono);color:#d5ccbb;margin:-12px 0 24px;max-width:55ch}
 
-/* max2 M29-M33. */
+
 .hero .hero-cta{background:var(--ink);color:var(--paper);border-bottom:0;border-radius:50px;padding:14px 22px;align-items:center}
 .hero .hero-cta:hover{background:var(--red-deep)}
 @media (prefers-color-scheme: dark){.hero .hero-cta:hover{background:#ff6a4d;color:#101623}}
@@ -404,7 +251,7 @@ span.node-id{text-decoration:none}
 .jump-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 #outputs,#graph,#seats{scroll-margin-top:112px}
 .graph-row a,.auth a{display:inline-block;padding:3px 0;min-width:44px;text-align:center}
-.range-specimens{margin-top:44px;border-top:1px solid var(--rule)}
+.range-specimens{margin-top:6px;border-top:1px solid var(--rule)}
 .specimen{margin:0;padding:20px 0 16px;border-bottom:1px solid var(--rule)}
 .specimen figcaption{font:13px/1.6 var(--mono);letter-spacing:.035em;color:var(--muted);margin-top:12px;max-width:52ch}
 .specimen figcaption b{color:var(--ink);font-weight:600}
@@ -430,17 +277,17 @@ span.node-id{text-decoration:none}
 @media (prefers-reduced-motion: reduce){}
 @media(min-width:1001px){.specimen:nth-child(2){margin-left:5%}.specimen:nth-child(3){margin-left:10%}.specimen:nth-child(4){margin-left:15%}.specimen:nth-child(5){margin-left:20%}}
 
-/* max2 fix: specimens full-width row; phone first-screen reclaim. */
+
 .range-specimens{grid-column:1/-1}
 .specimen--poster img{aspect-ratio:16/10;object-fit:cover;object-position:center 12%;max-height:440px}
 @media(max-width:650px){.build-chip{min-height:0;padding-top:0;padding-bottom:0}.hero h1{margin-bottom:14px}.hero-bottom{padding-bottom:12px}.hero .hero-cta{padding:11px 20px}}
 @media(max-width:650px){.hero-detail{margin-top:4px}.eyebrow{margin-bottom:4px}.hero-summary{row-gap:0}.build-chip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hero-top>span{flex:1;max-width:none}}
 
-/* max2 M34. */
-.specimens-label{grid-column:1/-1;font:15px/1.6 var(--mono);letter-spacing:.035em;color:var(--muted);margin:36px 0 0}
-.motion-field{position:relative;height:180px;border:1px solid var(--rule);margin:0;overflow:hidden}
+
+.specimens-label{grid-column:1/-1;font:15px/1.6 var(--mono);letter-spacing:.035em;color:var(--muted);margin:12px 0 0}
+.motion-field{position:relative;height:150px;border:1px solid var(--rule);margin:0;overflow:hidden}
 .motion-plane{position:absolute;left:12%;top:12px;width:120px;height:14px;background:var(--red);animation:planeFall 2.8s ease-in-out infinite alternate}
-@keyframes planeFall{from{transform:translateY(0)}to{transform:translateY(148px)}}
+@keyframes planeFall{from{transform:translateY(0)}to{transform:translateY(104px)}}
 @media (prefers-reduced-motion: reduce){.motion-plane{animation:none}}
 
 .specimen--poster{padding-top:28px}
@@ -449,9 +296,9 @@ span.node-id{text-decoration:none}
 @media(max-width:650px){.hero-summary a{min-height:44px}.hero-summary{row-gap:8px}.specimen:nth-child(2){margin-left:4%}.specimen:nth-child(3){margin-left:8%}.specimen:nth-child(4){margin-left:12%}.specimen:nth-child(5){margin-left:16%}}
 @media(max-width:650px){.hero-detail{margin-top:0}.hero h1{margin-bottom:8px}.eyebrow{margin-bottom:0}.hero-description{margin-top:0;margin-bottom:0;line-height:1.55}.masthead{padding-top:7px;padding-bottom:7px}.hero-content{gap:8px}}
 
-/* max2 M35. */
+
 .poster-frame{position:relative;margin:0}
-.poster-cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font:13px/1.6 var(--mono);letter-spacing:.035em;padding:8px 14px;max-width:100%}
+.poster-cap{position:absolute;left:0;bottom:0;border-radius:0 10px 0 0;box-shadow:8px 0 14px rgba(16,22,35,.45);background:var(--ink);color:var(--paper);font:13px/1.6 var(--mono);letter-spacing:.035em;padding:8px 14px;max-width:100%}
 .ed-kicker{font:13px/1.6 var(--mono);letter-spacing:.035em;color:var(--muted);margin:0 0 6px}
 .trav-bars{display:grid;gap:8px;margin:0}
 .trav-bars span{border:1px solid var(--rule);padding:10px 14px;font:13px/1.6 var(--mono);letter-spacing:.035em;min-height:44px;display:flex;align-items:center}
@@ -460,3 +307,70 @@ span.node-id{text-decoration:none}
 .trav-bars span:nth-child(3){width:95%}
 .hero-art picture{position:relative}
 .hero-art picture::after{content:"";position:absolute;inset:0;background-image:var(--grain2);background-size:160px 160px;pointer-events:none}
+.seat-argue{grid-column:1/-1;border:1px solid var(--rule);border-left:3px solid var(--red);padding:14px 18px;margin:0 0 8px;max-width:64ch;background:var(--paper)}
+.seat-argue p{font:13px/1.65 var(--mono);margin:0;color:var(--ink)}
+.seat-argue .seat-argue-head{font-weight:600;letter-spacing:.035em;margin-bottom:6px}
+.hero-art picture{transition:transform .5s cubic-bezier(.22,.7,.24,1)}
+.hero-art:hover picture,.hero-art:focus-within picture{transform:translate(-26px,10px) rotate(-1.4deg) scale(1.05)}
+@media(prefers-reduced-motion:reduce){.hero-art picture{transition:none}.hero-art:hover picture,.hero-art:focus-within picture{transform:none}}
+@media print{.masthead,.skip-link,footer,.hero-summary,.jump-links{display:none!important}body{background:#fff;color:#000}.deliverable-section,.showcase-section,.install-section{padding:16px 0;border-top:0;background:#fff}.specimen,.artifact-set li,.seat-argue{break-inside:avoid}.specimen--poster img{max-height:none}a{text-decoration:none!important}}
+.text-action{text-decoration:underline;text-underline-offset:3px}
+.how-to-read{font:13px/1.65 var(--mono);color:var(--muted);max-width:64ch;margin:0 0 18px}
+footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
+@media(prefers-color-scheme:dark){footer :focus-visible{outline-color:#ff6a4d}}
+@media(forced-colors:active){.pill,.mark-chip,.build-chip,.seat-argue{border:1px solid CanvasText}.poster-cap,.hero-art figcaption span{border:1px solid CanvasText}footer :focus-visible,a:focus-visible,button:focus-visible{outline:3px solid Highlight}}
+@media(max-width:650px){.graph-legend a,.artifact-note a,.jump-links a{min-height:24px;padding-block:5px}}
+@media(max-width:650px){.hero h1{font-size:calc(var(--step)*1.05)}.hero-description{margin:10px 0}.hero-detail{margin-top:8px}.hero-summary{margin-top:8px}}
+@media(max-width:1000px){.hero-type{display:contents}.hero-art{order:3}.hero-detail{order:4}.hero-summary{order:5}.hero-content{gap:16px}}
+.specimen--poster{margin-top:52px}
+@media(max-width:650px){.hero-content{gap:10px}.hero h1{font-size:calc(var(--step)*0.92)}.masthead{padding:10px 6%}}
+.hero .hero-cta{background:transparent;border-radius:0;padding:0 0 8px;font-size:13px;font-weight:400;min-height:44px;color:inherit}
+.hero .hero-cta:hover{background:transparent;color:var(--red-deep)}
+@media(prefers-color-scheme:dark){.hero .hero-cta:hover{color:#ff6a4d}}
+.nav-long{display:inline}
+@media(max-width:650px){.nav-long{display:none}.masthead nav{gap:16px}.masthead nav a,.masthead nav>span{min-height:44px;display:inline-flex;align-items:center;padding-block:6px}}
+@media print{body,.showcase-section,.install-section,.install-steps,.install-steps p,.install-steps .install-small,.install-invitation,.install-invitation>p:not(.eyebrow){color:#111!important;background:transparent!important}.install-section.install-section{background:#fff!important}a{color:#000!important;text-decoration:underline!important}}
+@media(forced-colors:active){.showcase-section :focus-visible,.install-section :focus-visible{outline:3px solid Highlight}}
+.hero-type{z-index:2}
+.hero-art:hover img{filter:drop-shadow(14px 18px 0 rgba(16,22,35,.28))}
+.range-specimens{display:flex;flex-direction:column}
+.specimen--motion{order:-1}
+.graph-fragment{margin-top:10px}
+.graph-fragment span{border:1px solid var(--rule);padding:1px 6px}
+.graph-fragment b{color:var(--red)}
+.install-steps pre{transform:rotate(-1.2deg) translateX(-18px);box-shadow:10px 12px 0 rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){.install-steps pre{transform:none}}
+@media(min-width:651px){.specimen--identity{margin-top:44px}}
+@media(max-width:650px){.deliverable-section{padding-top:28px}.specimens-label{margin-top:16px}.mark-chip{font-size:20px;padding:8px 12px}.specimen{padding:12px 0 10px}.hero-art figcaption span{background:transparent;color:var(--ink)}}
+@media(min-width:1001px){.hero-art img{margin-left:-32%}}
+@media(max-width:650px){.hero-content{gap:8px}.hero h1{font-size:calc(var(--step)*0.88)}.specimen--identity{order:-1}.specimen--motion{order:0}.range-specimens{margin-top:12px}}
+@media(min-width:1001px){.hero-art img{margin-left:-19%}}
+@media(max-width:650px){.hero-content{gap:6px}.hero h1{font-size:calc(var(--step)*0.84)}.hero-top{margin-top:0}.masthead{padding:8px 6%}.deliverable-section{padding-top:8px}.deliverable-section h1{font-size:clamp(30px,8vw,38px)}.deliverable-copy p{margin-bottom:12px;font-size:14px;line-height:1.5}.specimens-label{margin-top:4px}.range-specimens{margin-top:6px}.specimen{padding:8px 0 6px}}
+@media(min-width:1001px){.hero-art img{margin-left:-12%}}
+@media(min-width:1001px){.hero-art img{margin-left:2%}}
+@media(min-width:1001px){.hero-art img{margin-left:5%}}
+@media(max-width:650px){.masthead nav a,.masthead nav>span{min-width:44px;justify-content:center}}
+.masthead nav a{gap:.25em}
+.masthead .pill{gap:.35em}
+.hero .hero-cta{font-weight:600;color:var(--red-deep);justify-content:flex-start;gap:.6em}
+@media(prefers-color-scheme:dark){.hero .hero-cta{color:#ff6a4d}}
+@media(min-width:1001px){.install-invitation .text-action{display:none}}
+.motion-lab{position:absolute;right:10px;top:8px;font:12px var(--mono);letter-spacing:.035em;color:var(--muted)}
+.motion-plane{animation-delay:-1.4s}
+.graph-fragment{border:1px solid var(--rule);border-left:3px solid var(--red);padding:10px 14px;background:var(--paper);font:13px/1.7 var(--mono);max-width:64ch;margin:0 0 18px}
+.graph-fragment .frag2{display:block;margin-left:48px;border:0;padding:0}
+.install-invitation>p.install-forwhom{font:600 13px var(--mono);letter-spacing:.035em;color:#d4c69f;margin:0 0 20px}
+@media print{.spec,.spec span,.spec b,.artifact-set,.artifact-set p,.artifact-set li,.deliverable-copy,.deliverable-copy p,.pair-note,.run-excerpt{color:#111!important}}
+@media(max-width:1000px){.install-steps article{padding:14px 0 18px}.install-steps pre{padding:12px;margin:14px 0}.install-invitation h2{margin:18px 0 14px -.04em}}
+@media(max-width:650px){.hero-detail{margin-top:124px}.seat-argue{margin-top:190px}}
+@media(min-width:1001px){.hero-art img{width:72%}.specimen--motion{order:1;margin-top:110px}.specimen--poster{order:2}.specimen--editorial{order:3}.specimen--interface{order:4}}
+@media(max-width:650px){.hero-art picture{width:56%}.specimen--motion{margin-top:84px}}
+@media(max-width:650px){.hero-detail{margin-top:212px}}
+.seat-argue{padding:10px 18px}
+.seat-argue .seat-argue-head{margin-bottom:3px}
+.graph-fragment{margin-bottom:12px}
+.install-section .install-steps article{padding:16px 0 20px}
+@media(max-width:1000px){.install-section{padding-top:32px}.install-section .install-steps article{padding:12px 0 16px}.install-section .install-steps pre{padding:12px;margin:12px 0}.install-section .install-invitation h2{margin:16px 0 12px -.04em}.install-section .install-invitation>p:not(.eyebrow){margin:8px 0}.install-section .install-invitation .text-action{margin-top:10px}.install-section .install-invitation>p.install-forwhom{margin-bottom:12px}}
+@media print{.showcase-section *,.install-section *{color:#111!important}}
+@media(max-width:650px){.install-section.install-section{padding-top:24px}.install-section .install-invitation h1{font-size:38px;margin:14px 0 10px -.04em}.install-section .install-pre{font-size:12.5px;line-height:1.5}}
+@media(max-width:650px){.install-section .install-invitation h1{margin-top:8px}.install-section .install-steps article{padding-top:8px}.install-section .install-steps pre{margin-top:8px;padding:9px 12px}.install-section .install-invitation>p.install-forwhom{margin-bottom:8px}}

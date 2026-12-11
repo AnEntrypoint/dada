@@ -8,3 +8,4 @@ __pycache__/
 runs/dada-gh-pages-r0/fold-*.png
 runs/dada-gh-pages-r0/fs*.txt
 runs/dada-gh-pages-r0/measure-*.txt
+.playwriter/
