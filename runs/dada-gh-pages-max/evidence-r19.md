@@ -1,5 +1,7 @@
 # Evidence max-R19 (WHOLE round on the live page, commit be705fb)
 
+> Correction (R20b): the figures in this file were measured with a probe frame that drew a 15px classic scrollbar when the page was taller than the fold. The phone rows were taken at 360 px for a requested 375, and the desktop rows at 1265 for 1280. The true-width figures are in runs/dada-gh-pages-max/evidence-r20b.md (and r20c). Both files are kept as the record of what was judged.
+
 Commits bound (F5): be705fb is the before state; 03a8301 is the first after state (round b, live); 7fb286d (round c, live); 0bd605c (final live, measured after the push). Numbers in this file apply to the commit named beside them.
 
 Commit measured: be705fb (web/ identical to the live site: 22 of 22 served files). Live before the round: f97d18f CTA fix, cross total 0 at 375, 390, 900, 1001.

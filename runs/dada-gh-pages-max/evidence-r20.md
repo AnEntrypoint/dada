@@ -1,5 +1,7 @@
 # Evidence, Polish run R20 (live page, base 0bd605c)
 
+> Correction (R20b): the figures in this file were measured with a probe frame that drew a 15px classic scrollbar when the page was taller than the fold. The phone rows were taken at 360 px for a requested 375, and the desktop rows at 1265 for 1280. The true-width figures are in runs/dada-gh-pages-max/evidence-r20b.md (and r20c). Both files are kept as the record of what was judged.
+
 Run type: Polish. Mode: Adaptive. Cost: full (four seats, one agent each). Round cap: three WHOLE rounds; this run's panel round is the first of its own and counts toward it.
 Commit measured: the change is applied on top of 0bd605c; figures below are measured on web/ after the change (the copy of the page used to measure it is web/ itself).
 

@@ -70,6 +70,8 @@ def _find_chrome():
 
 CHROME = _find_chrome()
 
+SCROLLBAR = False
+
 PROBE = """<!doctype html><meta charset="utf-8"><style>html,body{margin:0}iframe{border:0}</style>
 <iframe id="f" src=""></iframe>
 <pre id="out">pending</pre>
@@ -81,7 +83,7 @@ window.onerror=function(m){var o=document.getElementById('out');if(o.textContent
 const q=new URLSearchParams(location.search);
 const W=+q.get('w')||1440,H=+q.get('h')||3000;
 const src=q.get('src')||'';
-const f=document.getElementById('f');f.src=src;
+const f=document.getElementById('f');f.src=src;f.scrolling=q.get('sb')?'auto':'no';
 f.style.width=W+'px';f.style.height=H+'px';
 // q.get() already decodes; decoding again turns any literal "%" in a snippet
 // into a URIError, which used to kill the probe before it ever ran.
@@ -475,17 +477,17 @@ def render(probe, src, code, w, h, delay, nojs, shot=None, extra=(), base=None):
         from urllib.parse import quote
         url = '%s/probe.html?src=%s&w=%d&h=%d&d=%d&js=%s%s' % (
             base, quote(base + '/site/index.html', safe=''), w, h, delay,
-            quote(code, safe=''), '&nojs=1' if nojs else '')
+            quote(code, safe=''), '&nojs=1' if nojs else '') + ('&sb=1' if SCROLLBAR else '')
     else:
         url = 'file://%s?src=file://%s&w=%d&h=%d&d=%d&js=%s%s' % (
             probe, src, w, h, delay,
             __import__('urllib.parse', fromlist=['quote']).quote(code),
-            '&nojs=1' if nojs else '')
+            '&nojs=1' if nojs else '') + ('&sb=1' if SCROLLBAR else '')
     cmd = [CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
            '--allow-file-access-from-files',
            '--virtual-time-budget=15000']
     if shot:
-        cmd += ['--screenshot=' + shot, '--window-size=%dx%d' % (w, h)]
+        cmd += ['--screenshot=' + shot, '--window-size=%dx%d' % (w, h), '--hide-scrollbars']
     cmd += list(extra) + ['--dump-dom', url]
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     return p.stdout, p.stderr
@@ -530,6 +532,7 @@ def main():
     ap.add_argument('--file', help='file containing the JS snippet')
     ap.add_argument('--expr', help='inline JS snippet')
     ap.add_argument('--widths', default='1700,1440,1200,1000,900,768,650,500,390,320')
+    ap.add_argument('--scrollbar', action='store_true', help='frame keeps a classic 15px scrollbar (a desktop window); default off, phone widths are exact')
     ap.add_argument('--h', type=int, default=3000, help='iframe height (page height)')
     ap.add_argument('--fold', type=int, default=0,
                     help='use this as the iframe height instead of --h (viewport-sized capture)')
@@ -543,6 +546,8 @@ def main():
                     help='click this case-study tab before measuring (brief, ideas, make, '
                          'critique, refine, or a selector) — panels are hidden otherwise')
     a = ap.parse_args()
+    global SCROLLBAR
+    SCROLLBAR = a.scrollbar
 
     if a.file:
         code = open(a.file, encoding='utf-8').read()
