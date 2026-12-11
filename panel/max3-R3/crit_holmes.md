@@ -1,0 +1,20 @@
+# Critic: Inclusion (Holmes) — max3 R3 WHOLE
+
+Site: web/ (home, what/, range/, install/) at /data/workspace/dada. Basis: evidence-r3.md, r3-*.png, r3-print-*-p1-1.png, plus my own runs of tools/measure.py (delay 2500, fold stated) and skills/dada/scripts/check_floor.py --web web.
+
+## Andon (blocking exclusion / false claim)
+
+1. Andon — what/ graph fragment invisible on screen. Measured by me (contrast preset, 1280 and 375): n=8 fails, 7 at ratio 1.0:1 — fg rgb(242,239,230) on bg rgb(242,239,230). Computed style confirms .graph-fragment color = its own paper background; only the red bold arrows (→ informs →, → basis of →) show, the four RULES boxes and all node names (EDGES, FELT: Kandinsky … Dondis … Arnheim … Visual Hierarchy, "the whole graph below ↓") are cream-on-cream. Visible in r3-what-1280.png and r3-what-375.png as empty boxes. The 8th fail: .how-to-read at 1.7:1 (muted rgb(82,82,74) on navy rgb(21,47,83)). Evidence-r3 claims "contrast n=0" for 1280+375 — false for this page. Demand: set ink color on .graph-fragment and its descendants/links, and a ≥4.5:1 color for .how-to-read on navy; re-run contrast preset on what/ at 1280+375 to n=0 before any PASS.
+2. Andon — install/ print proof illegible. r3-print-install-index-p1-1.png: the install command `npx skills add AnEntrypoint/dada -s dada` prints ~#111 text on the retained #25251f pre background (the print descendant reset sets color:#111!important but never clears the pre background/shadow), ≈1.3:1 — the one thing this page exists to print cannot be read on paper. Demand: in @media print clear the pre background (background:transparent/none, box-shadow/transform none) or keep paper text on the dark bar; supply a legible print raster.
+3. Andon — false mechanical claim in evidence-r3.md, line 5: "contrast n=0" at 1280+375 across presets. My runs: what/ n=8 at both widths (above), range/ n=1 at 375. The settled-state claim is contradicted by the settled state itself. Demand: correct the evidence to the measured numbers after fixes 1–2, with per-page contrast results stated.
+
+## Notes
+
+1. Note — range/ @375 red identity chip: paper on red rgb(233,65,39) = 3.48:1 at 20px/600 (my contrast run, n=1@375 only; @1280 the 30px chip passes as large text). Demanded change: darken the chip background toward red-deep or raise size/weight so 375 holds 4.5:1 or unambiguous large-text status.
+2. Note — install/ @375 fold claim verified, screenshot contradicts it. My measurement (fold 812, delay 2500): pre rect 730.1–806.9, wholly above fold, matching the claim exactly. But r3-install-375.png itself shows the box clipped at the viewport bottom (backdrop basis unstated). Demand: re-shoot that raster at the stated basis so the artifact proves the claim.
+3. Note — range/ print order: motion specimen prints on p1 before the identity chips on p2 (stylesheet order:-1 at print width), against the page's own "Identity first" sequence. Chips themselves are legible in print. Reorder for print.
+4. Note — glosses mostly hold (moves, run, graph, stop conditions, Lite mode, lock file, npx, $dada-as-token all explained at first use). Bare above-fold home terms "52 seats arguing from books" and "Anchor graph" rely on the what/ page for explanation; acceptable as summary links, watch wording.
+5. Note — forced-colors: code present (CanvasText borders on pill/chips/seat-argue/caption, Highlight focus incl. section :focus-visible named in evidence), but no R3 live verification — R2 seat verification is cited, not re-run. Fragment in forced colors resolves by system colors. Re-verify live at R4.
+6. Confirmed passes (my runs): check_floor.py PASS 12/12 at 360/390/430; targets under24=[] and tinyText=[] on all four pages at 1280+375; phone nav links 44px high (pill 47px), desktop nav 44/44/47px — standalone ≥24px and phone ≥44px hold, inline-sentence links correctly excepted; no text under 12px computed (13px floor rules hold in computed style); home @375 detail/summary below fold is as designed and the caption/run-record link sits above fold.
+
+## Verdict: OBJECT

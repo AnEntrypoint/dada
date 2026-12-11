@@ -9,3 +9,10 @@ runs/dada-gh-pages-r0/fold-*.png
 runs/dada-gh-pages-r0/fs*.txt
 runs/dada-gh-pages-r0/measure-*.txt
 .playwriter/
+
+# Run-engine state (timestamped run dirs: logs, job spools, pid and exit files)
+runs/2026-*/
+
+# Screenshot and print renders in runs stay local; verdicts, evidence .md and scripts are committed
+runs/**/*.png
+runs/**/*.pdf

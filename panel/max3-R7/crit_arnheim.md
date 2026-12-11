@@ -1,0 +1,57 @@
+# Critic: Formalist (Arnheim, visual force/balance) — max3 R7 WHOLE
+
+Basis: `runs/dada-gh-pages-max3/evidence-r7.md` (state identical to R6 after M51; only correction is the palette definition — integer-truncated mean `m=(r+g+b)//3`, paper `m>230`, dark `m<80`, literal red `r>150,g<110,b<90`; home-1280 paper/red/dark 51.77/2.16/5.65, home-375 85.59/1.03/3.32, range-1280 12.99/0.66/3.82, range-375 10.12/1.03/4.29, what-1280 27.82/0.22/66.85, install-1280 12.48/0.16/81.53; float-mean paper series also stated and red/dark identical under both), `r6-{home,what,range,install}-{1280,375}.png`, `r6-print-{index,what-index,range-index,install-index}-p1-1.png`, judged fresh whole against `panel/max3-R6/crit_arnheim.md`. The R7 tooling fix (`tools/measure.py` contrast selector now including `<b>`) is not a site move and changes no composition; the fragment relation words' computed contrast is already reproduced by other seats.
+
+## Note F1 — home hero @1280 and in print — counterpoise holds; overlap remains tension, not collision
+
+Location: `r6-home-1280.png`, `r6-print-index-p1-1.png`.
+Saw: left, upright ink "Critics who" and the body column carry vertical static weight; across them the red italic "push back." shears down-left (its underline-less descender zone and period sit against the sculpture's pale image ground). The counter-thrusts are the sculpture's red RE block at bottom-left, the red plane triangle entering from top-right of the stack, and the lower red triangle whose apex reaches the rule under the type column near "before finishing, hold, or reports the run incomplete." The two footings — links under the type column, caption under the sculpture at right — share one baseline band, so the foot does not split. Overlap touches ground and rule, never glyphs: pressure at the column's foot, still productive. In print the hero re-stacks portrait (type, body, CTA, then sculpture large and centred, caption anchoring the foot) and the same left-mass/right-mass counterpoise survives reflow, with the red planes doing more of the directing work.
+Severity: Note. Demanded change: none. Guard only: any future enlargement that climbs the lower triangle into body copy converts tension to collision.
+
+## Note F2 — home hero @375 — centred stamp: carried note, explicitly NOT blocking
+
+Location: `r6-home-375.png` (paper 85.59% / red 1.03% / dark 3.32%).
+Saw freshly: the phone hero is a single centred vertical stack — masthead, headline, body, red CTA, then the sculpture at emblem width with its caption bound directly beneath, then uninterrupted paper to the fold. The desktop directing forces (type/sculpture overlap, the two red planes in counter-thrust, the tape diagonal) are all absent at this size, and the cream MAKE band is the lowest-value-contribution element, carried by black BREAK and red REMAKE. That is a real loss of force. It is not, in this lens, a loss of balance: the stack is symmetric on its axis rather than stranded off it, the caption fastens sculpture to text so the emblem is not an orphan, and the ranking title > body > CTA > sculpture > caption reads at a glance with no inversion. The surrounding paper is the ground the whole collage system sits on across home/range, not a hole punched in this composition. A blocking formal defect here would need inversion, collision or stranding; none is present — the other three phone heroes (what/range/install) retain full-width force, so the system does not depend on this one frame carrying it.
+Severity: Note (carried from R4–R6 F2/F3, re-judged fresh, still not blocking). Demanded change: none blocking. Standing preference remains a wider phone bleed for the sculpture, tied to F8. No claim should describe the phone hero as the same composition as desktop, and fold-clearance should not be quoted as a compositional virtue while blank paper is the closing gesture.
+
+## Note F3 — headline formula — Carried note, NOT blocking; the double "back." on what/ is its only visible cost
+
+Location: `r6-home-{1280,375}.png` ("Critics who / push back."), `r6-what-{1280,375}.png` ("Critics who push / back. / Five things you get / back."), `r6-range-1280.png` ("Identity first. / Then posters, editorial, interfaces and motion."), `r6-install-1280.png` ("Bring your / own ambition.").
+Saw: all four pages use one figure — upright roman first line, indented italic second line bearing the emphasis, graded red (home) / white (what) / ink (range) / diluted salmon (install). As a system that repetition is consistency: each page's figure is internally balanced and the italic grade is what differentiates the pages. The cost is localised to what/: within four lines "back." lands twice, the second time as the terminal, largest, heaviest word of the italic block beneath the first headline's own terminal word — at 375 the stack ("push / back. / Five things you / get back.") makes the echo tightest. It stutters but does not invert: the roman block still governs the body column at right (@1280) and the fragment still takes the eye next at both widths.
+Severity: Note (carried, re-judged fresh, still not blocking). Demanded change: none blocking. If what/ is ever re-set, break the formula there so "back." stops repeating at higher weight.
+
+## Note F4 — what/ fragment hierarchy — governs by border and relation red; the ↓ still lands on the seat block @1280
+
+Location: `r6-what-1280.png`, `r6-what-375.png`, `r6-print-what-index-p1-1.png`; fragment 512.3–600.6 @1280 (evidence-r7).
+Saw: fragment and seat block share one paper fill on the navy field as a compound block, the fragment as schematic key above the seat-argument body. The governing work is done by saturation and position, not area: the 3px bright-red left border frames the strip, the deep-red relation words (`informs`, `basis of`) sit a saturation step below the border and above the ink node names, giving the first path Kandinsky → informs → Dondis / Arnheim → basis of → Visual Hierarchy, then the heavier mono block. At 375 the fragment wraps to four lines with "informs" opening its line in deep red and alone closes the first screen cleanly, seat block below the fold. Standing cost unchanged @1280: the seat block sits between "the whole graph below ↓" and the graph, intercepting the downward vector it announces.
+Severity: Note. Demanded change: none blocking. When the seat block is next touched, demote it below the five outputs or fold it into the fragment as footnote so the ↓ lands on the graph.
+
+## Note F5 — range/ specimen ranking — legible at both widths and in print; red chip pulls out of sequence
+
+Location: `r6-range-1280.png`, `r6-range-375.png`, `r6-print-range-index-p1-1.png`; identity geometry 588–735 @1280 / 652–777 @375 above fold (evidence-r7).
+Saw: the ink → paper → red triad sits wholly above the fold at both widths under the specimen rule, matching "The traversal starts there." On desktop the headline mass upper-left is counterpoised by the body column upper-right and the triad anchors lower-left; on phone the stack closes on triad plus caption. In print (F7) identity-first holds outright — headline, body and triad all on page 1. The residual flaw is unchanged: the terminal red chip is the row's strongest attractor, so last-in-sequence is seen first; at ≤650px the deepened chip red lowers that glare without removing it.
+Severity: Note. Demanded change: none blocking. If the triad is ever re-drawn, test the ink chip in terminal position or equalise the three grounds' value so sequence and attraction agree.
+
+## Note F6 — red discipline — holds site-wide, screen and print
+
+Location: all `r6-*.png`, `r6-print-*-p1-1.png`; red shares 2.16% home-1280 / 1.03% home-375 / 0.66–1.03% range / 0.22% what-1280 / 0.16% install-1280 (identical under both evidence definitions).
+Saw: red is confined to second-line emphasis ("push back."), CTA links, the fragment's framing border and deepened relation words, the REMAKE letters and plane triangles inside the artwork, and the single terminal identity chip. No body mass is set in red anywhere. Install's salmon second line ("own ambition.") on near-black reads as a diluted tint of the same emphasis job at the saturation the dark field requires, not a second accent. Print strips red further: index keeps "push back." and the artwork's own red, range keeps the terminal chip, what/ goes black-on-white, install/ sets "own ambition." in ink italic — hierarchy carried by weight and slant (F7).
+Severity: Note. Demanded change: none.
+
+## Note F7 — print hierarchy — survives loss of colour and slab on what/, install/, range/
+
+Location: `r6-print-what-index-p1-1.png`, `r6-print-install-index-p1-1.png`, `r6-print-range-index-p1-1.png`, `r6-print-index-p1-1.png`.
+Saw: on what/ print the fragment loses its deep-red relations yet still governs by enclosure — bordered box, bold relation words — above the bordered seat block, with "01 Traversal Plan" following on the same page. On install/ print the command sits in a plain bordered rectangle on white ground (no dark slab, rotation, offset shadow or in-box title) under "01 Add the skill." as step heading; on screen @375 the tilted box is now whole in frame so its thrust lands rather than being cut at the fold, and @1280 that rotated slab is the right column's counter-thrust against the left headline block. Range/ print keeps headline, body and triad together on page 1. The large white remainder below content on the range/what page 1s is the page break, not a void inside the content block.
+Severity: Note. Demanded change: none.
+
+## Note F8 — tape-diagonal deferral — still holds; does not cover phone, by scale not by repaint loss
+
+Location: `r6-home-1280.png`, `r6-print-index-p1-1.png`, `r6-home-375.png`; sculpture MAKE (cream) / BREAK (black, tape strip) / REMAKE (red RE).
+Saw: the tape strip crosses BREAK diagonally toward lower-right, clearly visible on desktop and large in print, where as the stack's only diagonal counter to three horizontal bands it does real work — more mending than thrust, its right end stopping bluntly on the A, but legible direction. Desktop/print balance (F1) does not depend on it: overlap, red RE weight and opposing red planes already supply directed forces. On phone it is invisible at stamp size, which is F2's scale loss, not a failure of this asset; a thrust redraw at that width would still vanish.
+Severity: Note. Demanded change: none blocking. Keep deferred for a new painted asset, tied to the F2 phone-bleed question rather than as a standalone fix.
+
+## Summary
+
+No Andons in this lens. Hero balance holds @1280 and in print (F1) and degrades to a centred stamp @375 — a carried note on force, re-judged fresh and explicitly not blocking (F2). The headline formula is one consistent two-line figure across all four pages; its double "back." on what/ is likewise a carried note, not a block (F3). Fragment hierarchy holds at both widths and in print, with the seat block intercepting the ↓ @1280 carried as a note (F4, F7). Specimen ranking holds with the red chip's sequence/attraction disagreement a note (F5). Red discipline holds site-wide, including the install salmon tint and print stripping (F6). Print hierarchy survives the loss of colour and slab (F7). The tape deferral still holds and still does not cover phone by itself (F8). Eight Notes, none blocking; the corrected palette definition in evidence-r7 changes no paper/red/dark ordering that any judgment here rests on.
+
+## Verdict: PASS

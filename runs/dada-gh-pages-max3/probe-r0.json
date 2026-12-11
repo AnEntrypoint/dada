@@ -1,0 +1,398 @@
+[
+ {
+  "page": "index.html",
+  "w": 1280,
+  "docH": 1026,
+  "imgs": [
+   [
+    "make-break-remake-v2-720.avif",
+    678,
+    672
+   ]
+  ],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    94,
+    94,
+    1265
+   ],
+   [
+    "H1. #hero-title",
+    237,
+    445,
+    208,
+    394
+   ],
+   [
+    "FIGURE.hero-art #",
+    292,
+    760,
+    468,
+    851
+   ],
+   [
+    "FOOTER. #",
+    880,
+    1026,
+    146,
+    1265
+   ]
+  ]
+ },
+ {
+  "page": "index.html",
+  "w": 375,
+  "docH": 1050,
+  "imgs": [
+   [
+    "make-break-remake-v3-phone-720.avif",
+    240,
+    241
+   ]
+  ],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    59,
+    59,
+    360
+   ],
+   [
+    "H1. #hero-title",
+    105,
+    222,
+    117,
+    318
+   ],
+   [
+    "FIGURE.hero-art #",
+    565,
+    781,
+    217,
+    317
+   ],
+   [
+    "FOOTER. #",
+    856,
+    1050,
+    194,
+    360
+   ]
+  ]
+ },
+ {
+  "page": "what/index.html",
+  "w": 1280,
+  "docH": 4510,
+  "imgs": [],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    94,
+    94,
+    1265
+   ],
+   [
+    "H1. #what-title",
+    167,
+    457,
+    291,
+    574
+   ],
+   [
+    "OL.artifact-set #outputs",
+    590,
+    1526,
+    936,
+    1151
+   ],
+   [
+    "DIV.graph-art #graph",
+    1627,
+    2706,
+    1079,
+    1151
+   ],
+   [
+    "FOOTER. #",
+    4364,
+    4510,
+    146,
+    1265
+   ]
+  ]
+ },
+ {
+  "page": "what/index.html",
+  "w": 375,
+  "docH": 8846,
+  "imgs": [],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    59,
+    59,
+    360
+   ],
+   [
+    "H1. #what-title",
+    144,
+    317,
+    173,
+    319
+   ],
+   [
+    "OL.artifact-set #outputs",
+    774,
+    2856,
+    2082,
+    317
+   ],
+   [
+    "DIV.graph-art #graph",
+    3029,
+    5655,
+    2626,
+    317
+   ],
+   [
+    "FOOTER. #",
+    8652,
+    8846,
+    194,
+    360
+   ]
+  ]
+ },
+ {
+  "page": "range/index.html",
+  "w": 1280,
+  "docH": 2259,
+  "imgs": [
+   [
+    "make-break-remake-v2-720.webp",
+    720,
+    1094
+   ]
+  ],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    94,
+    94,
+    1265
+   ],
+   [
+    "H1. #range-title",
+    264,
+    428,
+    164,
+    607
+   ],
+   [
+    "DIV.range-specimens #",
+    636,
+    2013,
+    1377,
+    1151
+   ],
+   [
+    "FIGURE.specimen specimen--identity #",
+    637,
+    783,
+    147,
+    1151
+   ],
+   [
+    "FIGURE.specimen specimen--poster #",
+    783,
+    1268,
+    485,
+    1094
+   ],
+   [
+    "FIGURE.specimen specimen--editorial #",
+    1268,
+    1471,
+    203,
+    1036
+   ],
+   [
+    "FIGURE.specimen specimen--interface #",
+    1471,
+    1709,
+    239,
+    978
+   ],
+   [
+    "FIGURE.specimen specimen--motion #",
+    1709,
+    2013,
+    303,
+    921
+   ],
+   [
+    "FOOTER. #",
+    2113,
+    2259,
+    146,
+    1265
+   ]
+  ]
+ },
+ {
+  "page": "range/index.html",
+  "w": 375,
+  "docH": 2390,
+  "imgs": [
+   [
+    "make-break-remake-v2-720.webp",
+    720,
+    304
+   ]
+  ],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    59,
+    59,
+    360
+   ],
+   [
+    "H1. #range-title",
+    179,
+    294,
+    115,
+    318
+   ],
+   [
+    "DIV.range-specimens #",
+    815,
+    2126,
+    1311,
+    317
+   ],
+   [
+    "FIGURE.specimen specimen--identity #",
+    816,
+    1031,
+    215,
+    317
+   ],
+   [
+    "FIGURE.specimen specimen--poster #",
+    1031,
+    1266,
+    235,
+    304
+   ],
+   [
+    "FIGURE.specimen specimen--editorial #",
+    1266,
+    1543,
+    277,
+    291
+   ],
+   [
+    "FIGURE.specimen specimen--interface #",
+    1543,
+    1802,
+    259,
+    279
+   ],
+   [
+    "FIGURE.specimen specimen--motion #",
+    1802,
+    2126,
+    324,
+    266
+   ],
+   [
+    "FOOTER. #",
+    2196,
+    2390,
+    194,
+    360
+   ]
+  ]
+ },
+ {
+  "page": "install/index.html",
+  "w": 1280,
+  "docH": 1378,
+  "imgs": [],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    94,
+    94,
+    1265
+   ],
+   [
+    "SECTION.install-section #install",
+    94,
+    1232,
+    1138,
+    1265
+   ],
+   [
+    "H1. #install-title",
+    293,
+    452,
+    159,
+    539
+   ],
+   [
+    "FOOTER. #",
+    1232,
+    1378,
+    146,
+    1265
+   ]
+  ]
+ },
+ {
+  "page": "install/index.html",
+  "w": 375,
+  "docH": 1934,
+  "imgs": [],
+  "items": [
+   [
+    "HEADER.masthead #",
+    0,
+    59,
+    59,
+    360
+   ],
+   [
+    "SECTION.install-section #install",
+    59,
+    1740,
+    1681,
+    360
+   ],
+   [
+    "H1. #install-title",
+    205,
+    303,
+    98,
+    319
+   ],
+   [
+    "FOOTER. #",
+    1740,
+    1934,
+    194,
+    360
+   ]
+  ]
+ }
+]

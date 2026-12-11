@@ -1,0 +1,1 @@
+const el=doc.querySelector('.install-steps pre'); const b=el.getBoundingClientRect(); return {top:+b.top.toFixed(1), bottom:+b.bottom.toFixed(1), h:+b.height.toFixed(1), innerH:win.innerHeight, scrollY:win.scrollY, docH:doc.documentElement.scrollHeight, h1:doc.querySelector('h1')?+doc.querySelector('h1').getBoundingClientRect().top.toFixed(1):null, title:doc.title};

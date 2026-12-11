@@ -1,0 +1,23 @@
+# Critic: Formalist (Arnheim) — max3 R2 (WHOLE, after M43/M44/M46)
+
+Anchor used: Rudolf Arnheim, *Art and Visual Perception* — visual weight and balance, figure and ground, the structural skeleton of the frame, where the eye enters, travels and rests; directed tension must land, not die inside its own container or at the fold.
+
+Observed eye paths (r2-{home,what,range,install}-{1280,375}.png; fold 800@1280 / 812@375; evidence-r2.md geometry):
+- Home 1280: entry at the left headline stack (x~55–405, y~190–430), travel down its red third line, jump right to the sculpture mass (img left 439, y~255–687), rest on REMAKE and the light caption row at bottom-right; 44px of sculpture (red triangle) now interlocks under the type column (type right 483, z above).
+- Home 375: vertical drop — compact one-row header (DADA / What / Range / Install pill), headline, body, light CTA line, full-width sculpture, paper-ground caption ending y679, then the detail paragraph and its rule enter and are cut by the fold.
+- What 1280: headline left, jump right to the floating paragraph, down-left to the cream seat-argue block (512–698, wholly above fold), rest there. What 375: same descent, but seat-argue runs 626–1026 and is severed mid-sentence at the 812 fold.
+- Range 1280: headline left, right paragraph, install rule, then the motion specimen (523–797, wholly above fold by 3px) with its caption; identity (851–997) wholly below. Range 375: headline, body, install rule, identity tiles (607–732 wholly above fold), eye travels ink→paper→red tile and rests.
+- Install 1280: headline left, right column down to the tilted command box (rotate −1.2°, left edge 654 intruding into the gutter), rest there; the 02 heading row is cut at the fold. Install 375: headline, CTA rule, then the 01 body is cut mid-sentence at the fold.
+
+Findings:
+- F1 [claim] Home weight order is fixed at both widths: the 44px overlap binds sculpture to type column as a counterweight rather than two slabs, and the phone caption now sits on paper ground in light ink, so below the sculpture the eye descends once (sculpture → caption → detail) instead of resting on a navy slab figure. Requested change: none for this pairing.
+- F2 [claim] Phone header now reads as one row — DADA, two light underlined text links, one outlined Install action — so the eye is no longer stranded fragmenting a tall band before the headline (the post-shot ≥44px width fix widens boxes only). Requested change: none; re-shoot at 375 to confirm the wider targets do not re-tall the band.
+- F3 [defect] Clear ground still fails its purpose on home 375: although the caption bottom is 133px clear (679 vs 812), the following detail paragraph and rule occupy that strip and cross the fold mid-block, so the rest ends in a severed figure; home 1280's 113px (687 vs 800) likewise sits just under the ~120px demand. Requested change: shift the home 375 detail block wholly below the fold and give 1280 a full ≥120px of empty paper below caption+links.
+- F4 [defect] What 375 seat-argue (626–1026) is entered on the first screen and bisected mid-sentence by the fold, while the same block at 1280 (512–698) now lands cleanly. Requested change: compress or push the phone block so it sits wholly above or wholly below the 812 fold, matching the desktop landing.
+- F5 [defect] Range motion @1280 is wholly above the fold only by 3px (caption bottom 797 vs fold 800): the specimen+caption graze the frame edge with no rest ground below, and the near-empty field lets the red bar's fall die inside its container in the still frame. Requested change: lift the specimen block ~40px so a clear ground strip separates caption from fold; identity placements at both widths (851–997@1280, 607–732@375) pass unchanged.
+- F6 [defect] Install still severs figures at the fold: the 02 heading row is cut at the bottom edge @1280 and the 01 body is cut mid-sentence @375, so each column's directed descent dies at the frame edge instead of landing on a rest. Requested change: place the 02 heading wholly below the fold @1280 and the first install text block wholly above/below @375.
+- F7 [defect] The unchanged sculpture's tape diagonal across "BREAK" still thrusts right-down and dies against the right margin, opposed by the outward red triangles (both widths; R1 F6 unresolved, needs the painted asset). Requested change: re-crop or redraw so the tape lands on an internal rest within the BREAK mass.
+
+VERDICT: OBJECT
+Andon pulled: yes
+Requested changes: F3 (empty ≥120px rest ground, home detail wholly below fold @375), F4 (what seat-argue unbisected @375), F5 (≥40px ground below range motion caption @1280), F6 (install 02 heading and 01 block unbisected), F7 (tape diagonal lands internally); F1, F2 pass as observed.

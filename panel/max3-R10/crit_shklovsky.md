@@ -1,0 +1,27 @@
+# Critic: Rupture (Shklovsky) — max3 R10 whole
+
+Lens: does the work make the familiar strange and slow perception, or has the device gone habitual? Judged on the M54 state (desktop hero `margin-left:7%`, HEAD otherwise) from `runs/dada-gh-pages-max3/r10-{home,what,range,install}-{1280,375}.png`, `r10-print-*-p1-1.png`, `evidence-r10.md`, and the live `web/style.css` diff. I also cropped the desktop hero at 300 to 640 px by 240 to 720 px (scratchpad `r10-hero-crop.png`) to check the claimed collision at ink level, not only at box level.
+
+## Verifications (this lens)
+
+1. **Open — the claimed collision is a box overlap, not a perceived one.** Location: `r10-home-1280.png`, crop above; evidence-r10.md:4 (image left 462.1, H1 right edge 488.6, overlap 26.5 px). Saw: the H1 glyphs end at about x 346 ("Critics who") and about x 268 ("push back."). The 488.6 px edge is the H1 block's right boundary, which is empty paper. The sculpture's nearest ink is the red wedge at about x 468 near y 680. The closest body-copy ink ("says plainly they", "until its checks hold, or") ends near x 480, and the rule above "How they connect" ends near x 489. The sculpture's nearest ink to that rule is about x 540 at y 603, so there is roughly a 50 px ink gap. At rest, no letterform and no sculpture ink touches. The eye still sorts text left and picture right. The device R7 and R8 credited (REMAKE and the tape crossing the type column) is not on the first screen. The evidence restores a number, not the perception.
+2. **Note — the only new visible effect is a plate edge under body copy.** Location: crop above, x about 400 from y 262 to 715. Saw: the picture's tonal ground starts at about x 400 and now runs behind the paragraph column. This is a seam through text, and it is the R9 backdrop-rectangle concern (R9 finding 2) made worse. It is the one thing a viewer can see change, and it reads as a layout edge, not as a deliberate collision.
+3. **Note — the transient (sink) is the only place the collision can be ink-level, and it is unseen.** Location: `web/style.css:8` (`.hero-art img{animation:sink ...}`, vertical `translateY` from `-bleed` to 0) and evidence-r10.md:9 (cross preset total 2, 0, 0). The sink moves the picture vertically only. So horizontal overlap with copy exists only while the picture is still high, and that is where the sculpture's wedge and block can cross the paragraph column (x 468 to 489). A transient ink crossing of the body copy that resolves to clean rest is a real rupture: the reader meets the figure on the text for a moment and then loses it. That is the device worth keeping, if it is perceptible. No capture shows it; the only proof is a numeric count, which does not say what the eye saw.
+4. **Closed — phone, what/, range, install and print hold their devices.** `r10-home-375.png` is unchanged (the media query is `min-width:1001px`). The install tilt and the graph-fragment strip read as R9 described. The print first page keeps the sculpture separated from the headline, which is correct for paper.
+5. **Carried note — headline formula repeats across pages.** Unchanged from R9 finding 7. Not blocking this round.
+
+## Trade-off judgement (cross-contrast transient)
+
+The transient is acceptable in principle. A motion-only collision that resolves clean at rest is a legitimate way to make the figure-ground problem felt without a permanent contrast fail. It is not yet acceptable as evidence, because nothing shows a frame where the collision occurs. The panel should not accept a numeric 2-violation count as proof that the eye meets the device.
+
+## Findings
+
+- **Andon — desktop hero: the stated collision does not read at rest (finding 1).** Evidence: `r10-home-1280.png` crop; evidence-r10.md:4 (26.5 px box overlap with the H1 block's empty right margin). The H1 glyphs and the sculpture ink do not touch, the gap to the body copy is about 80 px and to the rule about 50 px, and the eye sorts the first screen into text left and picture right, the same arrangement R9 blocked. Demanded change: make the collision ink-level on paper ground, for example let the red wedge or the tape cross the body column or the "push back." line by 20 to 40 px without touching the type's legibility; or, if the box overlap is the intended device, say so and show why it reads at 1280. Either path needs a capture that a reviewer can see the collision in.
+- **Note — plate edge runs under body copy (finding 2).** Demanded change: let the picture ground dissolve into the hero gradient at its left edge, or keep the plate's left edge clear of the paragraph column (x 400 to 490), so the only seam a viewer sees is the intended one.
+- **Note — the sink collision is unseen (finding 3).** Demanded change: capture mid-sink frames of the desktop hero (for example at 25, 50 and 75 percent of `--fall`) in `runs/dada-gh-pages-max3/`, showing the sculpture crossing the body column and the settled rest state. Put the frames in the evidence set so the transient trade-off is judged on what is seen.
+
+## Verdict
+
+M54 restores a number, not a perceptible collision. At rest the desktop hero still reads as text left and picture right, and the only visible change is a plate edge crossing the body copy. The transient is the one place the device could be felt, but nothing shows it. The desktop Andon blocks this round until the collision is made ink-level or the claim is withdrawn and shown.
+
+OBJECT

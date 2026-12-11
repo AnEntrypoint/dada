@@ -1,0 +1,20 @@
+# Critic: Inclusion (Holmes) — max3 R1 (WHOLE, after M36–M42)
+
+Anchor used: *Mismatch: How Inclusion Shapes Design* (Kat Holmes) — exclusion is a mismatch between person and design, not a defect in the person; fixing it for those currently mismatched extends to many. Checked per seat brief: unglossed jargon, newcomers without the premise, phone/situational limits, screen-reader names.
+
+Observed: All six screenshots (home/what/install × 1280/375) and `evidence-r1.md` read fully. Independent re-check run: parsed `/data/workspace/dada/web/index.html`, `what/index.html`, and `install/index.html` in source/text order (gloss and link positions, `aria-label` attributes), rather than trusting the evidence summary.
+
+Findings:
+
+F1 [defect] Home — "seats" is glossed only for screen readers, not sighted newcomers. Observable: `r1-home-1280.png`/`r1-home-375.png` show the summary line "Five outputs · 52 critic seats · Anchor graph" with no visible explanation; my source check finds the gloss solely in `aria-label="52 critic seats: critics who argue from their own books"` on that link, plus the earlier "critics citing their own books" sentence separated by the CTA. By contrast "five stop conditions — five checks before it may finish —" is properly glossed inline in visible text. Requested change: make that same gloss visible at first use on home (e.g. "52 critic seats — critics who argue from their own books"), so the fix reaches sighted and screen-reader newcomers alike.
+
+F2 [defect] What — terms are repeated unglossed on a page a newcomer can land on directly. Observable: `r1-what-1280.png`/`r1-what-375.png` intro reads "keeps going until its five stop conditions hold… (Lite mode, only when explicitly requested: one move, one panel round)" with no appositive gloss on that page (my text-order check confirms). Requested change: add the short visible gloss on what/ ("five stop conditions — five checks it must pass before finishing") and plain-word the parenthetical (what a "move" and a Lite round are), or remove the parenthetical aimed only at existing users.
+
+F3 [defect] Install — prerequisites now speak plainly, with one residual assumed premise. Observable: `r1-install-1280.png`/`r1-install-375.png` and source confirm "a terminal (the app where you type commands — Terminal on macOS, PowerShell on Windows), Node.js, free from nodejs.org (it provides npx…)", a glossed `skills-lock.json`, and an explicit no-terminal route ("No terminal at all? Copy the skills/dada folder…") inside step 01 before the brief. Residual: "Run the command from your project folder" assumes the reader knows what their project folder is. Requested change: one clause — "the folder holding your project" — at that sentence.
+
+F4 [claim] What legend-before-code is fixed. Observable: my source-order check places "HOW TO READ: each row is one edge in the source graph — cluster word first, then the two anchors it connects. Names link to their line in that graph ↗" immediately before the first graph row ("POINT AND LINE TO PLANE · RULES…"), under "SOME CONNECTIONS IN DADA'S SOURCE GRAPH". This resolves the R0 legend objection; the how-to-read line also explains the codes a newcomer meets first. Requested change: none.
+
+F5 [premise] Mechanical exclusion premise remains refused at the settled state, with one transient exception. Observable: evidence-r1 reports overflow 0, contrast n=0, no small targets or tiny text at 1280 and 375 (mobile preset likewise n=0, hoverUngated=0), consistent with the R0 refusal; the sole residue is cross total=1 at 375 during the beat animation (worst 1 at u=0.05, firstVisible .425). Requested change: scope any "passes mechanical checks" claim to the settled state (or verify the reduced-motion path produces no cross), so a person catching the animation mid-beat is not silently excluded from the claim.
+
+VERDICT: OBJECT
+Andon: yes — pull until F1 (and preferably F2) visible glosses land; the change is one appositive in each place and extends to every sighted newcomer, per Holmes's curb-cut logic.
