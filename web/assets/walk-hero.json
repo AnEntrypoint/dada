@@ -1,0 +1,94 @@
+{
+  "graph_nodes": 334,
+  "graph_edges": 562,
+  "visited": 8,
+  "neighbours": 35,
+  "drawn_edges": 57,
+  "walk_edges": 5,
+  "walk_order": [
+    {
+      "n": 1,
+      "id": "oblique",
+      "label": "Oblique Strategies",
+      "category": "Stance"
+    },
+    {
+      "n": 2,
+      "id": "tzara",
+      "label": "Dada Manifesto",
+      "category": "Breakers"
+    },
+    {
+      "n": 3,
+      "id": "gestalt",
+      "label": "Gestalt Principles of Perception",
+      "category": "Rules"
+    },
+    {
+      "n": 4,
+      "id": "arnheim",
+      "label": "Art and Visual Perception",
+      "category": "Rules"
+    },
+    {
+      "n": 5,
+      "id": "crit_formal_arnheim",
+      "label": "Critic: Formalist (Arnheim)",
+      "category": "Critics"
+    },
+    {
+      "n": 6,
+      "id": "crit_prov_debord",
+      "label": "Critic: Provocateur (Debord)",
+      "category": "Critics"
+    },
+    {
+      "n": 7,
+      "id": "crit_use_krug",
+      "label": "Critic: Usability (Krug)",
+      "category": "Critics"
+    },
+    {
+      "n": 8,
+      "id": "crit_evid_cairo",
+      "label": "Critic: Evidence (Cairo)",
+      "category": "Critics"
+    }
+  ],
+  "palette": {
+    "Stance": {
+      "hex": "#854d0e",
+      "contrast_on_paper": 5.96,
+      "white_text_contrast": 6.85
+    },
+    "Breakers": {
+      "hex": "#be185d",
+      "contrast_on_paper": 5.25,
+      "white_text_contrast": 6.04
+    },
+    "Rules": {
+      "hex": "#374151",
+      "contrast_on_paper": 8.96,
+      "white_text_contrast": 10.31
+    },
+    "Critics": {
+      "hex": "#b91c1c",
+      "contrast_on_paper": 5.63,
+      "white_text_contrast": 6.47
+    }
+  },
+  "min_pairwise_delta_e": 37.5,
+  "min_pairwise_pair": [
+    "Breakers",
+    "Critics"
+  ],
+  "seats": 52,
+  "landing_seats": [
+    "crit_evid_cairo",
+    "crit_formal_arnheim",
+    "crit_prov_debord",
+    "crit_use_krug"
+  ],
+  "neutral_context": "#7d766a",
+  "neutral_contrast_on_paper": 3.91
+}
