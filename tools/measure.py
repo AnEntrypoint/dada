@@ -472,6 +472,67 @@ def serve(root):
     raise RuntimeError('local server did not start')
 
 
+def shot_cdp(src, out, w, h, reduce_motion):
+    import base64, json, shutil, socket, tempfile, time, urllib.request
+    from websockets.sync.client import connect
+    sock = socket.socket()
+    sock.bind(('127.0.0.1', 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    profile = tempfile.mkdtemp(prefix='measure-shot-')
+    proc = subprocess.Popen([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
+                             '--allow-file-access-from-files', '--hide-scrollbars',
+                             '--remote-debugging-port=%d' % port, '--user-data-dir=' + profile,
+                             '--window-size=%d,%d' % (w, h), 'about:blank'],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        page = None
+        for _ in range(200):
+            try:
+                page = [t for t in json.load(urllib.request.urlopen('http://127.0.0.1:%d/json' % port))
+                        if t.get('type') == 'page'][0]
+                break
+            except Exception:
+                time.sleep(0.1)
+        if page is None:
+            raise RuntimeError('chrome exposed no page target')
+        ws = connect(page['webSocketDebuggerUrl'], max_size=None)
+        ids = iter(range(1, 10 ** 9))
+
+        def call(method, params=None):
+            i = next(ids)
+            ws.send(json.dumps({'id': i, 'method': method, 'params': params or {}}))
+            while True:
+                msg = json.loads(ws.recv())
+                if msg.get('id') == i:
+                    if 'error' in msg:
+                        raise RuntimeError(msg['error'])
+                    return msg.get('result', {})
+
+        call('Page.enable')
+        call('Runtime.enable')
+        call('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': False})
+        if reduce_motion:
+            call('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': 'reduce'}]})
+        call('Page.navigate', {'url': 'file://' + os.path.abspath(src)})
+        for _ in range(300):
+            if call('Runtime.evaluate', {'expression': 'document.readyState', 'returnByValue': True})['result']['value'] == 'complete':
+                break
+            time.sleep(0.1)
+        call('Runtime.evaluate', {'expression': '(async () => {'
+            ' await new Promise(r => setTimeout(r, 800));'
+            ' await Promise.all([...document.images].map(i => i.decode().catch(() => 0)));'
+            ' await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));'
+            ' return true; })()', 'awaitPromise': True, 'returnByValue': True})
+        data = call('Page.captureScreenshot', {'format': 'png'})['data']
+        ws.close()
+        with open(out, 'wb') as fh:
+            fh.write(base64.b64decode(data))
+    finally:
+        proc.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+
+
 def render(probe, src, code, w, h, delay, nojs, shot=None, extra=(), base=None):
     if base:
         from urllib.parse import quote
@@ -580,10 +641,14 @@ def main():
         if a.shot:
             w = widths[0]
             out = a.shot if os.path.isabs(a.shot) else os.path.join(os.getcwd(), a.shot)
-            dump, err = render(probe, os.path.join(site, a.page), code or 'return 1',
-                               w, height, a.delay, a.nojs, shot=out)
+            flags = os.environ.get('CHROME_ARGS', '').split()
+            try:
+                shot_cdp(os.path.join(site, a.page), out, w, height, '--force-prefers-reduced-motion' in flags)
+            except Exception as e:
+                print('ERR screenshot failed (%s)' % e)
+                return 1
             if not os.path.exists(out):
-                print('ERR screenshot failed (chrome=%s; stderr: %s)' % (CHROME, ' '.join((err or '').split())[-300:] or '(empty)'))
+                print('ERR screenshot not written')
                 return 1
             print('%s (%dx%d)' % (out, w, height))
             return 0

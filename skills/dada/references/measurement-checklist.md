@@ -164,3 +164,27 @@ Witness: Debord, round 2, F1. Fixed to "7px inside the fold… caption bottom 80
 Stacked rules that a later rule always overrides change nothing when removed, but they make the cascade unreadable. Round 2 collapsed the hero's `.hero-art img` rules from 24 to 7 and round 3 removed 17 dead picture declarations (15 width and 2 margin rules at 650px and 1000px, overridden by a later rule).
 
 Witness: the computed picture box and image (width, margins, height, edges, overflow, position) are identical at 360, 375, 390, 430, 651, 900, 1001, 1280, 1440 and 1700 before and after, with reduced motion. Evidence: runs/dada-gh-pages-max/evidence-r20b.md (collapse) and evidence-r20c.md (change 9).
+
+## A capture waits for the paint it cites, and it takes the flags the measurement takes
+
+A `--screenshot` capture fires on page load, not on paint. The hero artwork came out blank in two of three 1280 captures under the old path, and in three of eight with a compositor flag added, while the DOM reported the image complete. The old path also ran the page inside the probe's iframe and dropped the reduced-motion flag that the measurements used, so a row caught in its animation read at opacity 0. The capture now loads the site file directly, waits for document complete, every image's decode() and two animation frames, and applies the measurement's flags. Ten of ten captures at 1280 paint the artwork.
+
+Witness: tools/measure.py (shot_cdp); evidence-r21b.md change 1 and evidence-r21c.md change 1; the artwork region of each capture reads dark fraction 0.379 when painted and 0.0 when blank.
+
+## A figure cited for a decision is measured in the state it decides
+
+A decision that rests on a printed figure is only as sound as the state the figure was taken in. The 375 picture size was kept on the premise that the 191 px option "pushes the caption below the fold". Measured in the state the decision was made in, 191 px put the caption at 752, inside the 812 fold, with a void of +60. The judged +33 had been measured before the eyebrow triad was removed, and that removal had moved the caption up 27 px. The decision stood on corrected reasons.
+
+Witness: evidence-r21b.md, "Decisions measured this round"; evidence-r21.md, the eyebrow and fold tables.
+
+## A layout change re-measures every figure printed anywhere, not only on its own page
+
+Removing the eyebrow triad moved the home page's 375 caption from 805 to 778, which left the figure typed on what/ ("caption bottom 805, 812 minus 805 = 7px") stale. The change touched one page and the figure was on another. A layout change greps every printed figure that its numbers could move, and re-measures each one at the final state.
+
+Witness: web/what/index.html, the figure changed to 34px and caption bottom 778 in round R21; the grep for the old numbers found it.
+
+## An intrinsic size is read as the spec defines it
+
+Under srcset, an image's naturalWidth is its file width divided by the density the browser chose. A 1536 px file chosen for a 1100 px sizes slot reads as naturalWidth 1100. Round R21 read that 1100 beside a "1536px source" claim and took it for a conflict. The served file (currentSrc) and the file's own width settled it: the 1536 px WebP at 1280 and 1440. A measure of what is served reads currentSrc and the file dimensions, and reads naturalWidth only with the density in mind.
+
+Witness: range/index.html sizes="(max-width:1000px) 89vw, 1100px" over 720w, 1080w and 1536w sources; the probe at 1280 and 1440 reads currentSrc make-break-remake-v2-1536.webp and naturalWidth 1100; the density is 1536 over 1100, 1.396.

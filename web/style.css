@@ -41,7 +41,7 @@
 
 .mark-gloss{display:block;color:var(--muted)}
 .deliverable-copy,.section-heading>p,footer p,.pill{overflow-wrap:anywhere}
-.hero .text-action{gap:12px;padding-bottom:6px}
+.hero .text-action{gap:12px;padding-bottom:6px}@media(min-width:651px) and (max-width:1000px){.hero .text-action{width:fit-content}}
 .showcase-section ::selection,.install-section ::selection{background:#f2efe6;color:#081831}.pill::selection,.skip-link::selection{background:var(--paper);color:var(--ink)}
 .showcase-section{padding:calc(var(--bleed) - var(--foot) + 32px) 4.5% 100px;background:var(--band);color:#f2efe6}
 .showcase-section :focus-visible{outline-color:#ffd49c}
@@ -321,7 +321,7 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 @media(forced-colors:active){.pill,.mark-chip,.build-chip,.seat-argue{border:1px solid CanvasText}.poster-cap,.hero-art figcaption span{border:1px solid CanvasText}footer :focus-visible,a:focus-visible,button:focus-visible{outline:3px solid Highlight}}
 @media(max-width:650px){.graph-legend a,.artifact-note a,.jump-links a{min-height:24px;padding-block:5px}}
 @media(max-width:650px){.hero h1{font-size:calc(var(--step)*1.05)}.hero-description{margin:10px 0}.hero-detail{margin-top:8px}.hero-summary{margin-top:8px}}
-@media(max-width:1000px){.hero-type{display:contents}.hero-art{order:3}.hero-detail{order:4}.hero-summary{order:5}.hero-content{gap:16px}}
+@media(max-width:1000px){.hero-type{display:contents}.hero-content{gap:16px}}
 .specimen--poster{margin-top:52px}
 @media(max-width:650px){.hero-content{gap:10px}.hero h1{font-size:calc(var(--step)*0.92)}.masthead{padding:10px 6%}}
 .hero .hero-cta{background:transparent;border-radius:0;padding:0 0 8px;font-size:13px;font-weight:400;min-height:44px;color:inherit}

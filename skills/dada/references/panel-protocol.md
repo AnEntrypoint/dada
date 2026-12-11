@@ -140,3 +140,15 @@ Witness: runs/dada-gh-pages-max/evidence-r20c.md (status list) and the DESIGN-LO
 Each seat prompt carries every earlier finding with its status and its measurement. A seat then repeats a finding only with a measurement that refutes its status.
 
 Witness: round 3 (max-R20c). Krug wrote "Round 2 statuses hold … No repeat"; Mace wrote "The 651 to 1000 band is DEFERRED and not repeated"; Debord's F3 restated the 1px box as refuted, not as a new objection. The 900 band, raised in every round before R20, was not raised.
+
+## A deferred finding comes back as DEFER until the state makes it worse
+
+A finding the owner has been asked to decide is recorded as DEFER with its reason and its resume trigger. A seat that raised it once tends to raise it again as OBJECT in each later round. The round restates it as DEFER, names the owner decision, and is judged on the rest. The finding returns as OBJECT only if the state makes it worse.
+
+Witness: the hero detail sentence. Krug, round 1 F2, round 2 F2 and round 3 F1; Debord, round 2 F2 and F4 and round 3 F3. Each restated it as DEFER under owner item O6 with the reason, and none objected again while the sentence was unchanged.
+
+## A seat's premise about a rule is checked against the rule's line before a finding stands
+
+Mace's round-1 finding read the hero's focus ring as absent in forced colours, because the forced-colours rule it found covered only the showcase and install sections. The rule at style.css:321 gives every a:focus-visible a Highlight ring in forced colours. Round 2 OVERRULED the finding on that line and on a forced-colours emulation, and round 3 confirmed it.
+
+Witness: panel/polish-R21b/crit_inc_mace.md (its F2 premise), panel/polish-R21c/crit_inc_mace.md (its F3), and the R21b resolutions table in evidence-r21b.md.
