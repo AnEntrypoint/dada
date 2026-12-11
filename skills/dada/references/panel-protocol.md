@@ -159,11 +159,15 @@ Background agent launches return at once with an agent id, so a batch of three f
 
 Witness: the R22 launch results, four `async_launched` records between 11:44:27 and 11:44:30; the R22b and R22c launch records, one completion awaited before each later launch.
 
+Second witness (R23, 2026-12-11): Cairo, Krug and Debord were launched in one script. Mace was launched only after the Krug and Debord completion notices (12:09:20 and 12:09:24), so Cairo and Mace were the only two seats in flight at its launch.
+
 ## A seat is briefed only on captures that exist when it launches
 
 The round R22c evidence named the 900 px capture before it had been taken. The Krug seat, launched first, reported the capture missing, and the file was there ten seconds after its launch. Captures are taken, opened and listed in the evidence before any seat is launched, and each evidence path is checked on disk first.
 
 Witness: panel/tablet-R22c/crit_use_krug.md, finding F4 (the missing capture); runs/dada-gh-pages-max/r22c-900.png, taken after the launch.
+
+Second witness (R23, 2026-12-11): runs/dada-gh-pages-max/r23-651.png, r23-900.png and r23-1000.png were captured at 12:07 and opened before the R23 seats launched at 12:08:53; the R23 evidence lists only those paths.
 
 ## A round label with a letter suffix is read by the ledger importer and the seat rater
 

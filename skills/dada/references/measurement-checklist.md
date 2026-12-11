@@ -177,6 +177,8 @@ A decision that rests on a printed figure is only as sound as the state the figu
 
 Witness: evidence-r21b.md, "Decisions measured this round"; evidence-r21.md, the eyebrow and fold tables.
 
+Second witness (R23, 2026-12-11): Mace's focus-shift objection was first measured under the reduced-motion flag, where the focus-within transform computes to none, so the first read showed no shift. The rerun with motion on read matrix(1.04969, -0.0256538, 0.0256538, 1.04969, -26, 10) and cleared the CTA by 13 px at 651 px. The objection is judged in the state it names.
+
 ## A layout change re-measures every figure printed anywhere, not only on its own page
 
 Removing the eyebrow triad moved the home page's 375 caption from 805 to 778, which left the figure typed on what/ ("caption bottom 805, 812 minus 805 = 7px") stale. The change touched one page and the figure was on another. A layout change greps every printed figure that its numbers could move, and re-measures each one at the final state.
@@ -236,3 +238,9 @@ Witness: evidence-r22c.md, the link heights (24 px committed, 44 px after the ov
 The round R22 evidence draft printed a before value at 700 px that had not been measured. It was replaced with "not measured" before any seat read the table, and the note says the value is not used in any decision. An evidence table that prints a number the run did not take is a fabrication, whatever the run meant by it.
 
 Witness: evidence-r22.md, the 700 px row and its note; the corrected row in evidence-r22b.md.
+
+## A cascade citation names the rule that wins at the computed value, not the rules whose selectors match
+
+A selector that matches is not a winner. Before a decision cites the rule that overrides a declaration, read the winner from the rendered page: for each property, the last matching declaration in source order (with the media rules that apply) is the one that sets the computed value. A band fix is then written at a specificity above that list, and the list is read again after the fix.
+
+Witness (R23, 2026-12-11): the R23 evidence cited style.css lines 153, 167 and 246 as the rules overriding the band button. The cascade read on the shipped page at 900 px gave a different answer: line 246 is the only winner for border-bottom-width (0px); line 327 wins font-size (13px), background (transparent), border-radius (0) and padding-bottom (8px); line 355 wins font-weight (600) and colour (red-deep); lines 153 and 167 lose on every property they set. The band button (a selector of specificity 0,3,0 in the band block) beat all three. The corrected citation is in evidence-r23.md.
