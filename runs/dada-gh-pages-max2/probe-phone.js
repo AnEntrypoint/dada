@@ -1,0 +1,2 @@
+const box=s=>{const e=doc.querySelector(s); if(!e) return s+':null'; const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return s+' top='+Math.round(r.top)+' bottom='+Math.round(r.bottom)+' h='+Math.round(r.height)+' fs='+cs.fontSize+' mt='+cs.marginTop+' mb='+cs.marginBottom;};
+return JSON.stringify({w:W, items:['.masthead','.hero-top','.eyebrow','.hero h1','.hero-description','.hero-cta','.hero-summary','.hero-art img','.hero-art figcaption'].map(box)});

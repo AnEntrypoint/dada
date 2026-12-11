@@ -1,0 +1,20 @@
+=== 1280 ===
+overflow: {"w":1280,"scroll":1265,"client":1265,"ovf":0,"past":[]}
+perf: {"w":1280,"metrics":{"ttfb":25,"dcl":1384,"load":2711,"fcp":1492,"lcp":null,"cls":0},"requests":5,"kbTransferred":85,"imgNoDims":0,"overBudget":[],"unmeasured":["lcp"],"total":0}
+targets: {"w":1280,"under24":[],"tinyText":[]}
+bands: {"w":1280,"bands":[{"band":"NAV","left":826,"right":1208},{"band":"ambition","left":54,"right":1208},{"band":"FOOTER","left":57,"right":1208}]}
+contrast: {"w":1280,"fails":[],"n":0}
+structure: {"w":1280,"lang":"en","title":"DADA: Make. Question. Go further.","h":["H1"],"dupIds":[],"imgsNoAlt":0,"svgRoleImg":0,"svgHidden":0,"live":[],"focusRules":3}
+state: {"w":1280,"err":"no [data-copy] buttons"}
+cross: {"w":1280,"dur":780,"steps":41,"stride":2,"floor":4.5,"words":[{"n":"description","firstVisible":0.175,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"detail","firstVisible":0.175,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"chip","firstVisible":0.5,"crossed":11704,"worst":1.33,"worstU":0,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"cta","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"headline","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"caption","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0}],"violations":[],"total":0}
+mobile: {"w":1280,"ovf":0,"clipped":[],"viewport":{"n":0,"issues":[],"safeAreaNeedsCover":false},"under44":{"n":1,"rows":["a 438x24"]},"under24":{"n":0,"rows":[]},"tiny":{"n":0,"rows":[]},"body":{"n":0,"rows":[]},"inputZoom":{"n":0,"rows":[]},"hoverUngated":0,"vh100":0,"dvhUsed":false,"bars":{"pct":12,"rows":["header.masthead:93"]},"h1InFold":true}
+=== 375 ===
+overflow: {"w":375,"scroll":360,"client":360,"ovf":0,"past":[]}
+perf: {"w":375,"metrics":{"ttfb":41,"dcl":2210,"load":2979,"fcp":2308,"lcp":null,"cls":0},"requests":5,"kbTransferred":78,"imgNoDims":0,"overBudget":["fcp"],"unmeasured":["lcp"],"total":1}
+targets: {"w":375,"under24":[],"tinyText":[]}
+bands: {"w":375,"bands":[{"band":"NAV","left":86,"right":346},{"band":"ambition","left":20,"right":338},{"band":"FOOTER","left":22,"right":338}]}
+contrast: {"w":375,"fails":[],"n":0}
+structure: {"w":375,"lang":"en","title":"DADA: Make. Question. Go further.","h":["H1"],"dupIds":[],"imgsNoAlt":0,"svgRoleImg":0,"svgHidden":0,"live":[],"focusRules":3}
+state: {"w":375,"err":"no [data-copy] buttons"}
+cross: {"w":375,"dur":500,"steps":41,"stride":2,"floor":4.5,"words":[{"n":"description","firstVisible":0.425,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"detail","firstVisible":0.425,"crossed":42644,"worst":1,"worstU":0,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"chip","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"cta","firstVisible":0.425,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"headline","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0},{"n":"caption","firstVisible":0,"crossed":0,"worst":99,"worstU":null,"visWorst":99,"visWorstU":null,"visBad":0}],"violations":[],"total":0}
+mobile: {"w":375,"ovf":0,"clipped":[],"viewport":{"n":0,"issues":[],"safeAreaNeedsCover":false},"under44":{"n":0,"rows":[]},"under24":{"n":0,"rows":[]},"tiny":{"n":0,"rows":[]},"body":{"n":0,"rows":[]},"inputZoom":{"n":0,"rows":[]},"hoverUngated":0,"vh100":0,"dvhUsed":false,"bars":{"pct":8,"rows":["header.masthead:63"]},"h1InFold":true}

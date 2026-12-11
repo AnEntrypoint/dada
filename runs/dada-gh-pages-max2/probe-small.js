@@ -1,0 +1,3 @@
+const out=[];
+for(const e of [...doc.querySelectorAll('body *')]){ if(e.children.length===0 || [...e.childNodes].some(n=>n.nodeType===3 && n.textContent.trim())){ const fs=parseFloat(getComputedStyle(e).fontSize); const r=e.getBoundingClientRect(); if(fs<13 && r.width>0 && r.height>0) out.push(e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:'')+' fs='+fs+' txt='+(e.textContent||'').trim().slice(0,24));}}
+return JSON.stringify({w:W, n:out.length, groups:Object.entries(out.reduce((a,x)=>{a[x.split(' fs=')[0]]=(a[x.split(' fs=')[0]]||0)+1;return a;},{})).sort((a,b)=>b[1]-a[1]).slice(0,18), sample:out.slice(0,6)});

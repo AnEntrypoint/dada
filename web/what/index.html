@@ -19,9 +19,9 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=27">
-<link rel="stylesheet" href="../install.css?v=27">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=28">
+<link rel="stylesheet" href="../install.css?v=28">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the work</a>
@@ -36,15 +36,16 @@
 <section id="what" class="showcase-section" aria-labelledby="what-title">
 <div class="section-heading">
 <div>
-<p class="eyebrow">02 / WHAT YOUR AGENT GETS
+<p class="eyebrow">WHAT YOUR AGENT GETS
 </p>
 <h1 id="what-title">Five things you get back.<br><em>Critics who push back.</em>
 </h1>
 </div>
-<p>Your agent works the way a studio does. It plans the work, makes it, lets critics argue with it, and keeps going until its five stop conditions hold, or reports the run incomplete (Lite mode, only when explicitly requested: one move, one panel round). Then you get the work and a record of how it was made.
+<p>Your agent works the way a studio does. It plans the work, makes it, lets critics argue with it, and keeps going until its five stop conditions hold, or reports the run incomplete (Lite mode, only when explicitly requested: one move, one panel round). Then you get the work and a record of how it was made. The five rows below describe those outputs as the skill writes them; they do not exhibit a run — the record of a real one is linked above.
 </p>
 </div>
-<ol class="artifact-set">
+<p class="jump-links"><a href="#outputs">Five outputs</a><a href="#graph">Anchor graph</a><a href="#seats">Critic seats</a><a href="https://github.com/AnEntrypoint/dada/blob/main/DESIGN-LOG.md">This run’s record ↗</a></p>
+<ol class="artifact-set" id="outputs">
 <li><b>01</b>
 <h2>Traversal Plan
 </h2>
@@ -82,14 +83,14 @@
 </h2>
 <p>The checklist a run must pass before it can finish: every critic question answered, with the evidence. (4 of 19 rows shown, unchecked until a run records them.)
 </p>
-<div class="spec"><span>☐</span><span>Approach stated, with the reason</span><span>☐</span><span>No move quota used as a stopping rule</span><span>☐</span><span>Every critic question answered, with the evidence</span><span>☐</span><span>Every printed number re-checked before it ships</span>
+<div class="spec"><span>☐</span><span>Mode stated with the reason</span><span>☐</span><span>Run type stated (Full, Polish, Extend, Landing, or another defined type), and no move broke its freeze</span><span>☐</span><span>A Decision Record written before each move, with all fields filled, including dependencies</span><span>☐</span><span>Every figure the artifact displays re-measured at the final state, with the procedure that reproduces it</span>
 </div>
 </li>
 </ol>
 
 <p class="artifact-note">The five outputs, as the skill writes them, with a link to what each one requires. <a href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/SKILL.md">What it requires of each ↗</a>
 </p>
-<div class="graph-art">
+<div class="graph-art" id="graph">
 <p class="art-label">SOME CONNECTIONS IN DADA’S SOURCE GRAPH
 </p>
 <div class="graph-row">
@@ -122,11 +123,11 @@
 <div class="cl-break"><small>MAKING AND BREAKING THE GRID · BREAK</small><b><a class="mark-link" href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md#L56" aria-label="Samara — Making and Breaking the Grid (Timothy Samara) (graph line 56)">Samara</a></b>
 </div>
 </div>
-<p class="graph-legend">7 DISTINCT SOURCES IN 10 BLOCKS SHOWN · BAR COLOUR = THE ANCHOR’S CLUSTER IN THE SOURCE GRAPH (GREY RULES, PINK BREAKERS, ORANGE WELCOME, MAGENTA LENSES) · 2 FROM OUTSIDE THE WESTERN CANON (TANIZAKI, ESCOBAR, TAGGED LENSES IN THE GRAPH)<br>12 CANON WORKS TAGGED IN THE GRAPH · 1 BY BLACK DESIGNERS: “ANTHOLOGY OF BLACKNESS: THE STATE OF BLACK DESIGN”<br>52 CRITIC SEATS · 50 AUTHORITIES · 2 ARGUE FOR THOSE THE CANON LEAVES OUT (MILLER, WALTERS) · PANEL SEATED BY pick_panel.py FROM MODE, RUN TYPE AND CONTEXT FLAGS · OVERRIDES REASONED IN THE PLAN
+<p class="graph-legend">7 DISTINCT SOURCES IN 10 BLOCKS SHOWN · BAR COLOUR = THE ANCHOR’S CLUSTER IN THE SOURCE GRAPH (GREY RULES, PINK BREAKERS, ORANGE WELCOME, MAGENTA LENSES) · 2 FROM OUTSIDE THE WESTERN CANON (TANIZAKI AND ESCOBAR, THE TWO NON-WESTERN AUTHORS THE GRAPH TAGS AS LENSES)<br>ELIGIBILITY: BY BLACK DESIGNERS = THE AUTHORS THE GRAPH LISTS FOR THE WORK; FROM OUTSIDE THE WESTERN CANON = AN AUTHOR WRITING FROM ANOTHER TRADITION (<a href="https://en.wikipedia.org/wiki/In_Praise_of_Shadows">TANIZAKI</a>; <a href="https://en.wikipedia.org/wiki/Arturo_Escobar">ESCOBAR</a> FROM THE PLURIVERSE)<br>12 CANON WORKS TAGGED IN THE GRAPH · 1 BY BLACK DESIGNERS: “ANTHOLOGY OF BLACKNESS: THE STATE OF BLACK DESIGN” (MOSES, SOUZA, <a href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md#L115">TUNSTALL</a>) (COUNTED BY THE AUTHORS THE GRAPH LISTS FOR THAT WORK)<br>52 CRITIC SEATS · 50 AUTHORITIES · 2 ARGUE FOR THOSE THE CANON LEAVES OUT (MILLER, WALTERS) · PANEL SEATED BY pick_panel.py FROM MODE, RUN TYPE AND CONTEXT FLAGS · OVERRIDES REASONED IN THE PLAN
 </p><a href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md" class="showcase-link">Where the 12 canon works are tagged and the 52 seats counted ↗</a>
 </div>
-<div class="seat-art">
-<p class="art-label">FOUR PAIRS OF OPPOSING CRITICS · 16 OF 52 SHOWN · EACH ARGUES FROM ITS OWN BOOK
+<div class="seat-art" id="seats">
+<p class="art-label">FOUR PAIRS OF OPPOSING CRITICS · 16 AUTHORITY NAMES SHOWN OF 52 SEAT DEFINITIONS (8 CRITIC GROUPS IN 4 PAIRS) · EACH ARGUES FROM ITS OWN BOOK
 </p>
 <div class="graph-row">
 <div><small>APOLLONIAN ORDER</small><span class="auth"><b><a class="mark-link" href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md#L327" aria-label="Wölfflin — Principles of Art History (Heinrich Wölfflin) (graph line 327)">Wölfflin</a></b><em>Principles of Art History <span class="node-id">line 327</span></em></span><span class="auth"><b><a class="mark-link" href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md#L332" aria-label="Gombrich — The Sense of Order (E. H. Gombrich) (graph line 332)">Gombrich</a></b><em>The Sense of Order <span class="node-id">line 332</span></em></span>
@@ -153,12 +154,12 @@
 </div>
 </div><p class="pair-note">Erasure questions Wit: Miller and Walters ask who the record leaves out.</p><a href="https://github.com/AnEntrypoint/dada/blob/main/skills/dada/references/anchor-graph.md" class="showcase-link">All 52 seats, and the book each argues from ↗</a>
 </div>
-<p class="run-excerpt">Recorded objection (Panel R1), quoted whole: “At 375 the navy caption band sits 4px from the fold, visually clipped at the frame edge, so the perceived bottom weight hangs out of the field rather than resting in it.” Caption now sits <span data-caption-margin>33px</span> above the fold at 375×812 (reduced-motion settled measure, tools/measure.py: caption bottom 779, 812−779). (<a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_formal_arnheim.md">Arnheim</a>, quoted; <a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_use_krug.md">Krug</a> raised illegibility at the fold; <a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_evid_cairo.md">Cairo</a> raised the 4px margin premise; separate findings.)
+<p class="run-excerpt">Recorded objection (Panel R1), quoted whole: “At 375 the navy caption band sits 4px from the fold, visually clipped at the frame edge, so the perceived bottom weight hangs out of the field rather than resting in it.” Caption now sits <span data-caption-margin>31px</span> above the fold at 375×812 (reduced-motion settled measure, tools/measure.py: caption bottom 781, 812−781). (<a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_formal_arnheim.md">Arnheim</a>, quoted; <a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_use_krug.md">Krug</a> raised illegibility at the fold; <a href="https://github.com/AnEntrypoint/dada/blob/main/panel/R1/crit_evid_cairo.md">Cairo</a> raised the 4px margin premise; separate findings.)
 </p>
 </section>
 </main>
 <footer><a class="wordmark" href="../">DADA<span>*</span></a>
-<p>Directed Ambition Design Agent<br>AnEntrypoint / Open source<br><span class="mark-gloss">* = Directed Ambition Design Agent</span>
+<p>Directed Ambition Design Agent<br>AnEntrypoint / Open source edition<br><span class="mark-gloss">* = Directed Ambition Design Agent</span>
 </p><a href="https://github.com/AnEntrypoint/dada">Source ↗</a>
 </footer>
 </body>

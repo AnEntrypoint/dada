@@ -1,0 +1,2 @@
+const els=[...doc.querySelectorAll('.hero-top,.hero-type>*,.hero-art>*')];
+return JSON.stringify({w:W, items:els.map(e=>{const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return e.className+' top='+Math.round(r.top)+' bottom='+Math.round(r.bottom)+' h='+Math.round(r.height)+' fs='+cs.fontSize+' pt='+cs.paddingTop+' pb='+cs.paddingBottom+' mt='+cs.marginTop+' mb='+cs.marginBottom;})});

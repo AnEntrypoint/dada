@@ -1,0 +1,8 @@
+HOME1280
+HOME375
+RANGE1280
+{"w":1280,"docH":1016,"secH":788,"spans":["{\"t\":\"Identity\",\"top\":440,\"h\":48,\"fs\":\"38px\",\"ff\":\"Georgia\"}","{\"t\":\"Posters\",\"top\":487,\"h\":60,\"fs\":\"48px\",\"ff\":\"Georgia\"}","{\"t\":\"Editorial\",\"top\":547,\"h\":45,\"fs\":\"36px\",\"ff\":\"Georgia\"}","{\"t\":\"Interfaces\",\"top\":592,\"h\":68,\"fs\":\"54px\",\"ff\":\"Georgia\"}","{\"t\":\"Motion\",\"top\":660,\"h\":53,\"fs\":\"42px\",\"ff\":\"Georgia\"}"],"bodyWords":110}
+WHATIDs
+{"w":1280,"ids":["main","what","what-title"],"h1em":{"ff":"Georgia, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"Book Antiqua\", serif","fs":"73.728px","txt":"Critics who push back."},"docH":4083}
+INSTALLIDS
+{"w":1280,"ids":["main","install","install-title","install-command","starter-prompt","copy-status"],"h1em":{"ff":"Georgia, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"Book Antiqua\", serif","fs":"81.92px","txt":"own ambition."},"docH":1363}

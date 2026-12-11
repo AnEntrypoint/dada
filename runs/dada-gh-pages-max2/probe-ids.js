@@ -1,0 +1,1 @@
+return JSON.stringify({w:W, ids:[...doc.querySelectorAll('[id]')].map(e=>e.id), h1em: (()=>{const e=doc.querySelector('h1 em'); return e?{ff:getComputedStyle(e).fontFamily, fs:getComputedStyle(e).fontSize, txt:e.textContent}:null;})(), docH:doc.documentElement.scrollHeight});
