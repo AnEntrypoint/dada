@@ -1,4 +1,4 @@
-import argparse, json, os, shutil, socket, subprocess, tempfile, time, urllib.request
+import argparse, base64, json, os, shutil, socket, subprocess, tempfile, time, urllib.request
 from websockets.sync.client import connect
 
 
@@ -35,12 +35,14 @@ FOCUSABLE = "JSON.stringify((" + FILTER + ").map((e, i) => { const r = e.getBoun
 STEP = "JSON.stringify((() => { const L = " + FILTER + "; const e = document.activeElement; return {i: L.indexOf(e), fv: !!e && e.matches(':focus-visible'), tag: e ? e.tagName : null}; })())"
 
 
-def sequence(ev, press, a):
+def sequence(ev, press, a, shot=None):
     listing = json.loads(ev(FOCUSABLE))
     stops = []
-    for _ in range(a.sequence):
+    for i in range(a.sequence):
         press()
         stops.append(json.loads(ev(STEP)))
+        if shot and a.shot_stops:
+            shot(os.path.join(a.shot_stops, 'stop-%02d-%d.png' % (i, a.width)))
     return {'width': a.width, 'count': len(listing), 'list': listing, 'stops': stops}
 
 
@@ -54,6 +56,7 @@ def main():
     ap.add_argument('--presses', type=int, default=16)
     ap.add_argument('--no-wait-css', action='store_true', help='press Tab before the stylesheet has applied')
     ap.add_argument('--sequence', type=int, default=0, help='press Tab this many times and record every focus stop in DOM order')
+    ap.add_argument('--shot-stops', default='', help='directory for a viewport PNG after each real Tab press (with --sequence)')
     a = ap.parse_args()
     url = a.src if a.src.startswith('http') else 'file://' + os.path.abspath(a.src)
     sock = socket.socket()
@@ -86,6 +89,10 @@ def main():
         def ev(expr):
             return call('Runtime.evaluate', {'expression': expr, 'returnByValue': True}).get('result', {}).get('value')
 
+        def shot(path):
+            with open(path, 'wb') as f:
+                f.write(base64.b64decode(call('Page.captureScreenshot', {'format': 'png'})['data']))
+
         def press():
             for kind in ('keyDown', 'keyUp'):
                 call('Input.dispatchKeyEvent', {'type': kind, 'key': 'Tab', 'code': 'Tab', 'windowsVirtualKeyCode': 9, 'nativeVirtualKeyCode': 9})
@@ -105,7 +112,7 @@ def main():
                 time.sleep(0.005)
         css_ready = ev(CSS_READY)
         if a.sequence:
-            print(json.dumps(sequence(ev, press, a)))
+            print(json.dumps(sequence(ev, press, a, shot)))
             ws.close()
             return
         if a.mode == 'blur-after':

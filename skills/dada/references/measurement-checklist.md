@@ -350,3 +350,36 @@ Witness (2026-12-11): the impeccable detector reported eight low-contrast findin
 A single-target focus probe reads one element and cannot show that the stops around it are in order. The sweep records every stop in DOM order and compares each with its position on the page.
 
 Witness (Full run R0, 2026-12-11): the single-target probe read the call to action and the verdict link as correct at 651 px, and never reported the order between the summary links and the verdict link. The sweep (tools/tab_probe.py --sequence) found the inversion at 651 and 900 px: the verdict link (y 589) follows "How they connect" (y 668). At 390 and 1280 px the same sweep shows no stop above its predecessor. The band edges (1000 and 1001 px) are swept too, because the band's layout changes at 1001 px.
+
+
+## Process findings, Full run R0 to R2 (2026-12-11): measurement
+
+### A capture is evidence only when it postdates the last edit
+
+- Rule: before a seat sees a screenshot, compare its modification time with the newest modification time of the files it shows (ls -l --time-style=+%H:%M:%S). A capture older than an edit is re-taken.
+- Witness: the R1 captures (cta-R1-*.png) were taken at 13:48:50; the stray separator was removed at 13:49:35. All four R1 seats (Krug F2, Debord F2, Cairo F1, Mace F2) cited a separator that the DOM did not render (the verdict band holds one anchor). The correction: at 390 and 1280 the stale and current captures were byte-identical (md5), so only the 651 capture was stale.
+
+### Confirm a dark-scheme capture by its pixels
+
+- Rule: a dark launch can change what a probe reports without changing the capture. Confirm the pixels before citing a dark image; otherwise say the state is verified by computed values only.
+- Witness: CHROME_ARGS=--force-dark-mode made the probe report the dark scheme (matchMedia dark true, body rgb(16,22,35)), while the screenshot from the same tool was light. No dark screenshot was cited.
+
+### Measure the container, and count the visible copies of moved content at every width
+
+- Rule: measure the container's box, not its first child's. After moving content, count its visible copies at every width.
+- Witness: the baseline for the phone cost took the first link's bottom (466) instead of the summary's (518). The candidate's "+104 px on phones" compared a link with a container, and the candidate showed two visible verdict links at 390 px. The applied state shows one at every width (391 to 1280 px, measured).
+
+### In a multi-column band, sort focus stops by column, then by position
+
+- Rule: in a multi-column band, reading order is column-major: the left column top to bottom, then the right. A sort by y alone reports a row offset as an inversion.
+- Witness: at 651, 800 and 900 px the stop "checks" (left column, y 688) is followed by "Five outputs" (right column, y 676). Two seats (Debord R2 F1 and F2, Cairo R2 F2) read that as a rise. The columns share a row, and the sequence is column-major at every width.
+
+### Check focus on a real key press, and keep the capture
+
+- Rule: focus is checked by real Tab presses, with a viewport capture at each stop, not by programmatic focus.
+- Witness: the R2 check used focus({focusVisible: true}); Mace R2 F1 rejected it as not a key press. tools/tab_probe.py --sequence now takes --shot-stops DIR and saves a PNG after each press. Stop 5 (the CTA) shows the 3 px red outline at 651 and 1280 px, and stop 10 (the verdict link) shows it at 651 and 390 px.
+
+### Check a hover fill against the page in both schemes
+
+- Rule: a hover fill equal to the page background in either scheme hides the control. Check the hover against the page in both schemes, and check the rule order at equal specificity.
+- Witness: the CTA hover fill (#101623, style.css line 154) equalled the dark page (#101623), so the hovered pill had 1.00:1 contrast against it (Debord R1 F1; Cairo R1 F2). The fix is a dark hover rule at the end of the file (line 396: fill #f2efe6, text #101623). A dark rule earlier in the file (line 186) would have won at equal specificity, so the fix sits last.

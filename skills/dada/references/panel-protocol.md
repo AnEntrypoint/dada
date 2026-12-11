@@ -174,3 +174,16 @@ Second witness (R23, 2026-12-11): runs/dada-gh-pages-max/r23-651.png, r23-900.pn
 The importer matched round labels with a pattern that cannot see a letter after the digits, so rounds labelled R22b and R22c were read as no rounds at all, and the seat rater failed on the label "22B" when it sorted rounds by their digits. Both now read a suffixed label as its digits and then its suffix. A full run that uses sub-rounds (R22, R22b, R22c) is recorded only after the importer reports its seat-rounds.
 
 Witness: the R22 log before the fix, `import_log.py` reported "0 seat-rounds over 0 rounds" and `rate_seats.py` raised ValueError on "22B"; after the fix, the same log reports "12 seat-rounds over 3 rounds, 35 outcomes" and the rating prints.
+
+
+## Process findings, Full run R0 to R2 (2026-12-11)
+
+### A verdict is released only by a file written after its own launch
+
+- Rule: a seat's wait is released only by a verdict file whose modification time is after that seat's launch and whose first line carries the round marker (R2 files start with "R2 <seat>:"). A file that already exists is not a verdict.
+- Witness: in R1 a Krug agent launched at 13:51:53 was still running when an earlier launch's file landed at 13:53:41. The wait released on that file, Debord started, and two Krug agents were in flight for one seat. The R2 wait checked the modification time and the marker, and all four R2 verdicts were fresh.
+
+### Brief each seat from the round's own evidence and artifact
+
+- Rule: build each seat prompt from the round's evidence file and name the artifact (the working tree, or the committed bytes, stated). Check that the verdict cites the round's files before counting it.
+- Witness: in R1 the wrapper built the prompt from the R0 template. The first Krug verdict judged git HEAD and cited the cta-R0 screenshots (its F7: "I judged committed bytes"). The R1 brief named the working tree as the artifact and listed the R0 files as superseded; that verdict was the one counted.
