@@ -74,3 +74,23 @@ Side effect measured, not hidden: the shorter description moves the centred pict
 - web/index.html [cramped-padding]: fixed (a.pill, 6 to 12 px, 44 px box).
 - web/what/index.html [flat-type-hierarchy]: fixed (h2 18 to 22 px). The first measurement that said 1.50 was of the unstyled page (measure.py --web web/what served the page without ../style.css); the correct figure is 1.20 before and 1.47 after.
 - web/index.html and web/what/index.html [low-contrast, #000 on #0d1322]: the source values come from .masthead (style.css:180) and .deliverable-section (line 182). On the styled pages the contrast preset is 0 fails and no near-black text renders over a dark ground (index n=0; what n=0 at 1280 and 390). Declined as not rendered; the hook's own ignore-value refuses this rule.
+
+
+## Round c (third WHOLE round, live 7fb286d): all four OBJECT; round cap reached
+Verdicts: panel/max-R19c/*.md. Measured-and-applied after round c (not re-judged, cap reached):
+- index.html:51 phone caption: "Panel R16 verdict" -> "A real verdict from round 16" (Krug F2). Matches the desktop caption.
+- style.css phone .hero-summary display:block: the separators stop floating on their own lines at 375 (Krug F3). Summary now 715 to 848 at 375.
+- style.css desktop .hero-art margin-top:116px (min-width 1001px): Arnheim F1. Measured on the copy and on the page: 1280 picture bottom 594 -> 710, caption 614 -> 730, void 186 -> 70 (judged 710 and 729 reproduced). 1001 void 211 -> 169. 1440 caption 787, void 113. Sink overlap with visible text 0 px at 390, 1001 and 1280. Floor PASS. Overflow 0 at 1440.
+Correction (Cairo F1): the 900 entry above used the 7fb286d-stale figures. At 7fb286d the picture top is 569 (not 594), so 231 of its 537 px show in the fold; the threshold for the picture bottom to sit inside 800 is about 346 px wide (h = 0.667 w). A 524 px cap leaves the bottom at 918, 118 px outside the fold. The decline stands.
+
+## Still open at the end of this cycle (named, not chased)
+- Arnheim: the stacked .hero-art img collapse. Its deferral trigger (an edit to the hero rules) has fired, since 7fb286d and the later commit both touched them. Not done in this cycle. Witness to run: computed width at 375, 390, 651, 900, 1001, 1280, 1440 and 1700 before and after.
+- Debord F4: the legibility probe (SKILL.md:43) at 375 with the 241 px and 177 px widths is not recorded. Not run; the decline of the 177 px state rests on the rule wording only.
+- Krug F4 (copy: "52 seats arguing from books") and Arnheim F3 (375 two axes): not changed; not required by the rule.
+- Cairo and Debord (900): picture bottom not inside 800; declined with the figures above.
+
+## Stop test at the end of this cycle (R19 run)
+- S2: NOT MET. Round a, b and c each had four OBJECTs; round c is the cap.
+- S3: NOT MET (no two consecutive quiet WHOLE rounds).
+- S1 and S5: walk_certificate.py was not run for this run's DESIGN-LOG; not claimed.
+- S4 (hero push): the push is the width restore, measured (177 to 241 px at 375, 524 to 672 px at 1001 and 1280, judged widths reproduced).

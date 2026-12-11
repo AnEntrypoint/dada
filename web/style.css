@@ -391,3 +391,5 @@ footer :focus-visible{outline-color:var(--red-deep);outline-offset:3px}
 @media(min-width:1001px){.hero .hero-art img{width:77.3%}}
 @media(max-width:650px){.masthead nav .pill{padding-block:12px}}
 @media(max-width:650px){.hero-detail{margin-top:10px}}
+@media(max-width:650px){.hero-summary{display:block}}
+@media(min-width:1001px){.hero-art{margin-top:116px}}
