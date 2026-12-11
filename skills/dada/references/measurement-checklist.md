@@ -269,3 +269,33 @@ Witness (R25, 2026-12-11): the band button (a flex container with a text run and
 A claim about how a state looks (focused, forced colours, hovered) is measured in that state. A capture taken without the state shows the resting style, and a CSS rule that would apply in the state is not a capture of it.
 
 Witness (R25, 2026-12-11): the R25 evidence said the caption link "keeps its outline" in forced colours. The forced-colours capture was taken with no focus, and it shows the link underlined, with the figcaption span boxed by the forced-colours rule at style.css line 321. The outline appears on :focus-visible only, and no focused forced-colours capture exists. The claim is withdrawn in evidence-r25.md, and the focus outline is recorded as witnessed by the CSS rule only.
+
+## A focus reveal is measured by real key presses, and again after focus leaves
+
+A rule that shows a control while it has focus is measured with key events sent through the page (tools/tab_probe.py sends them over DevTools), not with element.focus(), which can read focus-visible without the key path. The state after focus leaves is measured too: an override that changes the animation's name restarts the animation when the override ends, so the control is hidden again for its whole length.
+
+Witness (R26, 2026-12-11): at 651 px HEAD read opacity 0 at focus with the load animation running (currentTime 0). The first candidate (animation: none while focused) read opacity 1 at focus, and after blur the animation had restarted: opacity 0, currentTime 33 ms (a regression that Mace F1 named and the blur read confirmed). The final rule, opacity: 1 !important, keeps the animation running: focus reads opacity 1, and blur reads opacity 1 with the animation finished at 680 ms.
+
+## A child's computed opacity does not show a hidden parent
+
+A child's computed opacity is its own value. A parent that an animation fades still hides the child, so a reveal on the child reads opacity 1 while nothing is visible. The parent of the focused element is read with its animation state before the rule that reveals it is written.
+
+Witness (R26, 2026-12-11): at 651 px, HEAD's focused summary link read opacity 1 while its parent .hero-summary read opacity 0 (beat40 running at currentTime 0), and the detail link read opacity 1 under .hero-detail at opacity 0 (currentTime 83). The reveal rule that holds the fix is on the parent with :focus-within.
+
+## A selector for a direct child matches nothing when a wrapper sits between
+
+A selector written as parent > child matches nothing when the element is one wrapper deeper. The rule reads as applied and changes no box, so the measurement shows the inert attempt as identical to the page. The parent chain of the element is read before the selector is written.
+
+Witness (R26, 2026-12-11): the first band-placement candidate used .hero .hero-content > .hero-summary. The summary's parent is .hero-type (index.html:40 and :46), so the rule matched nothing and the boxes at 651, 800, 900 and 1000 px were identical to HEAD. The working selector is .hero .hero-type > .hero-summary, and the change to the boxes was measured after it.
+
+## A wait for page animations ends when every one has finished, not when the first is missing
+
+A wait for an animation that stops on a missing animation object (getAnimations()[0] is undefined before the first style pass) ends at once, and the read that follows happens mid-window. The wait ends on every page animation being finished, with a bounded loop.
+
+Witness (R26, 2026-12-11): the first blur wait returned on the missing object and read the call to action at currentTime 0, opacity 0, which looked like a restart on HEAD. The corrected wait read HEAD at opacity 1 with the animation finished at 680 ms, and the candidate at opacity 0 restarted at 33 ms, so the regression was measured on the state it describes.
+
+## A margin's share of a move is measured by removing it
+
+When a rule moves a block and adds a margin, the two shares are measured separately: the same rule without the margin, then with it. A share read from arithmetic on the source (or from a remembered measurement) is not a share.
+
+Witness (R26, 2026-12-11): Cairo's round-2 seat computed the links at 750 to 794 px without the margin. Removing the margin in a scratch copy gave 760 to 804 px (4 px past the 800 px fold); with it, 744 to 788 px. The placement moved the links 46 px (806 to 760) and the margin 16 px; the total is 62 px. The evidence file had written the placement as 62 px, and it is corrected in evidence-r26.md.
