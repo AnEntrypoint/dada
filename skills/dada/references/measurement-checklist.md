@@ -102,3 +102,10 @@ Witness: after the dead-link repoint, three seats (Cairo F2, Krug F1, Debord F1)
 Gate a push on what it sends. A gate that measures the working tree can pass while the pushed commit lacks the fix.
 
 Witness: the first push ran its gate on a working tree that held an uncommitted CTA fix, and pushed d0c9f88 without that fix. The gate that now guards pushes runs `git diff --quiet -- web tools` first, then the validator, then `python3 tools/cross_gate.py --widths 375,390,900`. On the committed f97d18f it passes in 5.6 s. On the pre-change tree bdb54cb it exits 1 with totals 1, 2 and 1 at 375, 390 and 900. The fixture failing is what shows the gate measures something.
+
+
+## A derived column states its formula
+A report column that does not name its formula is read as the wrong one. max-R19 printed "void below caption" as 207 px and the panel could not reproduce it from the table. The value was fold height minus caption bottom (800 - 593), while the next column to the right was hero bottom minus caption bottom (713 - 593 = 120). Witness: runs/dada-gh-pages-max/evidence-r19.md, "Void formula (Cairo F1)". Write the subtraction in the header or the evidence file.
+
+## A floor rule on a shared selector overrides the component's own padding
+The Mobile Floor rule `.masthead nav a{padding-block:6px}` matched the Install pill, which is also a nav link. The pill's own `padding:12px` lost, and a 6 px vertical padding in an outlined box was measured at 375 (web/style.css line 331). The fix is a higher-specificity rule on the component, `.masthead nav .pill`. Witness: the computed padding of a.pill at 375 was 6px before the fix and 12px after, with the box still 44px tall. Read the computed value after every floor edit, not only the source.
