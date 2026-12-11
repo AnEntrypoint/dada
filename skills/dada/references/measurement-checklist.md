@@ -78,3 +78,27 @@ file beside it. A number measured before the last edit is stale and is re-run, n
   image, so text on a gradient hero reads as the page colour behind it and passes. The first Autheo wallet redesign printed
   `contrast 0 / 474` while a teal chip sat at about 2.5:1 on the green hero, found by eye. Measure text on gradients by
   sampling pixels from the capture (`tools/pixcontrast.py`), or give such text a fixed light colour and say so.
+
+## Fold and motion are separate runs
+
+The settled fold is measured with `CHROME_ARGS=--force-prefers-reduced-motion`. The motion cross preset needs motion on, and it fails with `no animation on .hero-art img` when that flag is set. Run them as two commands, never in one batch.
+
+Witness: a batch that combined both returned that error for every width. The same cross run without the flag returned totals at 375, 390, 900 and 1001.
+
+## Evidence names the commit it measured
+
+Start every evidence file with the commit SHA it measured. A figure taken on one commit is stale on the next commit that changes web/.
+
+Witness: max-R13 to max-R16 cited figures from 6acccc5. ff7bb45 then shrank the hero with no panel round. The per-commit table in runs/dada-gh-pages-max/evidence-r18.md (every web/ commit, both widths) shows the change, and no earlier file said which commit it measured.
+
+## A link's label names its target
+
+`tools/check_links.py` confirms that a blob target exists in the tree. It does not check what the target is. The label has to say what the link opens.
+
+Witness: after the dead-link repoint, three seats (Cairo F2, Krug F1, Debord F1) found "THIS SITE'S RUN RECORD" opening one critic's verdict. It is now "PANEL R16 VERDICT".
+
+## Push gates run on the committed tree
+
+Gate a push on what it sends. A gate that measures the working tree can pass while the pushed commit lacks the fix.
+
+Witness: the first push ran its gate on a working tree that held an uncommitted CTA fix, and pushed d0c9f88 without that fix. The gate that now guards pushes runs `git diff --quiet -- web tools` first, then the validator, then `python3 tools/cross_gate.py --widths 375,390,900`. On the committed f97d18f it passes in 5.6 s. On the pre-change tree bdb54cb it exits 1 with totals 1, 2 and 1 at 375, 390 and 900. The fixture failing is what shows the gate measures something.

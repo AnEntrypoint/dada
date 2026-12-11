@@ -102,3 +102,9 @@ The five failures above each cost a full seat: re-running meant reading the
 artifact again from the start, and one seat needed three attempts. Had the
 seats filed their verdicts, four of the five would have needed no re-run at
 all — the file would have been there when the caller looked.
+
+## Agent launches are asynchronous
+
+`tools.Agent` returns at once with `status: async_launched`. That return is not a verdict. A seat is filed when its report exists in the panel directory, so launch one seat, wait until its file appears (poll about every 15 s, for up to nine minutes), read the file, and only then launch the next seat. A seat whose file has not appeared after the wait is retried, three attempts in all, and then recorded `NOT REPORTED`.
+
+Witness (max-R18, 2026-12-11): the first Arnheim launch returned `async_launched` with its file absent. Waiting for the file returned after 84 s with the verdict in place. Launching the next seat before that wait would have broken the one-seat-at-a-time rule.
